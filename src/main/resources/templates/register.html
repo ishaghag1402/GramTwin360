@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | GramTwin360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Sans', sans-serif;
+            color: #173c2b;
+            background:
+                linear-gradient(120deg, rgba(7,42,27,.78), rgba(20,70,43,.38)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85')
+                center/cover fixed;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            padding: 34px;
+            background: rgba(255,255,255,.97);
+            border-radius: 24px;
+            box-shadow: 0 24px 70px rgba(0,0,0,.22);
+        }
+
+        .brand { text-align: center; margin-bottom: 24px; }
+
+        .logo {
+            display: inline-grid;
+            place-items: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 17px;
+            background: #e4f3e6;
+            font-size: 27px;
+        }
+
+        h1 {
+            margin: 13px 0 7px;
+            font: 700 30px 'Playfair Display', serif;
+        }
+
+        .subtitle { margin: 0; color: #718176; font-size: 14px; }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce6dd;
+            border-radius: 11px;
+            outline: none;
+            font: inherit;
+            background: #fbfdfb;
+        }
+
+        input:focus {
+            border-color: #398454;
+            box-shadow: 0 0 0 3px #39845419;
+        }
+
+        .password-wrap { display: flex; gap: 8px; }
+        .password-wrap input { min-width: 0; }
+
+        .toggle {
+            border: 1px solid #dce6dd;
+            background: #f4f8f4;
+            border-radius: 10px;
+            padding: 0 12px;
+            cursor: pointer;
+            color: #285c3a;
+        }
+
+        .terms {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            margin: 17px 0;
+            font-size: 12px;
+            color: #657468;
+        }
+
+        .terms input { width: 16px; margin-top: 2px; }
+        .terms label { margin: 0; font-weight: 400; line-height: 1.5; }
+
+        .primary {
+            width: 100%;
+            border: 0;
+            padding: 14px;
+            border-radius: 11px;
+            background: #23683d;
+            color: white;
+            font: 700 15px 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .primary:hover {
+            background: #194f2e;
+            transform: translateY(-1px);
+        }
+
+        .bottom {
+            text-align: center;
+            color: #718176;
+            font-size: 13px;
+            margin: 22px 0 0;
+        }
+
+        a {
+            color: #23683d;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 11px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .error { color: #9a2828; background: #fff0f0; }
+        .success { color: #1c6335; background: #eaf7ed; }
+        .hint { color: #78857b; font-size: 11px; margin-top: 6px; }
+
+        @media (max-width: 500px) {
+            .card { padding: 25px 20px; }
+            h1 { font-size: 27px; }
+        }
+    </style>
+</head>
+
+<body>
+<main class="card">
+    <header class="brand">
+        <div class="logo">🌿</div>
+        <h1>Join GramTwin360</h1>
+        <p class="subtitle">Create your account and help build smarter villages.</p>
+    </header>
+
+    <div th:if="${error}" class="message error" th:text="${error}"></div>
+    <div th:if="${success}" class="message success" th:text="${success}"></div>
+
+    <form th:action="@{/register}" method="post" id="registerForm">
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" type="text"
+               placeholder="Enter your full name"
+               minlength="2" maxlength="100"
+               autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email"
+               placeholder="you@example.com"
+               maxlength="150" autocomplete="email" required>
+
+        <label for="phone">
+            Phone number
+            <span style="font-weight:400;color:#89958b">(optional)</span>
+        </label>
+        <input id="phone" name="phone" type="tel"
+               placeholder="Enter phone number"
+               maxlength="20" autocomplete="tel">
+
+        <label for="password">Password</label>
+        <div class="password-wrap">
+            <input id="password" name="password" type="password"
+                   placeholder="At least 8 characters"
+                   minlength="8" maxlength="72"
+                   autocomplete="new-password" required>
+            <button class="toggle" type="button"
+                    onclick="togglePassword('password', this)">Show</button>
+        </div>
+        <p class="hint">Use at least 8 characters.</p>
+
+        <label for="confirmPassword">Confirm password</label>
+        <div class="password-wrap">
+            <input id="confirmPassword" name="confirmPassword"
+                   type="password" placeholder="Enter password again"
+                   minlength="8" maxlength="72"
+                   autocomplete="new-password" required>
+            <button class="toggle" type="button"
+                    onclick="togglePassword('confirmPassword', this)">Show</button>
+        </div>
+
+        <div class="terms">
+            <input id="terms" name="terms" type="checkbox" required>
+            <label for="terms">
+                I agree to the terms and understand that my information
+                will be used to create my account.
+            </label>
+        </div>
+
+        <button class="primary" type="submit">Create Account →</button>
+    </form>
+
+    <p class="bottom">
+        Already have an account?
+        <a th:href="@{/login}">Sign in</a>
+    </p>
+</main>
+
+<script>
+    function togglePassword(id, button) {
+        const field = document.getElementById(id);
+        const show = field.type === 'password';
+
+        field.type = show ? 'text' : 'password';
+        button.textContent = show ? 'Hide' : 'Show';
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', function (event) {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            alert('Passwords do not match. Please try again.');
+            document.getElementById('confirmPassword').focus();
+        }
+    });
+</script>
+</body>
+</html>

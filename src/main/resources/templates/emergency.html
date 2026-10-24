@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081326">
+<title>Emergency Command Center | GramTwin 360</title>
+
+<style>
+:root{
+ --bg:#07111f;--panel:#101e32;--panel2:#14243b;
+ --line:rgba(180,205,240,.13);--text:#edf4ff;--muted:#93a7c3;
+ --blue:#65a5ff;--cyan:#4ce2d0;--red:#ff536b;
+ --green:#54e0a0;--amber:#ffcb71;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+::selection{background:#3b82f6;color:white}
+
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;
+background:
+ radial-gradient(ellipse at 10% 0%,rgba(45,105,200,.16),transparent 40%),
+ radial-gradient(ellipse at 95% 25%,rgba(25,194,184,.09),transparent 35%)}
+.orb{position:fixed;width:300px;height:300px;border-radius:50%;
+filter:blur(100px);opacity:.12;pointer-events:none;z-index:0;
+animation:drift 14s ease-in-out infinite alternate}
+.orb.one{background:#397bff;top:10%;left:-180px}
+.orb.two{background:#1cceb5;bottom:0;right:-200px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(100px,80px) scale(1.2)}}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,83,107,0)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{to{background-position:200% center}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.45}}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(300%)}}
+
+.topbar{height:76px;position:sticky;top:0;z-index:20;
+display:flex;align-items:center;justify-content:space-between;gap:20px;
+padding:0 5%;background:rgba(7,17,31,.88);
+border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:850;letter-spacing:-.5px}
+.brand-icon{width:42px;height:42px;border-radius:14px;
+display:grid;place-items:center;background:linear-gradient(135deg,#3478ef,#27cbb9);
+box-shadow:0 5px 25px #2867dc45;font-size:22px}
+.brand span{color:var(--cyan)}
+.navlinks{display:flex;gap:7px;align-items:center}
+.navlinks a{padding:10px 13px;border-radius:9px;color:var(--muted);font-size:13px;transition:.2s}
+.navlinks a:hover,.navlinks a.active{background:#ffffff0b;color:white}
+.nav-right{display:flex;align-items:center;gap:12px}
+.status-pill{display:flex;align-items:center;gap:8px;border:1px solid #43d99a35;
+background:#43d99a0b;color:#78eab5;padding:9px 12px;border-radius:30px;font-size:11px;font-weight:800}
+.dot{height:7px;width:7px;background:var(--green);border-radius:50%;
+box-shadow:0 0 12px var(--green);animation:blink 2s infinite}
+.menu-btn{display:none;background:#ffffff0b;border:1px solid var(--line);color:white;
+padding:9px 12px;border-radius:9px}
+
+main{position:relative;z-index:1;max-width:1440px;margin:auto;padding:28px 5% 70px}
+.breadcrumb{color:var(--muted);font-size:12px;margin:0 0 22px}
+.breadcrumb span{color:var(--cyan)}
+.hero{position:relative;overflow:hidden;border:1px solid #6387c62a;
+border-radius:25px;padding:36px 38px;
+background:linear-gradient(120deg,#142746 0%,#102038 54%,#123b4a 120%);
+display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;
+animation:rise .65s both}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(115deg,transparent 30%,#ffffff05 48%,transparent 65%);
+background-size:200% 100%;animation:shimmer 9s linear infinite}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:850;color:var(--cyan);
+display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";height:2px;width:24px;background:var(--cyan)}
+h1{font-size:clamp(30px,4.2vw,52px);letter-spacing:-1.8px;line-height:1.08;margin:18px 0 15px}
+.gradient-text{background:linear-gradient(90deg,#fff,#83c9ff,#65ead6);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:630px;color:#a9bdd8;font-size:14px;line-height:1.85;margin:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+border:1px solid var(--line);border-radius:11px;padding:13px 17px;
+font-weight:750;font-size:13px;transition:transform .22s,box-shadow .22s,background .22s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0003}
+.btn-primary{background:linear-gradient(110deg,#3979ef,#3664dc);border-color:#6395ff;color:white}
+.btn-ghost{background:#ffffff09;color:#e4eeff}
+.btn-red{background:linear-gradient(110deg,#ff536b,#db304d);border-color:#ff8291;color:white}
+.hero-visual{display:flex;justify-content:center;align-items:center;min-height:220px}
+.radar{height:220px;width:220px;border-radius:50%;position:relative;
+display:grid;place-items:center;background:repeating-radial-gradient(circle,transparent 0 29px,#6ab9ff16 30px 31px);
+border:1px solid #6ab9ff1e}
+.radar:before,.radar:after{content:"";position:absolute;border-radius:50%;border:1px solid #6ab9ff20}
+.radar:before{inset:20px}.radar:after{inset:52px}
+.radar-sweep{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.radar-sweep:before{content:"";position:absolute;top:0;left:50%;width:50%;height:50%;
+transform-origin:bottom left;background:linear-gradient(45deg,#46d8cb3b,transparent 70%);
+animation:spin 5s linear infinite}
+.radar-core{height:74px;width:74px;border-radius:24px;display:grid;place-items:center;
+background:linear-gradient(135deg,#2f7bf1,#2bcdb9);font-size:31px;
+box-shadow:0 0 45px #3999f677;z-index:1;animation:float 3s ease-in-out infinite}
+.radar-point{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);
+box-shadow:0 0 15px var(--cyan)}
+.radar-point.p1{top:37px;left:70px}.radar-point.p2{right:34px;top:104px}
+.radar-point.p3{bottom:42px;left:53px}
+
+.section{margin-top:34px;animation:rise .65s both}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.section-head h2{font-size:21px;letter-spacing:-.5px;margin:0 0 7px}
+.section-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.mini-label{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.clock{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.clock-date{color:var(--muted);font-size:11px;text-align:right;margin-top:4px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:22px}
+.stat{padding:20px;border:1px solid var(--line);border-radius:16px;
+background:linear-gradient(145deg,#122138,#0d192b);transition:.25s}
+.stat:hover{transform:translateY(-4px);border-color:#5d91d34d}
+.stat-top{display:flex;align-items:center;justify-content:space-between}
+.stat-icon{height:39px;width:39px;border-radius:12px;display:grid;place-items:center;font-size:19px}
+.icon-blue{background:#4b8dff19;color:#75aaff}
+.icon-green{background:#36d69a19;color:#67e9b0}
+.icon-red{background:#ff536b19;color:#ff8191}
+.icon-amber{background:#ffcb7119;color:#ffd58d}
+.stat strong{display:block;font-size:25px;margin:15px 0 5px}
+.stat small{font-size:11px;color:var(--muted)}
+.stat-foot{font-size:10px;margin-top:13px;color:var(--cyan)}
+
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#101e32,#0d192b);padding:23px}
+.helplines{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.help-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;
+background:#ffffff04;padding:20px;transition:.25s}
+.help-card:hover{transform:translateY(-5px);border-color:#ff65794f;background:#ff536b08}
+.help-card .big-icon{font-size:27px;display:block;margin-bottom:18px;transition:transform .25s}
+.help-card:hover .big-icon{transform:scale(1.16) rotate(-5deg)}
+.help-card h3{font-size:14px;margin:0 0 7px}
+.help-card p{font-size:11px;color:var(--muted);line-height:1.65;min-height:35px;margin:0}
+.help-number{font-size:29px;letter-spacing:-1px;font-weight:900;margin:17px 0 14px}
+.call-btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;
+padding:11px;border-radius:9px;background:#ff536b12;color:#ff8998;
+border:1px solid #ff536b33;font-size:12px;font-weight:800;transition:.2s}
+.call-btn:hover{background:var(--red);color:white}
+.disclaimer{margin-top:16px;display:flex;gap:11px;align-items:start;padding:15px 17px;
+background:#ffcb710b;border:1px solid #ffcb712b;border-radius:12px;
+color:#d7c69e;font-size:11px;line-height:1.7}
+.disclaimer b{color:var(--amber)}
+
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+.disaster-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.disaster-card{position:relative;overflow:hidden;text-align:left;min-height:158px;
+border:1px solid var(--line);border-radius:15px;padding:17px;color:var(--text);
+background:#ffffff04;transition:.25s}
+.disaster-card:hover{transform:translateY(-4px);background:#ffffff09;border-color:#70a8ff60}
+.disaster-card .emoji{font-size:27px;display:block;margin-bottom:13px}
+.disaster-card h3{font-size:13px;margin:0 0 7px}
+.disaster-card p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.disaster-card .arrow{position:absolute;right:14px;top:15px;color:var(--blue);font-size:17px}
+.tag{display:inline-flex;border-radius:6px;padding:5px 7px;font-size:9px;
+font-weight:850;letter-spacing:.5px;margin-top:12px;background:#4b8dff13;color:#86b4ff}
+.tag.warn{background:#ffcb7114;color:var(--amber)}
+.tag.danger{background:#ff536b14;color:#ff8b9a}
+
+.preparedness{display:flex;flex-direction:column;gap:11px}
+.check-row{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;
+border:1px solid var(--line);border-radius:11px;background:#ffffff03;font-size:12px;line-height:1.6}
+.check-row input{accent-color:#55d7ac;margin-top:3px;width:15px;height:15px;flex-shrink:0}
+.progress-track{height:5px;background:#ffffff12;border-radius:8px;overflow:hidden;margin:12px 0}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#4386ff,#4ce2d0);
+border-radius:8px;transition:width .3s}
+.progress-text{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+
+.form-layout{display:grid;grid-template-columns:1fr .65fr;gap:20px}
+.form-card{border:1px solid var(--line);border-radius:18px;padding:24px;
+background:linear-gradient(145deg,#122138,#0d192b)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.field{margin-top:17px}
+.field label{display:block;font-size:12px;font-weight:750;margin-bottom:8px;color:#dce8fb}
+.field input,.field select,.field textarea{width:100%;background:#091627;
+color:var(--text);border:1px solid #ffffff19;border-radius:10px;padding:12px;
+outline:none;transition:border .2s,box-shadow .2s;font-size:12px}
+.field input:focus,.field select:focus,.field textarea:focus{
+border-color:#5897ff;box-shadow:0 0 0 3px #5897ff17}
+.field input::placeholder,.field textarea::placeholder{color:#71839c}
+.field select option{background:#102039}
+.field textarea{resize:vertical;min-height:100px}
+.field.full{grid-column:1/-1}
+.location-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.location-actions button{font-size:11px;padding:9px 11px}
+.form-note{font-size:10px;line-height:1.7;color:var(--muted);margin-top:14px}
+.submit-btn{width:100%;margin-top:21px;padding:14px;border:0;border-radius:11px;
+color:white;font-weight:850;background:linear-gradient(110deg,#3478ef,#655de5);
+box-shadow:0 8px 22px #315fce25;transition:.25s}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px #315fce4c}
+.msg{padding:13px;border-radius:10px;font-size:12px;line-height:1.6;margin:15px 0}
+.msg.success{background:#3bdb9810;border:1px solid #3bdb9840;color:#83e8b6}
+.msg.error{background:#ff536b10;border:1px solid #ff536b40;color:#ff9eaa}
+
+.location-panel{border:1px solid var(--line);border-radius:18px;overflow:hidden;
+background:#101e32}
+.location-head{padding:22px}
+.location-head h3{margin:0 0 8px;font-size:17px}
+.location-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.map-visual{height:210px;position:relative;overflow:hidden;
+background-color:#10263a;
+background-image:linear-gradient(#67a6f31a 1px,transparent 1px),
+linear-gradient(90deg,#67a6f31a 1px,transparent 1px);
+background-size:28px 28px}
+.map-visual:after{content:"";position:absolute;top:-100%;left:0;width:100%;height:80%;
+background:linear-gradient(transparent,#54e0a010,transparent);animation:scan 5s linear infinite}
+.map-road{position:absolute;height:13px;background:#263e57;border:1px solid #3b5570}
+.road1{width:130%;left:-10%;top:45%;transform:rotate(-23deg)}
+.road2{width:120%;left:0;top:60%;transform:rotate(31deg)}
+.road3{width:90%;left:25%;top:20%;transform:rotate(72deg)}
+.map-pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+height:48px;width:48px;border-radius:50% 50% 50% 8px;transform-origin:center;
+rotate:-45deg;display:grid;place-items:center;background:linear-gradient(135deg,#4b8dff,#32d8c4);
+box-shadow:0 0 0 9px #4b8dff17,0 0 35px #4b8dff55;animation:float 3s infinite}
+.map-pin span{rotate:45deg;font-size:20px}
+.map-caption{position:absolute;bottom:12px;left:12px;right:12px;
+padding:10px 12px;background:#07111fdc;border:1px solid var(--line);
+border-radius:9px;font-size:10px;color:#b9cce4;z-index:2}
+.location-foot{padding:17px;display:grid;gap:10px}
+.location-foot .btn{width:100%}
+.small-note{font-size:10px;color:var(--muted);line-height:1.7}
+
+.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{border:1px solid var(--line);border-radius:12px;padding:16px;background:#ffffff03}
+summary{font-size:12px;font-weight:750;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--cyan);font-size:17px}
+details[open] summary:after{content:"−"}
+details p{font-size:11px;line-height:1.8;color:var(--muted);margin:13px 0 0}
+.footer{border-top:1px solid var(--line);padding:25px 5%;display:flex;
+justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);
+font-size:11px;position:relative;z-index:1}
+.footer b{color:var(--cyan)}
+
+.modal-backdrop{position:fixed;inset:0;z-index:50;background:#020711cc;
+backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.show{display:flex;animation:rise .2s both}
+.modal{width:min(540px,100%);max-height:85vh;overflow:auto;border:1px solid #7695c33b;
+border-radius:20px;padding:26px;background:linear-gradient(145deg,#14243b,#0b1728);
+box-shadow:0 30px 100px #0009;position:relative}
+.modal-close{float:right;background:#ffffff0c;border:1px solid var(--line);
+color:white;border-radius:9px;padding:8px 11px}
+.modal h2{font-size:24px;margin:20px 0 10px}
+.modal p,.modal li{font-size:13px;line-height:1.8;color:#afc1da}
+.modal li{margin:7px 0}
+.modal .modal-icon{font-size:38px}
+.toast{position:fixed;bottom:22px;right:22px;z-index:80;max-width:calc(100% - 44px);
+padding:14px 18px;background:#14243b;border:1px solid #4ce2d055;
+border-radius:12px;color:white;font-size:12px;box-shadow:0 15px 40px #0005;
+opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+ transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+@media(max-width:1050px){
+ .helplines{grid-template-columns:repeat(2,1fr)}
+ .hero{grid-template-columns:1fr .55fr;padding:30px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .form-layout{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .topbar{height:68px;padding:0 4%}
+ .menu-btn{display:block}
+ .navlinks{display:none;position:absolute;top:68px;left:0;right:0;
+ padding:15px 5%;background:#091526;border-bottom:1px solid var(--line);
+ flex-direction:column;align-items:stretch}
+ .navlinks.open{display:flex}
+ .navlinks a{padding:13px}
+ .status-pill{font-size:0;padding:10px}.status-pill .dot{width:8px;height:8px}
+ main{padding:22px 4% 50px}
+ .hero{grid-template-columns:1fr;padding:26px 22px}
+ .hero-visual{min-height:145px}
+ .radar{width:150px;height:150px}
+ .radar-core{width:58px;height:58px;border-radius:18px;font-size:25px}
+ .radar:before{inset:15px}.radar:after{inset:37px}
+ .section-head{align-items:start}
+ .two-col{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .faq-list{grid-template-columns:1fr}
+ .footer{padding:22px 4%}
+}
+@media(max-width:430px){
+ .brand{font-size:16px;gap:8px}.brand-icon{height:36px;width:36px}
+ .helplines{grid-template-columns:1fr 1fr;gap:9px}
+ .help-card{padding:13px}
+ .help-card .big-icon{font-size:23px;margin-bottom:12px}
+ .help-card h3{font-size:12px}.help-card p{font-size:10px}
+ .help-number{font-size:24px}
+ .call-btn{font-size:10px;padding:10px 5px}
+ .stats{gap:9px}.stat{padding:14px}
+ .stat strong{font-size:22px}
+ .disaster-grid{gap:9px}
+ .disaster-card{padding:13px;min-height:160px}
+ .panel,.form-card{padding:17px}
+ .hero-actions .btn{flex:1}
+}
+</style>
+</head>
+
+<body>
+<div id="particles"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<header class="topbar">
+ <a class="brand" th:href="@{/dashboard}">
+  <span class="brand-icon">🏡</span>
+  <span style="color:white">GramTwin <span>360</span></span>
+ </a>
+
+ <nav class="navlinks" id="navlinks">
+  <a th:href="@{/dashboard}">Dashboard</a>
+  <a th:href="@{/map}">Village Map</a>
+  <a href="#helplines">Helplines</a>
+  <a href="#disasters">Disaster Hub</a>
+  <a href="#report">Report Incident</a>
+ </nav>
+
+ <div class="nav-right">
+  <div class="status-pill"><span class="dot"></span> SAFETY CENTER</div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation">☰</button>
+ </div>
+</header>
+
+<main>
+ <div class="breadcrumb">Home / <span>Safety & Resilience</span> / Emergency Center</div>
+
+ <section class="hero">
+  <div>
+   <div class="eyebrow">VILLAGE SAFETY NETWORK</div>
+   <h1>Every Second Matters.<br><span class="gradient-text">Stay Ready. Stay Safe.</span></h1>
+   <p>
+    Your village's emergency information and disaster preparedness hub.
+    Find important helplines, locate your incident, learn safety procedures
+    and submit a report through one connected interface.
+   </p>
+   <div class="hero-actions">
+    <a href="#helplines" class="btn btn-red">🚨 Emergency Helplines</a>
+    <a href="#report" class="btn btn-ghost">＋ Report an Incident</a>
+   </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+   <div class="radar">
+    <div class="radar-sweep"></div>
+    <span class="radar-point p1"></span>
+    <span class="radar-point p2"></span>
+    <span class="radar-point p3"></span>
+    <div class="radar-core">🛡️</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="stats reveal">
+  <div class="stat">
+   <div class="stat-top"><span class="mini-label">EMERGENCY ACCESS</span><span class="stat-icon icon-red">🚨</span></div>
+   <strong>112</strong>
+   <small>Pan-India emergency number</small>
+   <div class="stat-foot">↗ Quick access below</div>
+  </div>
+  <div class="stat">
+   <div class="stat-top"><span class="mini-label">SAFETY GUIDES</span><span class="stat-icon icon-blue">📘</span></div>
+   <strong>04+</strong>
+   <small>Interactive disaster guides</small>
+   <div class="stat-foot">↗ Click to learn</div>
+  </div>
+  <div class="stat">
+   <div class="stat-top"><span class="mini-label">LOCATION TOOLS</span><span class="stat-icon icon-green">📍</span></div>
+   <strong>GPS</strong>
+   <small>Browser-based location access</small>
+   <div class="stat-foot">↗ Permission required</div>
+  </div>
+  <div class="stat">
+   <div class="stat-top"><span class="mini-label">LOCAL TIME</span><span class="stat-icon icon-amber">◷</span></div>
+   <strong class="clock" id="clock">--:--:--</strong>
+   <small id="clockLabel">Your device time</small>
+   <div class="stat-foot" id="clockDate">Updating clock…</div>
+  </div>
+ </section>
+
+ <section class="section reveal" id="helplines">
+  <div class="section-head">
+   <div><h2>🚨 Emergency Helplines</h2>
+    <p>Tap a call action to open your device's calling app.</p></div>
+   <span class="mini-label">QUICK RESPONSE</span>
+  </div>
+
+  <div class="helplines">
+   <article class="help-card">
+    <span class="big-icon">🚨</span><h3>National Emergency</h3>
+    <p>For urgent police, fire or medical emergencies.</p>
+    <div class="help-number">112</div>
+    <a class="call-btn" href="tel:112">☎ Call 112 ↗</a>
+   </article>
+   <article class="help-card">
+    <span class="big-icon">🚑</span><h3>Ambulance</h3>
+    <p>Medical emergency assistance. Local service availability may vary.</p>
+    <div class="help-number">108</div>
+    <a class="call-btn" href="tel:108">☎ Call 108 ↗</a>
+   </article>
+   <article class="help-card">
+    <span class="big-icon">👮</span><h3>Police Assistance</h3>
+    <p>For immediate threats, crime or public safety emergencies.</p>
+    <div class="help-number">112</div>
+    <a class="call-btn" href="tel:112">☎ Call Police ↗</a>
+   </article>
+   <article class="help-card">
+    <span class="big-icon">🔥</span><h3>Fire & Rescue</h3>
+    <p>For fire-related emergencies and urgent rescue assistance.</p>
+    <div class="help-number">112</div>
+    <a class="call-btn" href="tel:112">☎ Call Emergency ↗</a>
+   </article>
+  </div>
+
+  <div class="disclaimer">
+   <span>ⓘ</span>
+   <div><b>Important:</b> This website is a project prototype, not an emergency dispatch service.
+    It does not send your location to authorities or guarantee a response. For an actual emergency,
+    contact official emergency services directly. Do not wait for this website.</div>
+  </div>
+ </section>
+
+ <section class="section reveal" id="disasters">
+  <div class="section-head">
+   <div><h2>🌦️ Disaster Management Hub</h2>
+    <p>Select a topic to open safety instructions and recommended precautions.</p></div>
+   <span class="mini-label">LEARN • PREPARE • RESPOND</span>
+  </div>
+
+  <div class="two-col">
+   <div class="panel">
+    <div class="disaster-grid">
+     <button type="button" class="disaster-card" data-safety="flood">
+      <span class="emoji">🌧️</span><span class="arrow">↗</span>
+      <h3>Flood & Heavy Rain</h3><p>Rising water, evacuation and flood precautions.</p>
+      <span class="tag danger">WEATHER RISK</span>
+     </button>
+     <button type="button" class="disaster-card" data-safety="fire">
+      <span class="emoji">🔥</span><span class="arrow">↗</span>
+      <h3>Fire Emergency</h3><p>Escape routes, smoke safety and rescue guidance.</p>
+      <span class="tag danger">FIRE SAFETY</span>
+     </button>
+     <button type="button" class="disaster-card" data-safety="earthquake">
+      <span class="emoji">🌍</span><span class="arrow">↗</span>
+      <h3>Earthquake</h3><p>Protect yourself during shaking and after it stops.</p>
+      <span class="tag warn">BE PREPARED</span>
+     </button>
+     <button type="button" class="disaster-card" data-safety="heat">
+      <span class="emoji">☀️</span><span class="arrow">↗</span>
+      <h3>Heatwave</h3><p>Hydration, shade and heat-related illness precautions.</p>
+      <span class="tag warn">HEAT SAFETY</span>
+     </button>
+     <button type="button" class="disaster-card" data-safety="storm">
+      <span class="emoji">⛈️</span><span class="arrow">↗</span>
+      <h3>Storm & Lightning</h3><p>Safer shelter and outdoor storm precautions.</p>
+      <span class="tag">STORM SAFETY</span>
+     </button>
+     <button type="button" class="disaster-card" data-safety="medical">
+      <span class="emoji">🩺</span><span class="arrow">↗</span>
+      <h3>Medical Emergency</h3><p>Get professional assistance and share clear details.</p>
+      <span class="tag">HEALTH & SAFETY</span>
+     </button>
+    </div>
+   </div>
+
+   <aside class="panel">
+    <h3 style="margin:0 0 8px;font-size:17px">🎒 Emergency Readiness Checklist</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0">
+     Tick the items you have prepared. Your progress updates on this page.
+    </p>
+    <div class="progress-track"><div class="progress-bar" id="checkProgress"></div></div>
+    <div class="progress-text"><span id="checkCount">0 of 5 completed</span><span id="checkPercent">0%</span></div>
+
+    <div class="preparedness" id="checklist" style="margin-top:15px">
+     <label class="check-row"><input type="checkbox"><span>Keep emergency contacts available.</span></label>
+     <label class="check-row"><input type="checkbox"><span>Know a safe exit and meeting point.</span></label>
+     <label class="check-row"><input type="checkbox"><span>Keep drinking water and essential supplies ready.</span></label>
+     <label class="check-row"><input type="checkbox"><span>Keep essential medicines and a first-aid kit.</span></label>
+     <label class="check-row"><input type="checkbox"><span>Follow official weather and disaster advisories.</span></label>
+    </div>
+    <button class="btn btn-ghost" id="resetChecklist" type="button" style="width:100%;margin-top:15px">↻ Reset Checklist</button>
+   </aside>
+  </div>
+ </section>
+
+ <section class="section reveal" id="report">
+  <div class="section-head">
+   <div><h2>📝 Village Incident Reporting</h2>
+    <p>Record a local incident for project demonstration and follow-up.</p></div>
+   <span class="mini-label">REPORT & RECORD</span>
+  </div>
+
+  <div class="form-layout">
+   <section class="form-card">
+    <h3 style="font-size:17px;margin:0 0 8px">Submit an Incident Report</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0">
+     Fields marked * are required. The report is stored through the configured backend.
+    </p>
+
+    <div th:if="${success}" class="msg success" th:text="${success}" role="status"></div>
+    <div th:if="${error}" class="msg error" th:text="${error}" role="alert"></div>
+
+    <form th:action="@{/emergency/report}" method="post" id="reportForm">
+     <div class="form-grid">
+      <div class="field">
+       <label for="name">Full Name *</label>
+       <input id="name" name="name" type="text" maxlength="100" required autocomplete="name" placeholder="Enter your name">
+      </div>
+      <div class="field">
+       <label for="phone">Contact Number *</label>
+       <input id="phone" name="phone" type="tel" maxlength="16" required autocomplete="tel"
+        pattern="[0-9+\-\s]{8,16}" placeholder="Your phone number">
+      </div>
+      <div class="field full">
+       <label for="emergencyType">Incident Category *</label>
+       <select id="emergencyType" name="emergencyType" required>
+        <option value="">Choose an incident type</option>
+        <option value="Medical">Medical Emergency</option>
+        <option value="Fire">Fire</option>
+        <option value="Flood">Flood / Heavy Rain</option>
+        <option value="Road Damage">Road / Bridge Damage</option>
+        <option value="Water Supply">Water Supply Problem</option>
+        <option value="Public Safety">Public Safety</option>
+        <option value="Crop Damage">Crop Damage</option>
+        <option value="Other">Other</option>
+       </select>
+      </div>
+      <div class="field full">
+       <label for="location">Incident Location *</label>
+       <input id="location" name="location" type="text" maxlength="250" required placeholder="Village, area or landmark">
+       <div class="location-actions">
+        <button type="button" class="btn btn-ghost" id="getLocation">📍 Get My Location</button>
+        <a href="#" class="btn btn-ghost" id="openMap" target="_blank" rel="noopener" hidden>🗺️ Open Map</a>
+       </div>
+       <p id="locationStatus" class="small-note" role="status">Location access requires your permission.</p>
+      </div>
+      <div class="field full">
+       <label for="description">Incident Details</label>
+       <textarea id="description" name="description" maxlength="2000" placeholder="What happened? Add useful details without sharing unnecessary personal information."></textarea>
+      </div>
+     </div>
+
+     <button type="submit" class="submit-btn" id="submitBtn">Submit Incident Report →</button>
+     <p class="form-note">Privacy note: Only submit information you are comfortable sharing with this application's operator. This form is not a substitute for contacting emergency services.</p>
+    </form>
+   </section>
+
+   <aside class="location-panel">
+    <div class="location-head">
+     <h3>📍 Incident Location Tools</h3>
+     <p>Use your browser's location permission to fill coordinates into the incident location field. You can also type the location manually.</p>
+    </div>
+    <div class="map-visual" aria-label="Decorative map preview">
+     <div class="map-road road1"></div><div class="map-road road2"></div><div class="map-road road3"></div>
+     <div class="map-pin"><span>📍</span></div>
+     <div class="map-caption" id="mapCaption">LOCATION PREVIEW · No coordinates loaded</div>
+    </div>
+    <div class="location-foot">
+     <button type="button" class="btn btn-primary" id="locationAgain">⌖ Detect My Location</button>
+     <a href="https://www.openstreetmap.org/" class="btn btn-ghost" target="_blank" rel="noopener">Open OpenStreetMap ↗</a>
+     <div class="small-note">The map illustration is decorative. It is not a live map or a verified incident location. Coordinates are added to the form only; the report saves them as part of the location text.</div>
+    </div>
+   </aside>
+  </div>
+ </section>
+
+ <section class="section reveal">
+  <div class="section-head">
+   <div><h2>❓ Safety Knowledge Center</h2>
+    <p>Quick answers to common emergency-preparedness questions.</p></div>
+  </div>
+  <div class="faq-list">
+   <details><summary>What should I do during a real emergency?</summary>
+    <p>Move to safety if possible and contact the appropriate official emergency service. In India, 112 is the pan-India emergency number. Do not wait for this website to respond.</p>
+   </details>
+   <details><summary>Does this page provide live disaster alerts?</summary>
+    <p>No. This prototype provides general safety information. It does not currently connect to a live government alert feed, weather warning service or emergency dispatch system.</p>
+   </details>
+   <details><summary>Will the website automatically send my report to police?</summary>
+    <p>No. The form posts to your configured Spring Boot application and can save a database record. It does not automatically notify police, ambulance, fire services or local authorities.</p>
+   </details>
+   <details><summary>Why does location access not work?</summary>
+    <p>Check that the page is opened on localhost or a secure HTTPS connection, that location services are enabled, and that your browser has permission. You can always type the location manually.</p>
+   </details>
+  </div>
+ </section>
+</main>
+
+<footer class="footer">
+ <div><b>GramTwin 360</b> · A Digital Twin for a Safer, Smarter & More Resilient Village</div>
+ <div>Emergency & Disaster Support · Student Prototype</div>
+</footer>
+
+<div class="modal-backdrop" id="safetyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal">
+  <button type="button" class="modal-close" id="closeModal" aria-label="Close safety guide">✕ Close</button>
+  <div class="modal-icon" id="modalIcon">🌧️</div>
+  <h2 id="modalTitle">Safety Guide</h2>
+  <p id="modalIntro"></p>
+  <ul id="modalTips"></ul>
+  <div class="disclaimer"><span>ⓘ</span><div>General safety guidance only. Follow instructions from official emergency responders and local authorities.</div></div>
+  <button type="button" class="btn btn-primary" id="modalDone" style="width:100%;margin-top:17px">Got it ✓</button>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+ const $ = id => document.getElementById(id);
+
+ // Mobile navigation
+ $('menuBtn').addEventListener('click', function(){
+   $('navlinks').classList.toggle('open');
+ });
+ document.querySelectorAll('#navlinks a').forEach(a => {
+   a.addEventListener('click', () => $('navlinks').classList.remove('open'));
+ });
+
+ // Local device clock, not a live server-status indicator
+ function updateClock(){
+   const now = new Date();
+   $('clock').textContent = now.toLocaleTimeString([], {
+     hour:'2-digit',minute:'2-digit',second:'2-digit'
+   });
+   $('clockDate').textContent = now.toLocaleDateString([], {
+     weekday:'short',day:'numeric',month:'short',year:'numeric'
+   });
+ }
+ updateClock();
+ setInterval(updateClock,1000);
+
+ // Reveal sections on scroll
+ if ('IntersectionObserver' in window) {
+   const observer = new IntersectionObserver(entries => {
+     entries.forEach(entry => {
+       if(entry.isIntersecting){
+         entry.target.classList.add('visible');
+         observer.unobserve(entry.target);
+       }
+     });
+   },{threshold:.08});
+   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+ } else {
+   document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+ }
+
+ // Toast feedback
+ let toastTimer;
+ function toast(message){
+   $('toast').textContent = message;
+   $('toast').classList.add('show');
+   clearTimeout(toastTimer);
+   toastTimer = setTimeout(()=>$('toast').classList.remove('show'),3500);
+ }
+
+ // Interactive safety guide data
+ const guides = {
+   flood:{
+     icon:'🌧️',title:'Flood & Heavy Rain Safety',
+     intro:'Floodwater can be dangerous even when it looks shallow.',
+     tips:[
+       'Move to higher ground if water is rising and follow official evacuation orders.',
+       'Never walk, swim or drive through floodwater.',
+       'Stay away from drains, streams, damaged bridges and fallen power lines.',
+       'Keep drinking water, medicines and essential documents ready if evacuation is advised.',
+       'Call 112 for urgent emergency assistance.'
+     ]
+   },
+   fire:{
+     icon:'🔥',title:'Fire Emergency Safety',
+     intro:'Your priority is to get away from danger and call for professional help.',
+     tips:[
+       'Leave the affected building using a safe exit; do not use lifts.',
+       'If there is smoke, stay low while moving towards a safe exit.',
+       'Never re-enter a burning building to collect belongings.',
+       'Do not attempt to fight a large or spreading fire.',
+       'Call 112 from a safe location.'
+     ]
+   },
+   earthquake:{
+     icon:'🌍',title:'Earthquake Safety',
+     intro:'Protect your head and neck and reduce exposure to falling objects.',
+     tips:[
+       'Drop, cover and hold on during shaking.',
+       'Stay away from windows, glass and heavy furniture that may fall.',
+       'If outdoors, move away from buildings, trees and power lines if possible.',
+       'After shaking stops, watch for damaged structures and follow official guidance.',
+       'Be prepared for aftershocks.'
+     ]
+   },
+   heat:{
+     icon:'☀️',title:'Heatwave Safety',
+     intro:'High temperatures can cause serious heat-related illness.',
+     tips:[
+       'Drink water regularly and avoid waiting until you feel very thirsty.',
+       'Stay in shade or a cool indoor place during the hottest hours.',
+       'Wear light, loose-fitting clothing where appropriate.',
+       'Check on children, older adults and others who may need assistance.',
+       'Seek urgent medical help for confusion, collapse or suspected severe heat illness.'
+     ]
+   },
+   storm:{
+     icon:'⛈️',title:'Storm & Lightning Safety',
+     intro:'Strong winds and lightning can make open areas unsafe.',
+     tips:[
+       'Move into a substantial building or enclosed vehicle when lightning is nearby.',
+       'Stay away from trees, open fields, rooftops and exposed metal structures.',
+       'Avoid damaged electrical wires and flooded roads.',
+       'Secure loose outdoor items only if it is safe to do so before a storm.',
+       'Follow official weather warnings and evacuation instructions.'
+     ]
+   },
+   medical:{
+     icon:'🩺',title:'Medical Emergency Guidance',
+     intro:'Get qualified emergency help promptly for serious or life-threatening symptoms.',
+     tips:[
+       'Call 112 or the appropriate local medical emergency service.',
+       'Give the dispatcher your location and a clear description of the problem.',
+       'Follow the emergency operator’s instructions.',
+       'Do not give food, drink or medication to an unconscious person.',
+       'Only provide first aid or CPR within your training and follow dispatcher guidance.'
+     ]
+   }
+ };
+
+ function openGuide(key){
+   const guide = guides[key];
+   if(!guide) return;
+   $('modalIcon').textContent = guide.icon;
+   $('modalTitle').textContent = guide.title;
+   $('modalIntro').textContent = guide.intro;
+   const list = $('modalTips');
+   list.replaceChildren();
+   guide.tips.forEach(tip=>{
+     const li = document.createElement('li');
+     li.textContent = tip;
+     list.appendChild(li);
+   });
+   $('safetyModal').classList.add('show');
+   document.body.style.overflow='hidden';
+   $('closeModal').focus();
+ }
+ function closeGuide(){
+   $('safetyModal').classList.remove('show');
+   document.body.style.overflow='';
+ }
+ document.querySelectorAll('[data-safety]').forEach(card=>{
+   card.addEventListener('click',()=>openGuide(card.dataset.safety));
+ });
+ $('closeModal').addEventListener('click',closeGuide);
+ $('modalDone').addEventListener('click',closeGuide);
+ $('safetyModal').addEventListener('click',e=>{
+   if(e.target === $('safetyModal')) closeGuide();
+ });
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape') closeGuide();
+ });
+
+ // Readiness checklist progress
+ const checks = Array.from(document.querySelectorAll('#checklist input[type=checkbox]'));
+ function updateChecklist(){
+   const done = checks.filter(c=>c.checked).length;
+   const percent = Math.round(done/checks.length*100);
+   $('checkProgress').style.width=percent+'%';
+   $('checkCount').textContent=done+' of '+checks.length+' completed';
+   $('checkPercent').textContent=percent+'%';
+ }
+ checks.forEach(c=>c.addEventListener('change',updateChecklist));
+ $('resetChecklist').addEventListener('click',()=>{
+   checks.forEach(c=>c.checked=false);
+   updateChecklist();
+   toast('Readiness checklist reset.');
+ });
+ updateChecklist();
+
+ // Geolocation: fills the form; does not separately save GPS data
+ function detectLocation(){
+   const status = $('locationStatus');
+   const input = $('location');
+   const map = $('openMap');
+   if(!navigator.geolocation){
+     status.textContent='Your browser does not support location. Enter it manually.';
+     toast('Location is not supported by this browser.');
+     return;
+   }
+   status.textContent='Requesting browser location permission…';
+   $('mapCaption').textContent='Locating…';
+
+   navigator.geolocation.getCurrentPosition(position=>{
+     const lat = position.coords.latitude;
+     const lon = position.coords.longitude;
+     input.value = lat.toFixed(6)+', '+lon.toFixed(6);
+     map.href='https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+
+       '#map=16/'+lat+'/'+lon;
+     map.hidden=false;
+     status.textContent='Coordinates added to the form. Verify the location before submitting.';
+     $('mapCaption').textContent='COORDINATES · '+lat.toFixed(5)+', '+lon.toFixed(5);
+     toast('Location added to the incident form.');
+   },error=>{
+     const message = error.code===1
+       ? 'Permission denied. Allow location access or enter the location manually.'
+       : error.code===2
+       ? 'Location is unavailable. Please enter the location manually.'
+       : 'Location request timed out. Please try again.';
+     status.textContent=message;
+     $('mapCaption').textContent='LOCATION UNAVAILABLE · Enter location manually';
+     toast(message);
+   },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+ }
+ $('getLocation').addEventListener('click',detectLocation);
+ $('locationAgain').addEventListener('click',detectLocation);
+
+ // Frontend validation and confirmation before posting to the existing backend
+ $('reportForm').addEventListener('submit',function(event){
+   if(!this.checkValidity()){
+     event.preventDefault();
+     this.reportValidity();
+     return;
+   }
+   const confirmed = window.confirm(
+     'Submit this incident report to the GramTwin 360 application? '+
+     'This does not contact emergency services.'
+   );
+   if(!confirmed){
+     event.preventDefault();
+     return;
+   }
+   $('submitBtn').textContent='Submitting report…';
+   $('submitBtn').disabled=true;
+ });
+
+ // Explain that call links require a calling-capable device
+ document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
+   link.addEventListener('click',()=>{
+     toast('Your device may ask which calling app to use.');
+   });
+ });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Management | GramTwin360</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: Arial, sans-serif;
+            background: #f1f8fb; color: #203746;
+        }
+        header {
+            background: linear-gradient(135deg, #126782, #1597a8);
+            color: white; padding: 25px 18px; text-align: center;
+        }
+        header h1 { margin: 0 0 8px; }
+        header p { margin: 0; }
+        main { max-width: 1050px; margin: 28px auto; padding: 0 18px; }
+        .intro { text-align: center; margin-bottom: 22px; }
+        .intro h2 { margin-bottom: 8px; color: #126782; }
+        .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .option {
+            border: 1px solid #d4e7ed; background: white; border-radius: 14px;
+            padding: 22px; text-align: left; cursor: pointer; min-height: 150px;
+            box-shadow: 0 4px 12px rgba(18, 103, 130, .07);
+            transition: transform .15s, border-color .15s;
+        }
+        .option:hover { transform: translateY(-2px); border-color: #1597a8; }
+        .emoji { font-size: 30px; display: block; margin-bottom: 12px; }
+        .option h3 { margin: 0 0 8px; color: #126782; }
+        .option p { margin: 0; color: #5c717b; line-height: 1.5; }
+        .panel {
+            display: none; margin-top: 20px; background: white; padding: 24px;
+            border-radius: 14px; border: 1px solid #d4e7ed;
+            box-shadow: 0 4px 12px rgba(18, 103, 130, .06);
+        }
+        .panel.active { display: block; }
+        .panel h2 { margin-top: 0; color: #126782; }
+        .back {
+            background: #e6f4f7; color: #126782; margin-bottom: 16px;
+        }
+        label { display: block; font-weight: bold; margin: 14px 0 7px; }
+        input, select {
+            width: 100%; padding: 12px; border: 1px solid #c7dce3;
+            border-radius: 8px; font-size: 15px; background: white;
+        }
+        .action {
+            background: #126782; color: white; border: 0; border-radius: 8px;
+            padding: 12px 18px; margin-top: 16px; cursor: pointer; font-size: 15px;
+        }
+        .action:hover { background: #0c5268; }
+        .result {
+            margin-top: 18px; padding: 15px; border-radius: 9px;
+            background: #eef8fa; line-height: 1.7; overflow-wrap: anywhere;
+        }
+        .muted { color: #5c717b; font-size: 13px; line-height: 1.5; }
+        ul { line-height: 1.8; padding-left: 22px; }
+        footer { text-align: center; padding: 24px; color: #5c717b; }
+        @media (max-width: 650px) {
+            .grid { grid-template-columns: 1fr; }
+            .option { min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>💧 GramTwin360</h1>
+    <p>Water Management for Smarter Villages</p>
+</header>
+
+<main>
+    <div id="homeView">
+        <div class="intro">
+            <h2>Water Management</h2>
+            <p>Select a service to get started.</p>
+        </div>
+        <div class="grid">
+            <button class="option" type="button" data-panel="availability">
+                <span class="emoji">🚰</span>
+                <h3>Water Availability</h3>
+                <p>Estimate how long your stored water may last.</p>
+            </button>
+            <button class="option" type="button" data-panel="quality">
+                <span class="emoji">🧪</span>
+                <h3>Water Quality Report</h3>
+                <p>Record observations and see safe next steps.</p>
+            </button>
+            <button class="option" type="button" data-panel="saving">
+                <span class="emoji">🌿</span>
+                <h3>Water-Saving Tips</h3>
+                <p>Practical ways to reduce water waste at home and on farms.</p>
+            </button>
+            <button class="option" type="button" data-panel="rainwater">
+                <span class="emoji">🌧️</span>
+                <h3>Rainwater Harvesting</h3>
+                <p>Estimate potential rainwater collection from a roof.</p>
+            </button>
+        </div>
+    </div>
+
+    <section class="panel" id="availability">
+        <button class="action back" type="button">← Back to Water Management</button>
+        <h2>🚰 Water Availability</h2>
+        <p>Enter your stored water and estimated daily use.</p>
+        <label for="waterStored">Water currently available (litres)</label>
+        <input id="waterStored" type="number" min="0" step="any" placeholder="e.g. 5000">
+        <label for="dailyUse">Estimated daily water use (litres/day)</label>
+        <input id="dailyUse" type="number" min="0.01" step="any" placeholder="e.g. 600">
+        <button class="action" id="availabilityBtn" type="button">Calculate Availability</button>
+        <div class="result" id="availabilityResult" hidden></div>
+        <p class="muted">This is a simple estimate based only on the values entered. It does not measure a real tank, well, or village water supply.</p>
+    </section>
+
+    <section class="panel" id="quality">
+        <button class="action back" type="button">← Back to Water Management</button>
+        <h2>🧪 Water Quality Report</h2>
+        <p>Record what you observe about a water source.</p>
+        <label for="sourceName">Water source</label>
+        <input id="sourceName" type="text" placeholder="e.g. Village well / tap">
+        <label for="appearance">Appearance</label>
+        <select id="appearance">
+            <option value="">-- Select appearance --</option>
+            <option>Clear</option><option>Cloudy or muddy</option><option>Unusual colour</option>
+        </select>
+        <label for="smell">Smell</label>
+        <select id="smell">
+            <option value="">-- Select smell --</option>
+            <option>No unusual smell</option><option>Unusual smell</option>
+        </select>
+        <label for="concern">Other concern (optional)</label>
+        <input id="concern" type="text" placeholder="e.g. recent flooding">
+        <button class="action" id="qualityBtn" type="button">Create Observation Report</button>
+        <div class="result" id="qualityResult" hidden></div>
+        <p class="muted">Appearance and smell cannot confirm whether water is safe to drink. If quality is uncertain, use a verified safe source and contact your local water authority or health department for testing.</p>
+    </section>
+
+    <section class="panel" id="saving">
+        <button class="action back" type="button">← Back to Water Management</button>
+        <h2>🌿 Water-Saving Tips</h2>
+        <ul>
+            <li>Repair leaking taps, pipes, and irrigation lines promptly.</li>
+            <li>Water plants during cooler parts of the day to reduce evaporation.</li>
+            <li>Use drip irrigation where suitable and maintain the system properly.</li>
+            <li>Mulch around plants to help soil retain moisture.</li>
+            <li>Reuse suitable household water for non-edible plants only when safe and permitted.</li>
+            <li>Keep wells, tanks, and water storage containers covered and clean.</li>
+            <li>Do not dump chemicals, oil, or waste near wells, streams, or ponds.</li>
+        </ul>
+        <p class="muted">Choose practices suited to your crop, soil, local rules, and water source.</p>
+    </section>
+
+    <section class="panel" id="rainwater">
+        <button class="action back" type="button">← Back to Water Management</button>
+        <h2>🌧️ Rainwater Harvesting Calculator</h2>
+        <p>Estimate how much rainwater a roof might collect.</p>
+        <label for="roofArea">Roof area (square metres)</label>
+        <input id="roofArea" type="number" min="0" step="any" placeholder="e.g. 100">
+        <label for="rainfall">Rainfall (millimetres)</label>
+        <input id="rainfall" type="number" min="0" step="any" placeholder="e.g. 50">
+        <label for="efficiency">Collection efficiency (%)</label>
+        <input id="efficiency" type="number" min="0" max="100" step="any" value="80">
+        <button class="action" id="rainBtn" type="button">Estimate Collection</button>
+        <div class="result" id="rainResult" hidden></div>
+        <p class="muted">Estimate = roof area × rainfall × collection efficiency. Actual collection depends on roof material, runoff, filters, leaks, and storage capacity. Collected water is not automatically safe to drink.</p>
+    </section>
+</main>
+
+<footer>GramTwin360 | Every Drop Matters</footer>
+
+<script>
+"use strict";
+
+const homeView = document.getElementById("homeView");
+const panels = document.querySelectorAll(".panel");
+
+function showPanel(id) {
+    homeView.style.display = "none";
+    panels.forEach(panel => panel.classList.toggle("active", panel.id === id));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showHome() {
+    panels.forEach(panel => panel.classList.remove("active"));
+    homeView.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-panel]").forEach(button => {
+    button.addEventListener("click", () => showPanel(button.dataset.panel));
+});
+
+document.querySelectorAll(".back").forEach(button => {
+    button.addEventListener("click", showHome);
+});
+
+function showResult(id, message) {
+    const element = document.getElementById(id);
+    element.textContent = message;
+    element.hidden = false;
+}
+
+document.getElementById("availabilityBtn").addEventListener("click", () => {
+    const stored = Number(document.getElementById("waterStored").value);
+    const daily = Number(document.getElementById("dailyUse").value);
+
+    if (document.getElementById("waterStored").value === "" ||
+        document.getElementById("dailyUse").value === "" ||
+        !Number.isFinite(stored) || !Number.isFinite(daily) ||
+        stored < 0 || daily <= 0) {
+        showResult("availabilityResult", "Enter valid values: water must be 0 or more litres, and daily use must be greater than 0.");
+        return;
+    }
+
+    const days = stored / daily;
+    showResult("availabilityResult",
+        "Estimated supply duration: " + days.toFixed(1) +
+        " days (" + (days * 24).toFixed(1) +
+        " hours), assuming daily use stays constant and no additional water enters the supply.");
+});
+
+document.getElementById("qualityBtn").addEventListener("click", () => {
+    const source = document.getElementById("sourceName").value.trim();
+    const appearance = document.getElementById("appearance").value;
+    const smell = document.getElementById("smell").value;
+    const concern = document.getElementById("concern").value.trim();
+
+    if (!source || !appearance || !smell) {
+        showResult("qualityResult", "Please enter the water source and select both appearance and smell.");
+        return;
+    }
+
+    let message = "Observation report for: " + source +
+        ". Appearance: " + appearance + ". Smell: " + smell + ".";
+
+    if (concern) message += " Additional concern: " + concern + ".";
+
+    if (appearance !== "Clear" || smell === "Unusual smell" || concern) {
+        message += " Recommendation: avoid assuming this water is safe to drink. Use a verified safe source and request water testing from the local authority.";
+    } else {
+        message += " These observations alone cannot confirm drinking-water safety. Use an approved source and follow local testing guidance.";
+    }
+
+    showResult("qualityResult", message);
+});
+
+document.getElementById("rainBtn").addEventListener("click", () => {
+    const roofText = document.getElementById("roofArea").value;
+    const rainText = document.getElementById("rainfall").value;
+    const efficiencyText = document.getElementById("efficiency").value;
+    const roof = Number(roofText);
+    const rain = Number(rainText);
+    const efficiency = Number(efficiencyText);
+
+    if (roofText === "" || rainText === "" || efficiencyText === "" ||
+        !Number.isFinite(roof) || !Number.isFinite(rain) ||
+        !Number.isFinite(efficiency) || roof < 0 || rain < 0 ||
+        efficiency < 0 || efficiency > 100) {
+        showResult("rainResult", "Enter valid values. Roof area and rainfall must be 0 or more, and efficiency must be between 0 and 100.");
+        return;
+    }
+
+    const litres = roof * rain * (efficiency / 100);
+    showResult("rainResult",
+        "Estimated rainwater collection: " + litres.toLocaleString(undefined, { maximumFractionDigits: 1 }) +
+        " litres (" + (litres / 1000).toLocaleString(undefined, { maximumFractionDigits: 3 }) +
+        " kilolitres), before accounting for storage limits or other losses.");
+});
+</script>
+</body>
+<a class="nav-link" th:href="@{/dashboard}">
+    ← <span>Back to Dashboard</span>
+</a>
+
+<a class="logout" th:href="@{/logout}">
+    ⇥ <span>Logout</span>
+</a>
+</html>

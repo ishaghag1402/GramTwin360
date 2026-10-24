@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore My Village | GramTwin 360</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<style>
+:root{--green:#176b4d;--green2:#24845e;--mint:#e8f6ee;--ink:#18352a;--muted:#708178;--line:#e3eee7;--white:#fff;--bg:#f5f9f6;--gold:#f4b942;--shadow:0 12px 34px rgba(31,81,57,.09)}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}button,a{font:inherit}a{text-decoration:none;color:inherit}.app{display:flex;min-height:100vh}.sidebar{width:248px;background:#123f30;color:#d9eee2;padding:26px 17px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 30px}.brand-icon{width:43px;height:43px;background:#d9f4e2;border-radius:14px;display:grid;place-items:center;font-size:23px}.brand strong{display:block;color:#fff;font-size:17px;letter-spacing:.3px}.brand small{color:#a8d1b8;font-size:11px;letter-spacing:1.7px}.nav-label{font-size:10px;letter-spacing:1.8px;color:#8eb9a0;padding:12px 12px 9px}.nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:12px;margin:3px 0;font-size:13px;color:#c6e0d0;transition:.2s}.nav a:hover,.nav a.active{background:#28694f;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border-top:1px solid #32634e;padding:17px 10px 0;font-size:12px;color:#a8cbb7;line-height:1.7}.main{flex:1;min-width:0;padding:28px clamp(18px,3vw,42px) 38px;max-width:1700px;margin:0 auto;width:100%}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--green)}.top-actions{display:flex;align-items:center;gap:10px}.pill{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:12px;color:#426252;box-shadow:0 3px 12px #173e2910}.avatar{width:36px;height:36px;border-radius:50%;background:#d7f0df;display:grid;place-items:center;color:var(--green);font-weight:800}.hero{position:relative;overflow:hidden;border-radius:25px;background:linear-gradient(115deg,#124b36 0%,#19704e 60%,#3a9a68 100%);color:white;padding:30px 32px;box-shadow:var(--shadow);margin-bottom:22px}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:310px;height:310px;right:-70px;top:-165px}.hero:after{width:220px;height:220px;right:20px;top:-115px}.hero-content{position:relative;z-index:1;max-width:720px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c4eed2;font-weight:800}.hero h1{font-size:clamp(26px,3vw,37px);margin:10px 0 9px;letter-spacing:-1px}.hero p{color:#d8eee0;font-size:13px;line-height:1.7;margin:0;max-width:610px}.hero-bottom{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:21px}.hero-chip{padding:8px 11px;border:1px solid #ffffff35;background:#ffffff12;border-radius:30px;font-size:11px}.hero-btn{background:#fff;color:#176b4d;border:0;border-radius:11px;padding:11px 15px;font-weight:750;font-size:12px;cursor:pointer}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 14px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.3px}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.muted-btn{border:1px solid var(--line);background:white;color:var(--green);border-radius:10px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 18px #123f3006}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:34px;height:34px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-size:18px}.stat strong{display:block;font-size:26px;margin:10px 0 4px;letter-spacing:-.8px}.stat small{color:var(--muted);font-size:10px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:16px;margin-top:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 5px 18px #123f3006;min-width:0}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel-title h3{margin:0;font-size:15px}.panel-title span{font-size:10px;color:var(--muted)}.map-canvas{height:330px;border-radius:15px;position:relative;overflow:hidden;background:#e9f3df;background-image:radial-gradient(#c8ddb9 1px,transparent 1px);background-size:19px 19px;border:1px solid #dce9d4}.field{position:absolute;background:#d3e7be;border:1px solid #bdd9a7;border-radius:35% 18% 32% 20%;transform:rotate(-15deg)}.field.f1{width:120px;height:65px;left:4%;top:9%}.field.f2{width:85px;height:58px;right:8%;top:12%;transform:rotate(20deg)}.field.f3{width:110px;height:75px;left:5%;bottom:8%;transform:rotate(13deg)}.field.f4{width:95px;height:55px;right:10%;bottom:12%;transform:rotate(-24deg)}.river{position:absolute;left:40%;top:-12%;height:125%;width:40px;background:#a9d9e8;border:1px solid #8ec7dc;border-radius:50%;transform:rotate(22deg);opacity:.95}.road{position:absolute;background:#f8f2df;border:2px solid #dfd5b8;box-shadow:0 0 0 2px #fff8}.road.r1{height:13px;width:120%;left:-10%;top:50%;transform:rotate(-9deg)}.road.r2{height:12px;width:100%;left:0;top:50%;transform:rotate(40deg)}.road.r3{height:10px;width:90%;left:10%;top:30%;transform:rotate(75deg)}.map-label{position:absolute;z-index:2;background:#fff;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:750;color:#496453;box-shadow:0 3px 9px #174b2d18}.pin{position:absolute;z-index:4;border:0;width:37px;height:37px;border-radius:13px;background:#fff;box-shadow:0 5px 13px #174b2d30;display:grid;place-items:center;font-size:18px;cursor:pointer;transition:.2s}.pin:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 8px 17px #174b2d35}.pin:after{content:"";position:absolute;bottom:-5px;width:9px;height:9px;background:inherit;transform:rotate(45deg);z-index:-1}.pin.active{background:#176b4d;color:#fff;outline:3px solid #176b4d30}.map-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:10px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#2b9566}.facility-list{display:grid;gap:10px}.facility-search{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;margin:0 0 11px;background:#fbfdfb;font-size:12px;outline:none;transition:.2s}.facility-search:focus{border-color:#65b78a;box-shadow:0 0 0 3px #2b956618}.facility{animation:riseIn .45s both}.facility:nth-child(2){animation-delay:.04s}.facility:nth-child(3){animation-delay:.08s}.facility:nth-child(4){animation-delay:.12s}.facility:nth-child(5){animation-delay:.16s}.facility:nth-child(6){animation-delay:.2s}.facility:nth-child(7){animation-delay:.24s}.empty-results{display:none;padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px}.facility{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid #edf2ee;border-radius:13px;cursor:pointer;transition:.2s}.facility:hover{border-color:#9acbad;background:#f8fcf9}.facility-icon{width:38px;height:38px;border-radius:12px;background:#eaf7ee;display:grid;place-items:center;font-size:19px;flex-shrink:0}.facility-text{flex:1;min-width:0}.facility-text strong{display:block;font-size:12px}.facility-text small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.status{font-size:9px;color:#267d50;background:#e6f7eb;border-radius:30px;padding:5px 7px;white-space:nowrap}.lower-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:16px}.goal{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf2ee}.goal:last-child{border-bottom:0}.goal-emoji{width:38px;height:38px;border-radius:12px;background:#f0f7e9;display:grid;place-items:center;font-size:18px}.goal-info{flex:1}.goal-info strong{display:block;font-size:12px}.goal-info small{color:var(--muted);font-size:10px;display:block;margin-top:4px}.progress{height:6px;border-radius:20px;background:#edf3ee;margin-top:8px;overflow:hidden}.progress span{height:100%;display:block;border-radius:20px;background:#35a66d}.feed-item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #edf2ee}.feed-item:last-child{border:0}.feed-dot{width:9px;height:9px;border-radius:50%;background:#35a66d;margin-top:4px;flex-shrink:0}.feed-item strong{font-size:11px;display:block}.feed-item p{font-size:10px;color:var(--muted);line-height:1.5;margin:4px 0}.feed-item time{font-size:9px;color:#9aa99f}.footer{display:flex;justify-content:space-between;gap:12px;color:#93a39a;font-size:10px;margin-top:25px;padding:0 3px}.modal-backdrop{position:fixed;inset:0;background:#09291dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex;animation:fade .2s ease}.modal{background:white;width:min(450px,100%);border-radius:23px;padding:25px;box-shadow:0 25px 70px #09291d45;animation:pop .25s ease}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font-size:18px}.close{border:0;background:#eff5f0;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:18px}.modal-hero{display:grid;place-items:center;width:66px;height:66px;border-radius:22px;background:#e2f6e9;font-size:32px;margin:20px auto 12px}.modal h2{text-align:center;font-size:22px;margin:0 0 8px}.modal p{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 18px}.detail-box{background:#f4f9f5;border:1px solid #e2eee5;border-radius:14px;padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail-box small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.detail-box strong{font-size:12px}.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1;padding:12px;border-radius:11px;border:1px solid var(--line);font-weight:750;font-size:11px;cursor:pointer}.primary{background:var(--green);color:white;border-color:var(--green)!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123f30;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:30}.toast.show{display:block;animation:pop .2s ease}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:1050px){.sidebar{width:210px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.facility-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.app{display:block}.sidebar{width:100%;padding:13px 14px;display:block}.brand{padding:0 4px 10px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav a{white-space:nowrap;margin:0;padding:9px 11px}.main{padding:18px 14px 28px}.topline{margin-bottom:16px}.hero{padding:24px 20px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.layout,.lower-grid{grid-template-columns:1fr}.facility-list{grid-template-columns:1fr}.map-canvas{height:290px}.footer{flex-direction:column}.top-actions .pill{display:none}}@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat small{font-size:9px}.hero h1{font-size:26px}}
+
+/* Live location map */
+.live-map-panel{margin-top:18px;animation:riseIn .65s both}
+.live-map-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:13px}
+.live-map-head h3{margin:0;font-size:16px}.live-map-head p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.location-actions{display:flex;gap:8px;flex-wrap:wrap}
+.location-btn{border:0;background:var(--green);color:#fff;border-radius:11px;padding:11px 14px;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px #176b4d24;transition:transform .2s,box-shadow .2s}
+.location-btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px #176b4d30}.location-btn.secondary{background:#eaf7ef;color:var(--green);border:1px solid #d7eadc;box-shadow:none}
+#realMap{height:360px;border-radius:16px;overflow:hidden;border:1px solid var(--line);z-index:1;background:#e7f1e8}
+.location-status{display:flex;align-items:center;gap:9px;margin-top:11px;padding:11px 13px;border-radius:12px;background:#f4faf5;border:1px solid #e5f0e7;color:#536c5c;font-size:11px;line-height:1.5}
+.status-pulse{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#e5ad32;box-shadow:0 0 0 4px #e5ad321c}.status-pulse.live{background:#24a36a;box-shadow:0 0 0 4px #24a36a22;animation:pulseLive 1.8s infinite}
+.user-pin{width:20px;height:20px;border-radius:50% 50% 50% 0;background:#1677ff;border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 4px 14px #163e7860;position:relative}.user-pin:after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;top:4px;left:4px}
+@keyframes pulseLive{0%,100%{box-shadow:0 0 0 4px #24a36a22}50%{box-shadow:0 0 0 8px #24a36a10}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.layout,.lower-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:14px}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-bottom{display:none}.nav a{white-space:nowrap;margin:0;padding:10px}.main{padding:18px 13px}.topline{margin-bottom:16px}.hero{padding:23px 20px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.footer{flex-direction:column}#realMap{height:300px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">🌱</div><div><strong>GramTwin 360</strong><small>SMART VILLAGE</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <a th:href="@{/dashboard}" href="/dashboard"><span class="ico">▦</span> Dashboard</a>
+  <a th:href="@{/village}" href="/village"><span class="ico">🏡</span> My Village</a>
+  <a class="active" th:href="@{/map}" href="/map"><span class="ico">🗺️</span> Explore Village</a>
+  <a th:href="@{/modules}" href="/modules"><span class="ico">◈</span> Smart Modules</a>
+  <a th:href="@{/education}" href="/education"><span class="ico">🎓</span> Education</a>
+  <a th:href="@{/assistant}" href="/assistant"><span class="ico">✦</span> AI Assistant</a>
+  <a th:href="@{/reports}" href="/reports"><span class="ico">▤</span> Reports & Insights</a>
+  <a th:href="@{/settings}" href="/settings"><span class="ico">⚙</span> Settings</a>
+ </nav>
+ <div class="side-bottom">🌍 Building resilient villages<br><span style="color:#d9eee2">One community at a time.</span></div>
+</aside>
+<main class="main">
+ <div class="topline"><div class="crumb">GramTwin 360&nbsp; / &nbsp;<b>Explore Village</b></div><div class="top-actions"><div class="pill">🌤️ &nbsp; Village overview</div><div class="avatar">GT</div></div></div>
+ <section class="hero"><div class="hero-content"><div class="eyebrow">YOUR VILLAGE · ONE CONNECTED VIEW</div><h1>Explore your village 🌿</h1><p>Discover local facilities, community priorities and village services in one smart view. Select a location on the map to explore what matters to your community.</p><div class="hero-bottom"><span class="hero-chip" id="villageChip">📍 My village</span><span class="hero-chip">✦ Digital village twin</span><button class="hero-btn" onclick="window.location.href='/village'">✎ Change village</button></div></div></section>
+ <section class="panel live-map-panel" aria-labelledby="liveMapTitle">
+  <div class="live-map-head"><div><h3 id="liveMapTitle">📍 Your live location</h3><p>Allow location access to place a pin where you are on the real map. Your browser controls this permission.</p></div><div class="location-actions"><button class="location-btn" id="locateMeBtn" type="button">◎ Show My Location</button><button class="location-btn secondary" id="resetMapBtn" type="button">Reset view</button></div></div>
+  <div id="realMap" role="application" aria-label="Real map showing your current location when permission is granted"></div>
+  <div class="location-status" role="status" aria-live="polite"><span class="status-pulse" id="locationPulse"></span><span id="locationStatusText">Location is off. Tap “Show My Location” and allow permission to see your pin.</span></div>
+ </section>
+ <div class="section-head"><div><h2>Village at a glance</h2><p>A quick snapshot of local services and community assets.</p></div><button class="muted-btn" onclick="showToast('Village overview refreshed')">↻ Refresh overview</button></div>
+ <section class="stats">
+  <div class="stat"><div class="stat-top">Community facilities <span class="stat-icon">🏥</span></div><strong>12</strong><small>Health, education & public services</small></div>
+  <div class="stat"><div class="stat-top">Water points <span class="stat-icon">💧</span></div><strong>08</strong><small>Illustrative village data</small></div>
+  <div class="stat"><div class="stat-top">Green spaces <span class="stat-icon">🌳</span></div><strong>06</strong><small>Parks, farms & open spaces</small></div>
+  <div class="stat"><div class="stat-top">Community priorities <span class="stat-icon">🎯</span></div><strong>04</strong><small>Suggested areas for attention</small></div>
+ </section>
+ <section class="layout">
+  <div class="panel"><div class="panel-title"><h3>Village explorer map</h3><span>DEMO MAP · CLICK A PIN</span></div>
+   <div class="map-canvas" aria-label="Illustrative village map">
+    <div class="field f1"></div><div class="field f2"></div><div class="field f3"></div><div class="field f4"></div><div class="river"></div><div class="road r1"></div><div class="road r2"></div><div class="road r3"></div>
+    <span class="map-label" style="left:7%;top:4%">FARMLAND</span><span class="map-label" style="right:7%;top:5%">GREEN BELT</span><span class="map-label" style="left:42%;bottom:7%">RIVER / WATERWAY</span><span class="map-label" style="left:38%;top:42%;background:#176b4d;color:white">VILLAGE CENTRE</span>
+    <button class="pin" style="left:43%;top:33%" data-title="Village Panchayat" data-desc="Local governance, village records and community planning." data-icon="🏛️" aria-label="Village Panchayat">🏛️</button>
+    <button class="pin" style="left:22%;top:48%" data-title="Primary School" data-desc="Education facility and learning resources for local students." data-icon="🏫" aria-label="Primary School">🏫</button>
+    <button class="pin" style="left:65%;top:28%" data-title="Health Centre" data-desc="Primary healthcare, check-ups and health awareness." data-icon="🏥" aria-label="Health Centre">🏥</button>
+    <button class="pin" style="left:67%;top:61%" data-title="Water Tank" data-desc="Community water storage point. Live sensor readings are not connected in this demo." data-icon="💧" aria-label="Water Tank">💧</button>
+    <button class="pin" style="left:30%;top:72%" data-title="Community Green Space" data-desc="A shared open area for community activities and greenery." data-icon="🌳" aria-label="Green Space">🌳</button>
+    <button class="pin" style="left:80%;top:44%" data-title="Safety Point" data-desc="Illustrative public safety point. This is not a live emergency service." data-icon="🛡️" aria-label="Safety Point">🛡️</button>
+   </div>
+   <div class="map-legend"><span><i class="legend-dot"></i>Public services</span><span>🌱 Green spaces</span><span>💧 Water assets</span><span>🛣️ Village roads</span></div>
+  </div>
+  <div class="panel"><div class="panel-title"><h3>Explore places</h3><span>6 LOCATIONS</span></div><input id="facilitySearch" class="facility-search" type="search" placeholder="🔎  Search school, water, health…" aria-label="Search village facilities"><div class="facility-list">
+   <div class="facility" data-title="Village Panchayat" data-desc="Local governance, village records and community planning." data-icon="🏛️"><div class="facility-icon">🏛️</div><div class="facility-text"><strong>Village Panchayat</strong><small>Governance · Community</small></div><span class="status">Public</span></div>
+   <div class="facility" data-title="Primary School" data-desc="Education facility and learning resources for local students." data-icon="🏫"><div class="facility-icon">🏫</div><div class="facility-text"><strong>Primary School</strong><small>Education · Learning</small></div><span class="status">Education</span></div>
+   <div class="facility" data-title="Health Centre" data-desc="Primary healthcare, check-ups and health awareness." data-icon="🏥"><div class="facility-icon">🏥</div><div class="facility-text"><strong>Health Centre</strong><small>Healthcare · Wellness</small></div><span class="status">Health</span></div>
+   <div class="facility" data-title="Water Tank" data-desc="Community water storage point. Live sensor readings are not connected in this demo." data-icon="💧"><div class="facility-icon">💧</div><div class="facility-text"><strong>Community Water Tank</strong><small>Water · Infrastructure</small></div><span class="status">Water</span></div>
+   <div class="facility" data-title="Community Green Space" data-desc="A shared open area for community activities and greenery." data-icon="🌳"><div class="facility-icon">🌳</div><div class="facility-text"><strong>Green Space</strong><small>Environment · Recreation</small></div><span class="status">Green</span></div>
+   <div class="facility" data-title="Safety Point" data-desc="Illustrative public safety point. This is not a live emergency service." data-icon="🛡️"><div class="facility-icon">🛡️</div><div class="facility-text"><strong>Public Safety Point</strong><small>Safety · Public support</small></div><span class="status">Safety</span></div>
+  </div></div>
+ </section>
+ <section class="lower-grid">
+  <div class="panel"><div class="panel-title"><h3>Village improvement goals</h3><span>DEMO PROGRESS</span></div>
+   <div class="goal"><div class="goal-emoji">💧</div><div class="goal-info"><strong>Reliable access to clean water</strong><small>Community infrastructure priority</small><div class="progress"><span style="width:68%"></span></div></div><b style="font-size:11px;color:#267d50">68%</b></div>
+   <div class="goal"><div class="goal-emoji">🌳</div><div class="goal-info"><strong>More green and shaded spaces</strong><small>Environment & wellbeing</small><div class="progress"><span style="width:52%"></span></div></div><b style="font-size:11px;color:#267d50">52%</b></div>
+   <div class="goal"><div class="goal-emoji">💡</div><div class="goal-info"><strong>Improve public lighting</strong><small>Roads & community safety</small><div class="progress"><span style="width:41%"></span></div></div><b style="font-size:11px;color:#267d50">41%</b></div>
+  </div>
+  <div class="panel"><div class="panel-title"><h3>Community insights</h3><span>QUICK NOTES</span></div>
+   <div class="feed-item"><span class="feed-dot"></span><div><strong>Water availability</strong><p>Review water storage and supply schedules with local officials.</p><time>Suggested community action</time></div></div>
+   <div class="feed-item"><span class="feed-dot" style="background:#e8ae36"></span><div><strong>Road & street lighting</strong><p>Identify dark road stretches and prioritize maintenance.</p><time>Suggested community action</time></div></div>
+   <div class="feed-item"><span class="feed-dot" style="background:#5b9bd5"></span><div><strong>Green cover</strong><p>Map trees and open spaces to support a healthier village.</p><time>Suggested community action</time></div></div>
+  </div>
+ </section>
+ <div class="footer"><span>© 2026 GramTwin 360 · Smart villages, stronger communities.</span><span>Illustrative demo data · Not a live GIS or emergency system.</span></div>
+</main></div>
+<div class="modal-backdrop" id="placeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><span class="eyebrow" style="color:#267d50">VILLAGE PLACE DETAILS</span><button class="close" onclick="closeModal()" aria-label="Close">×</button></div><div class="modal-hero" id="modalIcon">🏛️</div><h2 id="modalTitle">Village Panchayat</h2><p id="modalDesc">Explore village facilities and community services.</p><div id="modalVillageContext" style="text-align:center;color:#267d50;font-size:11px;font-weight:750;margin:-8px 0 15px">GramTwin 360 · Village explorer</div><div class="detail-box"><div><small>Place category</small><strong id="modalCategory">Community service</strong></div><div><small>Information status</small><strong>Demo information</strong></div></div><div class="modal-actions"><button onclick="closeModal()">Back to map</button><button class="primary" onclick="window.location.href='/modules'">Explore smart modules ↗</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const saved = localStorage.getItem('gramTwinVillage');
+let villageData = null;
+try { villageData = saved ? JSON.parse(saved) : null; } catch(e) { villageData = null; }
+const villageName = villageData && (villageData.village || villageData.villageName || villageData.name);
+const districtName = villageData && villageData.district;
+const stateName = villageData && villageData.state;
+if (villageName) {
+ document.getElementById('villageChip').textContent = '📍 ' + villageName + (districtName ? ', ' + districtName : '');
+} else {
+ document.getElementById('villageChip').textContent = '📍 No village selected yet';
+}
+function openPlace(title, desc, icon) {
+ document.getElementById('modalTitle').textContent = title;
+ document.getElementById('modalDesc').textContent = desc;
+ document.getElementById('modalIcon').textContent = icon || '📍';
+ const categoryMap = {'Village Panchayat':'Governance','Primary School':'Education','Health Centre':'Healthcare','Water Tank':'Water infrastructure','Community Green Space':'Environment','Safety Point':'Public safety'};
+ document.getElementById('modalCategory').textContent = categoryMap[title] || 'Village facility';
+ document.getElementById('modalVillageContext').textContent = villageName ? '📍 ' + villageName + (districtName ? ', ' + districtName : '') : '📍 GramTwin 360 · Village explorer';
+ document.getElementById('placeModal').classList.add('show');
+}
+function closeModal(){document.getElementById('placeModal').classList.remove('show')}
+function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+document.querySelectorAll('.pin, .facility').forEach(el=>el.addEventListener('click',()=>{document.querySelectorAll('.pin').forEach(p=>p.classList.remove('active'));if(el.classList.contains('pin'))el.classList.add('active');openPlace(el.dataset.title,el.dataset.desc,el.dataset.icon)}));
+const facilitySearch=document.getElementById('facilitySearch');
+facilitySearch.addEventListener('input',()=>{const q=facilitySearch.value.trim().toLowerCase();let shown=0;document.querySelectorAll('.facility').forEach(el=>{const match=el.innerText.toLowerCase().includes(q);el.style.display=match?'flex':'none';if(match)shown++;});document.getElementById('emptyResults').style.display=shown?'none':'block';});
+document.getElementById('placeModal').addEventListener('click',e=>{if(e.target.id==='placeModal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Real OpenStreetMap view. The location is requested only after the user presses the button.
+let realMap, userMarker, accuracyCircle;
+const defaultCenter = [19.0760, 72.8777]; // broad Maharashtra demo starting view; not claimed to be the user's location
+function setLocationStatus(message, live=false){
+ document.getElementById('locationStatusText').textContent=message;
+ document.getElementById('locationPulse').classList.toggle('live',live);
+}
+function initRealMap(){
+ const mapEl=document.getElementById('realMap');
+ if(!mapEl || typeof L==='undefined'){
+  setLocationStatus('The live map could not load. Check your internet connection and refresh the page.');
+  return;
+ }
+ realMap=L.map('realMap',{scrollWheelZoom:false}).setView(defaultCenter,8);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(realMap);
+ setTimeout(()=>realMap.invalidateSize(),200);
+}
+function locateUser(){
+ if(!navigator.geolocation){setLocationStatus('This browser does not support location. Try a modern browser.');return;}
+ setLocationStatus('Requesting location permission…');
+ navigator.geolocation.getCurrentPosition(position=>{
+  const lat=position.coords.latitude, lon=position.coords.longitude, accuracy=position.coords.accuracy;
+  const coords=[lat,lon];
+  if(!realMap)initRealMap();
+  if(!realMap)return;
+  if(userMarker)realMap.removeLayer(userMarker);
+  if(accuracyCircle)realMap.removeLayer(accuracyCircle);
+  const icon=L.divIcon({className:'',html:'<div class="user-pin"></div>',iconSize:[22,26],iconAnchor:[11,24]});
+  userMarker=L.marker(coords,{icon}).addTo(realMap).bindPopup('<strong>📍 You are here</strong><br>Approximate accuracy: '+Math.round(accuracy)+' m');
+  accuracyCircle=L.circle(coords,{radius:accuracy,color:'#1677ff',weight:1,fillColor:'#1677ff',fillOpacity:.08}).addTo(realMap);
+  realMap.setView(coords,Math.max(15,realMap.getZoom()));userMarker.openPopup();
+  setLocationStatus('Your location pin is shown on the map. Accuracy is approximately '+Math.round(accuracy)+' metres. Location is only used in this browser view.',true);
+ },error=>{
+  const messages={1:'Location permission was denied. Allow location access in your browser settings, then try again.',2:'Your location could not be determined. Check device location settings and try again.',3:'Location request timed out. Please try again.'};
+  setLocationStatus(messages[error.code]||'Could not get your location. Please try again.');
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+}
+document.getElementById('locateMeBtn').addEventListener('click',locateUser);
+document.getElementById('resetMapBtn').addEventListener('click',()=>{if(realMap){realMap.setView(defaultCenter,8);setLocationStatus(userMarker?'Map reset. Tap “Show My Location” to return to your pin.':'Map reset to a general Maharashtra view. No personal location is displayed.');}});
+initRealMap();
+</script>
+
+</body>
+<a class="nav-link" th:href="@{/dashboard}">
+    ← <span>Back to Dashboard</span>
+</a>
+
+<a class="logout" th:href="@{/logout}">
+    ⇥ <span>Logout</span>
+</a></html>

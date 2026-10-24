@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Crop Disease Scanner | GramTwin360</title>
+<style>
+:root {
+  --bg:#061712; --panel:#0c251d; --border:#205640;
+  --green:#42ef9b; --muted:#a5c5b5; --white:#effff6;
+  --red:#ff626b; --amber:#ffd479;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 10%,#103d2b,var(--bg) 65%);color:var(--white);font-family:Inter,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{min-height:72px;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--border);background:#061712dd}
+.brand{font-weight:800;font-size:21px}.brand span{color:var(--green)}.back{color:var(--muted);font-size:14px}
+main{max-width:1320px;padding:30px 22px 55px;margin:auto}
+.heading{margin-bottom:27px}.eyebrow{color:var(--green);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:800}
+h1{font-size:clamp(29px,4vw,43px);margin:12px 0 8px}.subtitle,.muted{color:var(--muted);line-height:1.7}.muted{font-size:13px}
+.layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#103025e8,#091e18f5);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 15px 45px #0003;min-width:0}
+.panel h2{font-size:18px;margin:0 0 8px}
+.dropzone{margin-top:22px;border:1px dashed #38b87b;border-radius:16px;min-height:195px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:#0c3023;cursor:pointer}
+.upload-icon{font-size:42px;color:var(--green);margin-bottom:12px}
+input[type=file]{max-width:100%;margin-top:15px;font-size:12px}
+.preview{width:100%;max-height:200px;object-fit:contain;border-radius:12px;margin-top:16px;display:none;background:#061712}
+.btn{border:1px solid #328e63;padding:12px 14px;border-radius:11px;background:transparent;color:var(--white);font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--green);transform:translateY(-1px)}
+.btn.primary{background:var(--green);color:#052016;border:0}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:grid;gap:10px;margin-top:16px}
+.viewer{position:relative;min-height:350px;display:flex;align-items:center;justify-content:center;perspective:850px;overflow:hidden;border-radius:15px;background:linear-gradient(#1c634022 1px,transparent 1px),linear-gradient(90deg,#1c634022 1px,transparent 1px),#071b16;background-size:25px 25px}
+.orbit{position:absolute;width:220px;height:70px;border:1px solid #27d99b88;border-radius:50%;transform:rotateX(67deg);box-shadow:0 0 25px #18e8a022}
+.orbit.two{width:170px;height:54px;transform:rotateX(67deg) rotateZ(55deg)}
+.leaf-scene{width:175px;height:230px;display:flex;align-items:center;justify-content:center;animation:floatLeaf 4s ease-in-out infinite;z-index:2}
+.leaf-emoji{font-size:135px;filter:drop-shadow(0 15px 22px #21e98b35);animation:rotateLeaf 9s linear infinite}
+@keyframes floatLeaf{0%,100%{transform:translateY(5px)}50%{transform:translateY(-10px)}}
+@keyframes rotateLeaf{from{transform:rotateY(0deg) rotateZ(-8deg)}to{transform:rotateY(360deg) rotateZ(-8deg)}}
+.viewer-image-wrap{display:none;position:relative;width:88%;z-index:2}
+.viewer-image-wrap img{display:block;width:100%;max-height:270px;object-fit:contain;border-radius:12px}
+.viewer.has-image .leaf-scene,.viewer.has-image .orbit{display:none}
+.viewer.has-image .viewer-image-wrap{display:block}
+.hotspot{display:none;position:absolute;width:54px;height:54px;border:2px solid var(--red);border-radius:50%;left:57%;top:38%;transform:translate(-50%,-50%);box-shadow:0 0 15px #ff555f88;pointer-events:none}
+.viewer.demo .hotspot{display:block}
+.arrow{display:none;position:absolute;left:62%;top:23%;color:var(--red);font-size:30px;font-weight:900;transform:rotate(35deg);text-shadow:0 0 10px #000;pointer-events:none}
+.viewer.demo .arrow{display:block}
+.hotspot-label{display:none;position:absolute;left:60%;top:53%;padding:5px 8px;border-radius:6px;background:#6c171c;color:white;font-size:10px;font-weight:800;pointer-events:none;white-space:nowrap}
+.viewer.demo .hotspot-label{display:block}
+.scan-line{display:none;position:absolute;width:85%;height:2px;top:20%;background:var(--green);box-shadow:0 0 15px var(--green);z-index:3}
+.viewer.scanning .scan-line{display:block;animation:scan 1.5s linear infinite alternate}
+@keyframes scan{from{top:15%}to{top:85%}}
+.viewer-caption{position:absolute;bottom:12px;color:var(--muted);font-size:10px;text-align:center;z-index:4;padding:0 8px}
+.result-box{margin-top:18px;border:1px solid var(--border);background:#071c16;border-radius:14px;padding:17px;line-height:1.7;font-size:13px;overflow-wrap:anywhere}
+.status{color:var(--green);font-weight:800}.demo-tag{display:inline-block;color:#ffe7a0;background:#4c3a12;border:1px solid #8d6d20;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:800;margin-bottom:8px}
+.issue{color:#ff9298;font-weight:800;margin:8px 0}
+.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.metric{padding:12px;border:1px solid var(--border);border-radius:10px;background:#0b261c}
+.metric strong{display:block;color:var(--green);font-size:18px}.metric span{color:var(--muted);font-size:11px}
+.progress{height:7px;background:#20372c;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .6s}
+.advice{margin-top:12px;padding:13px;border-radius:10px;background:#102b20;border:1px solid #24543c}
+.advice h4{margin:0 0 7px;color:var(--green)}.advice p{margin:5px 0}
+ul{padding-left:18px;color:var(--muted);font-size:13px;line-height:2}
+.notice{margin-top:20px;padding:13px 15px;border-radius:12px;background:#152c22;color:var(--muted);font-size:12px;line-height:1.7}
+.badge{display:inline-block;border:1px solid #426653;border-radius:30px;padding:4px 9px;color:var(--muted);font-size:11px}
+@media(max-width:1000px){.layout{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-column:1/-1}}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.results{grid-column:auto}.topbar{padding:15px 18px}main{padding:24px 14px}.panel{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" th:href="@{/dashboard}">🌿 GramTwin<span>360</span></a>
+  <a class="back" th:href="@{/dashboard}">← Back to Dashboard</a>
+</header>
+<main>
+  <section class="heading">
+    <div class="eyebrow">Intelligent Agriculture Lab</div>
+    <h1>AI Crop Disease Scanner ✳</h1>
+    <p class="subtitle">Upload a crop image, preview it in the scan chamber and view the analysis workflow.</p>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>01 / Upload Image</h2>
+      <p class="muted">Choose a clear photo of the affected crop or leaf.</p>
+      <label for="plantName" class="muted" style="display:block;margin-top:16px">Plant / crop name (optional)</label>
+      <input id="plantName" type="text" list="plantSuggestions" placeholder="Type any plant, e.g. Mango, Rose, Tomato"
+        style="width:100%;margin-top:7px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#071c16;color:var(--white)">
+      <datalist id="plantSuggestions">
+        <option value="Tomato"></option><option value="Potato"></option><option value="Rice"></option>
+        <option value="Wheat"></option><option value="Cotton"></option><option value="Maize"></option>
+        <option value="Chilli"></option><option value="Soybean"></option><option value="Onion"></option>
+        <option value="Grapes"></option><option value="Mango"></option><option value="Banana"></option>
+        <option value="Apple"></option><option value="Orange"></option><option value="Lemon"></option>
+        <option value="Guava"></option><option value="Papaya"></option><option value="Pomegranate"></option>
+        <option value="Coconut"></option><option value="Sugarcane"></option><option value="Groundnut"></option>
+        <option value="Brinjal"></option><option value="Okra"></option><option value="Cabbage"></option>
+        <option value="Cauliflower"></option><option value="Spinach"></option><option value="Pea"></option>
+        <option value="Cucumber"></option><option value="Pumpkin"></option><option value="Watermelon"></option>
+        <option value="Strawberry"></option><option value="Rose"></option><option value="Jasmine"></option>
+        <option value="Marigold"></option><option value="Hibiscus"></option><option value="Tulsi"></option>
+        <option value="Neem"></option><option value="Aloe vera"></option><option value="Money plant"></option>
+        <option value="Other / unknown plant"></option>
+      </datalist>
+      <p class="muted" style="margin:7px 0 0">Suggestions are optional. You can type a plant name that is not listed.</p>
+      <label class="dropzone" for="cropImage">
+        <span class="upload-icon">↥</span><strong>Choose crop image</strong>
+        <span class="muted">JPG, PNG or WEBP · Max 10 MB</span>
+        <input id="cropImage" type="file" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <img class="preview" id="preview" alt="Uploaded crop preview">
+      <p id="fileStatus" class="muted" aria-live="polite">No image selected.</p>
+      <div class="actions">
+        <button class="btn primary" id="scanBtn" type="button" disabled>✧ Analyse Crop (Demo)</button>
+        <button class="btn" id="resetBtn" type="button">Reset Scanner</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>02 / Scan Chamber</h2>
+      <p class="muted">Crop preview and scan animation</p>
+      <div class="viewer" id="viewer">
+        <div class="orbit"></div><div class="orbit two"></div>
+        <div class="leaf-scene"><span class="leaf-emoji">🌿</span></div>
+        <div class="viewer-image-wrap">
+          <img id="viewerImage" alt="Uploaded crop in scan chamber">
+          <div class="hotspot" aria-hidden="true"></div>
+          <div class="arrow" aria-hidden="true">➜</div>
+          <div class="hotspot-label">ILLUSTRATIVE AREA</div>
+        </div>
+        <div class="scan-line"></div>
+        <div class="viewer-caption" id="viewerCaption">SCANNER STANDBY · NO IMAGE LOADED</div>
+      </div>
+      <div class="actions"><button class="btn" id="rotateBtn" type="button">↻ Rotate Visual</button></div>
+      <p class="muted">The red arrow and circle are illustrative only; they do not locate a real disease.</p>
+    </section>
+
+    <section class="panel results">
+      <h2>03 / Plant Health Report</h2>
+      <p class="muted">Analysis summary and recommended next steps</p>
+      <div class="result-box" id="result" aria-live="polite">
+        <div class="status">● SYSTEM READY</div>
+        <p>Upload a crop image to begin the demo workflow.</p>
+      </div>
+      <h3 style="margin-top:24px">Image quality checklist</h3>
+      <ul>
+        <li>Leaf is clearly visible</li><li>Good natural lighting</li>
+        <li>Affected areas are in focus</li><li>Background is not too distracting</li>
+      </ul>
+      <div class="notice"><strong>Important</strong><br>This prototype does not run a trained AI model. Demo findings and metrics are simulated, not a diagnosis. Real disease labels, marked regions and reliable recommendations require model integration and validation.</div>
+    </section>
+  </div>
+</main>
+
+<script>
+const input = document.getElementById("cropImage");
+const plantNameInput = document.getElementById("plantName");
+const preview = document.getElementById("preview");
+const viewer = document.getElementById("viewer");
+const viewerImage = document.getElementById("viewerImage");
+const viewerCaption = document.getElementById("viewerCaption");
+const fileStatus = document.getElementById("fileStatus");
+const scanBtn = document.getElementById("scanBtn");
+const result = document.getElementById("result");
+const rotateBtn = document.getElementById("rotateBtn");
+const resetBtn = document.getElementById("resetBtn");
+const leafScene = document.querySelector(".leaf-scene");
+
+let imageUrl = null;
+let scanTimer = null;
+let rotation = 0;
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
+}
+
+function setResult(title, message) {
+  result.replaceChildren();
+  const status = document.createElement("div");
+  status.className = "status";
+  status.textContent = "● " + title;
+  const detail = document.createElement("p");
+  detail.textContent = message;
+  result.append(status, detail);
+}
+function clearImageUrl() {
+  if (imageUrl) { URL.revokeObjectURL(imageUrl); imageUrl = null; }
+}
+const plantScientificNames = {
+  "tomato": "Solanum lycopersicum",
+  "potato": "Solanum tuberosum",
+  "rice": "Oryza sativa",
+  "wheat": "Triticum aestivum",
+  "cotton": "Gossypium hirsutum",
+  "maize": "Zea mays",
+  "corn": "Zea mays",
+  "chilli": "Capsicum annuum",
+  "chili": "Capsicum annuum",
+  "soybean": "Glycine max",
+  "onion": "Allium cepa",
+  "grapes": "Vitis vinifera",
+  "mango": "Mangifera indica",
+  "banana": "Musa spp.",
+  "apple": "Malus domestica",
+  "orange": "Citrus × sinensis",
+  "lemon": "Citrus limon",
+  "guava": "Psidium guajava",
+  "papaya": "Carica papaya",
+  "pomegranate": "Punica granatum",
+  "coconut": "Cocos nucifera",
+  "sugarcane": "Saccharum officinarum",
+  "groundnut": "Arachis hypogaea",
+  "peanut": "Arachis hypogaea",
+  "brinjal": "Solanum melongena",
+  "eggplant": "Solanum melongena",
+  "okra": "Abelmoschus esculentus",
+  "lady finger": "Abelmoschus esculentus",
+  "cabbage": "Brassica oleracea var. capitata",
+  "cauliflower": "Brassica oleracea var. botrytis",
+  "spinach": "Spinacia oleracea",
+  "pea": "Pisum sativum",
+  "peas": "Pisum sativum",
+  "cucumber": "Cucumis sativus",
+  "pumpkin": "Cucurbita spp.",
+  "watermelon": "Citrullus lanatus",
+  "strawberry": "Fragaria × ananassa",
+  "rose": "Rosa spp.",
+  "jasmine": "Jasminum spp.",
+  "marigold": "Tagetes spp.",
+  "hibiscus": "Hibiscus rosa-sinensis",
+  "tulsi": "Ocimum tenuiflorum",
+  "holy basil": "Ocimum tenuiflorum",
+  "neem": "Azadirachta indica",
+  "aloe vera": "Aloe vera",
+  "money plant": "Epipremnum aureum"
+};
+
+function getPlantDetails() {
+  const name = plantNameInput.value.trim();
+  const key = name.toLowerCase();
+  return {
+    name: name || "Not specified",
+    scientific: plantScientificNames[key] || (name ? "Not available in local lookup — verify the species" : "Not specified")
+  };
+}
+
+function resetResult() {
+  setResult("SYSTEM READY", "Upload a plant image to begin. You can type any crop or plant name; the scientific-name lookup includes common examples and allows other names too.");
+}
+
+input.addEventListener("change", () => {
+  clearTimeout(scanTimer);
+  clearImageUrl();
+  viewer.classList.remove("scanning", "has-image", "demo");
+  scanBtn.disabled = true;
+  viewerImage.style.transform = "";
+  preview.style.display = "none";
+  const file = input.files[0];
+
+  if (!file) {
+    fileStatus.textContent = "No image selected.";
+    viewerCaption.textContent = "SCANNER STANDBY · NO IMAGE LOADED";
+    resetResult();
+    return;
+  }
+  const validTypes = ["image/jpeg", "image/png", "image/webp"];
+  if (!validTypes.includes(file.type)) {
+    input.value = "";
+    fileStatus.textContent = "Choose a JPG, PNG or WEBP image.";
+    setResult("INVALID FILE", "This file format is not supported.");
+    return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    input.value = "";
+    fileStatus.textContent = "Image must be smaller than 10 MB.";
+    setResult("FILE TOO LARGE", "Choose an image smaller than 10 MB.");
+    return;
+  }
+
+  imageUrl = URL.createObjectURL(file);
+  preview.src = imageUrl;
+  preview.style.display = "block";
+  viewerImage.src = imageUrl;
+  viewer.classList.add("has-image");
+  viewerCaption.textContent = "IMAGE LOADED · READY TO ANALYSE";
+  fileStatus.textContent = "Selected: " + file.name;
+  scanBtn.disabled = false;
+  const plant = getPlantDetails();
+  setResult("IMAGE LOADED", "Plant: " + plant.name + " · Scientific name: " + plant.scientific + ". Preview is ready. The plant name is user-entered and has not been verified by AI.");
+});
+
+scanBtn.addEventListener("click", () => {
+  if (!input.files.length || !imageUrl) return;
+  clearTimeout(scanTimer);
+  viewer.classList.remove("demo");
+  viewer.classList.add("scanning");
+  viewerCaption.textContent = "PROCESSING IMAGE · DEMO ANIMATION";
+  scanBtn.disabled = true;
+  setResult("ANALYSIS IN PROGRESS", "Preparing scan visualisation...");
+  scanTimer = setTimeout(() => {
+    viewer.classList.remove("scanning");
+    viewer.classList.add("demo");
+    viewerCaption.textContent = "DEMO OVERLAY · NOT AI DETECTED";
+    scanBtn.disabled = false;
+    result.replaceChildren();
+
+    const tag = document.createElement("div");
+    tag.className = "demo-tag";
+    tag.textContent = "SIMULATED DEMO · NOT AN AI DIAGNOSIS";
+
+    const heading = document.createElement("h3");
+    heading.className = "issue";
+    heading.textContent = "Example issue: Leaf Spot";
+
+    const plant = getPlantDetails();
+    const plantInfo = document.createElement("p");
+    plantInfo.innerHTML = "<strong>Plant entered:</strong> " + escapeHtml(plant.name) + "<br><strong>Scientific name:</strong> " + escapeHtml(plant.scientific);
+
+    const explanation = document.createElement("p");
+    explanation.textContent = "This is an interface demo only. The uploaded image was not classified by AI, and no disease has been detected.";
+
+    const metrics = document.createElement("div");
+    metrics.className = "metric-grid";
+    metrics.innerHTML =
+      '<div class="metric"><strong>Demo</strong><span>Analysis status</span></div>' +
+      '<div class="metric"><strong>—</strong><span>AI confidence score</span></div>' +
+      '<div class="metric"><strong>—</strong><span>Affected area measurement</span></div>' +
+      '<div class="metric"><strong>Needs review</strong><span>Plant health status</span></div>';
+
+    const advice = document.createElement("div");
+    advice.className = "advice";
+    const adviceTitle = document.createElement("h4");
+    adviceTitle.textContent = "Suggested next steps";
+    const adviceText = document.createElement("p");
+    adviceText.textContent = "1. Take a close-up photo in natural light. 2. Check whether spots appear on multiple leaves. 3. Avoid applying chemicals based only on this demo. 4. Ask a local agriculture officer or qualified plant-health expert to confirm the cause.";
+    advice.append(adviceTitle, adviceText);
+
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Red arrow = illustrative location only. No real disease, severity, confidence or affected-area percentage was detected.";
+
+    result.append(tag, plantInfo, heading, explanation, metrics, advice, note);
+  }, 1800);
+});
+
+rotateBtn.addEventListener("click", () => {
+  rotation = (rotation + 90) % 360;
+  if (viewer.classList.contains("has-image")) {
+    viewerImage.style.transform = "rotate(" + rotation + "deg)";
+  } else {
+    leafScene.style.transform = "rotateY(" + rotation + "deg)";
+    leafScene.style.animation = "none";
+  }
+});
+
+resetBtn.addEventListener("click", () => {
+  clearTimeout(scanTimer);
+  clearImageUrl();
+  input.value = "";
+  preview.removeAttribute("src");
+  preview.style.display = "none";
+  viewerImage.removeAttribute("src");
+  viewerImage.style.transform = "";
+  viewer.classList.remove("has-image", "scanning", "demo");
+  viewerCaption.textContent = "SCANNER STANDBY · NO IMAGE LOADED";
+  fileStatus.textContent = "No image selected.";
+  plantNameInput.value = "";
+  scanBtn.disabled = true;
+  rotation = 0;
+  leafScene.style.transform = "";
+  leafScene.style.animation = "";
+  resetResult();
+});
+
+window.addEventListener("beforeunload", () => {
+  clearTimeout(scanTimer);
+  clearImageUrl();
+});
+</script>
+</body>
+</html>

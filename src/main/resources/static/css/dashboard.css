@@ -1,0 +1,563 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #087653;
+    --dark-green: #075541;
+    --mint: #e8f6ef;
+    --text: #193c35;
+    --muted: #71877f;
+    --border: #e1ece6;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: var(--text);
+    background: #e4f2eb;
+    min-height: 100vh;
+    padding: 12px;
+}
+
+.app-shell {
+    max-width: 1500px;
+    min-height: calc(100vh - 24px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    background: #f9fcfa;
+    border: 1px solid #d8e9df;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px #164b3510;
+}
+
+/* Sidebar */
+.sidebar {
+    background: #ffffff;
+    border-right: 1px solid #e6eee9;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--dark-green);
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 800;
+    padding: 0 5px 24px;
+    border-bottom: 1px solid #edf2ee;
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e1f4e7;
+    display: grid;
+    place-items: center;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 5px;
+}
+
+.avatar,
+.mini-avatar {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e7f4eb;
+    flex-shrink: 0;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    font-size: 24px;
+}
+
+.profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.profile small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    border-radius: 10px;
+    color: #536e64;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s, color .2s;
+}
+
+.nav-link:hover {
+    background: #edf7f1;
+    color: var(--green);
+}
+
+.nav-link.active {
+    color: white;
+    background: linear-gradient(110deg, #0b805b, #056246);
+    box-shadow: 0 5px 12px #08765320;
+}
+
+.nav-link:first-letter {
+    font-size: 17px;
+}
+
+.logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding: 15px 13px 5px;
+    text-decoration: none;
+    color: #536e64;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Main area */
+.main-content {
+    min-width: 0;
+    padding: 0 28px 22px;
+}
+
+.topbar {
+    height: 61px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid #eaf0ec;
+    margin-bottom: 25px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.notification {
+    color: #8ba69a;
+    font-size: 20px;
+}
+
+.mini-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 21px;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    color: #173e36;
+    font-size: clamp(22px, 2.5vw, 30px);
+    letter-spacing: -.8px;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    color: #71877f;
+    font-size: 13px;
+}
+
+/* Village banner */
+.village-banner {
+    min-height: 185px;
+    border-radius: 17px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background-color: #4c8559;
+    background-image:
+        linear-gradient(90deg, #153d2fdd 0%, #153d2f9c 42%, #153d2f08 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85');
+    background-size: cover;
+    background-position: center 55%;
+}
+
+.village-overlay {
+    padding: 24px;
+    color: white;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.village-overlay h2 {
+    font-size: 25px;
+    margin: 8px 0 5px;
+}
+
+.village-overlay p {
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.village-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    color: var(--dark-green);
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: transform .2s;
+}
+
+.village-button:hover {
+    transform: translateY(-2px);
+}
+
+.village-badge {
+    position: absolute;
+    right: 15px;
+    bottom: 14px;
+    color: white;
+    background: #ffffff30;
+    backdrop-filter: blur(8px);
+    border: 1px solid #ffffff50;
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 10px;
+}
+
+/* Module cards */
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.module-card {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: 16px;
+    min-height: 150px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: white;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+    border-color: #b8ddc7;
+    box-shadow: 0 10px 25px #164b3510;
+}
+
+.module-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.green { background: #dcf6d9; }
+.blue { background: #dcefff; }
+.red { background: #ffe4e3; color: #dc4444; }
+.purple { background: #eee4ff; }
+.orange { background: #fff0d5; }
+.lime { background: #e1f6d7; }
+
+.card-arrow {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #a2bdb0;
+    font-size: 15px;
+}
+
+.module-card h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.module-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Quick Actions */
+.quick-section {
+    margin-top: 27px;
+}
+
+.quick-section h2 {
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.quick-card {
+    min-width: 0;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    text-align: center;
+    text-decoration: none;
+    color: #456258;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.quick-card:hover {
+    transform: translateY(-3px);
+    background: #f0faf4;
+}
+
+.quick-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.mint { background: #dff5e9; }
+.pink { background: #ffe7e5; }
+.sky { background: #e0f1ff; }
+.aqua { background: #def7ef; }
+
+.dashboard-footer {
+    color: #8aa197;
+    font-size: 11px;
+    text-align: center;
+    padding-top: 28px;
+}
+
+/* Quick action panels */
+.action-panel {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #164b3510;
+}
+
+.action-panel[hidden] {
+    display: none;
+}
+
+.action-panel input,
+.action-panel select,
+.action-panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    margin: 10px 0 15px;
+    border: 1px solid #d5ded7;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.action-panel button {
+    padding: 11px 16px;
+    margin: 5px 5px 5px 0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #247747;
+    color: white;
+    font: inherit;
+}
+
+#gramTwinMap {
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* Responsive */
+@media (min-width: 1200px) {
+    .main-content {
+        padding-left: 38px;
+        padding-right: 38px;
+    }
+
+    .module-card {
+        min-height: 160px;
+    }
+}
+
+@media (max-width: 900px) {
+    .app-shell {
+        grid-template-columns: 195px minmax(0, 1fr);
+    }
+
+    .main-content {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+    }
+
+    .app-shell {
+        border-radius: 0;
+        grid-template-columns: 1fr;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        min-height: auto;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        padding: 3px 5px 12px;
+    }
+
+    .profile {
+        padding: 12px 5px;
+    }
+
+    .side-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-link {
+        padding: 10px;
+    }
+
+    .logout {
+        margin-top: 10px;
+        padding: 10px;
+    }
+
+    .main-content {
+        padding: 0 15px 22px;
+    }
+
+    .topbar {
+        height: 55px;
+        margin-bottom: 20px;
+    }
+
+    .mobile-brand {
+        display: block;
+        margin-right: auto;
+        color: var(--dark-green);
+        font-weight: 800;
+        font-size: 14px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .village-banner {
+        min-height: 190px;
+    }
+
+    .village-badge {
+        display: none;
+    }
+
+    .modules-grid {
+        gap: 10px;
+    }
+
+    .module-card {
+        padding: 13px;
+        min-height: 145px;
+    }
+
+    .module-card h3 {
+        font-size: 13px;
+    }
+
+    .quick-grid {
+        gap: 9px;
+    }
+}

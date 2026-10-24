@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Women's Safety | GramTwin360</title>
+
+
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #fff5f7;
+
+    color: #352631;
+
+}
+
+
+
+header {
+
+    background: linear-gradient(135deg, #a31650, #e84376);
+
+    color: white;
+
+    padding: 24px;
+
+    text-align: center;
+
+}
+
+
+
+header h1 {
+
+    margin: 0 0 8px;
+
+}
+
+
+
+header p {
+
+    margin: 0;
+
+}
+
+
+
+.container {
+
+    max-width: 1000px;
+
+    margin: 25px auto;
+
+    padding: 18px;
+
+}
+
+
+
+.notice {
+
+    background: #fff0d9;
+
+    border-left: 5px solid #e99a24;
+
+    padding: 14px;
+
+    border-radius: 8px;
+
+    line-height: 1.5;
+
+    margin-bottom: 22px;
+
+}
+
+
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+
+    gap: 16px;
+
+}
+
+
+
+.card {
+
+    background: white;
+
+    border: 1px solid #f0c9d7;
+
+    border-radius: 14px;
+
+    padding: 22px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    box-shadow: 0 4px 12px #7b244010;
+
+}
+
+
+
+.card:hover {
+
+    transform: translateY(-3px);
+
+    border-color: #d52c68;
+
+}
+
+
+
+.card .emoji {
+
+    font-size: 34px;
+
+}
+
+
+
+.card h3 {
+
+    color: #a31650;
+
+    margin-bottom: 8px;
+
+}
+
+
+
+.panel {
+
+    display: none;
+
+    background: white;
+
+    padding: 22px;
+
+    border-radius: 14px;
+
+    margin-top: 22px;
+
+    border: 1px solid #f0c9d7;
+
+}
+
+
+
+.panel.active {
+
+    display: block;
+
+}
+
+
+
+label {
+
+    display: block;
+
+    margin-top: 14px;
+
+    font-weight: bold;
+
+}
+
+
+
+input, select, textarea {
+
+    width: 100%;
+
+    padding: 11px;
+
+    margin-top: 7px;
+
+    border: 1px solid #d8bdc8;
+
+    border-radius: 8px;
+
+    font: inherit;
+
+}
+
+
+
+textarea {
+
+    min-height: 90px;
+
+    resize: vertical;
+
+}
+
+
+
+button, .map-link {
+
+    display: inline-block;
+
+    background: #b21f59;
+
+    color: white;
+
+    padding: 11px 16px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    margin-top: 14px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    text-decoration: none;
+
+}
+
+
+
+button:hover, .map-link:hover {
+
+    background: #861441;
+
+}
+
+
+
+.secondary {
+
+    background: #68465a;
+
+}
+
+
+
+.result {
+
+    background: #fff4f8;
+
+    padding: 14px;
+
+    margin-top: 15px;
+
+    border-radius: 8px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+
+\#photoPreview {
+
+    max-width: 100%;
+
+    max-height: 300px;
+
+    display: none;
+
+    margin-top: 12px;
+
+    border-radius: 10px;
+
+}
+
+
+
+.address-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+    gap: 10px;
+
+    margin: 12px 0;
+
+}
+
+.address-grid > div {
+
+    background: #fff0f5;
+
+    border: 1px solid #f0c9d7;
+
+    border-radius: 8px;
+
+    padding: 10px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.small {
+
+    color: #66515c;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+}
+
+
+
+footer {
+
+    text-align: center;
+
+    padding: 22px;
+
+    color: #725363;
+
+}
+
+
+
+/* SOS buzzer demo */
+
+.sos-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    margin: 22px 0;
+
+    padding: 26px;
+
+    border-radius: 20px;
+
+    color: #fff;
+
+    background: linear-gradient(135deg, #67102f, #c51f50 58%, #f05b77);
+
+    box-shadow: 0 14px 35px #a3165030;
+
+    text-align: center;
+
+}
+
+.sos-card::before, .sos-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+
+    height: 220px;
+
+    border: 1px solid #ffffff25;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+.sos-card::before { top: -135px; left: -70px; }
+
+.sos-card::after { bottom: -155px; right: -60px; }
+
+.sos-card h2, .sos-card p, .sos-controls { position: relative; z-index: 1; }
+
+.sos-button {
+
+    width: 148px;
+
+    height: 148px;
+
+    border-radius: 50%;
+
+    border: 7px solid #ffffffb5;
+
+    background: radial-gradient(circle at 35% 25%, #ff8293, #e00035 65%, #97001f);
+
+    color: white;
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    box-shadow: 0 0 0 8px #ffffff20, 0 12px 26px #3e001f55;
+
+    transition: transform .2s ease, box-shadow .2s ease;
+
+}
+
+.sos-button:hover { background: radial-gradient(circle at 35% 25%, #ff8293, #e00035 65%, #97001f); transform: scale(1.04); }
+
+.sos-button:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+
+.sos-button.active { animation: sosPulse .75s infinite; }
+
+@keyframes sosPulse {
+
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 8px #ffffff20, 0 0 0 0 #ffb3c155, 0 12px 26px #3e001f55; }
+
+    50% { transform: scale(1.06); box-shadow: 0 0 0 8px #ffffff20, 0 0 0 22px #ffb3c100, 0 12px 30px #ffb3c177; }
+
+}
+
+.sos-status { margin: 18px auto 0; max-width: 560px; padding: 12px 14px; border-radius: 12px; background: #ffffff20; line-height: 1.5; }
+
+.sos-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.sos-controls button { margin-top: 12px; }
+
+.sos-stop { background: #fff !important; color: #8c123b !important; font-weight: bold; }
+
+.sos-note { font-size: 13px; opacity: .92; max-width: 680px; margin: 14px auto 0; line-height: 1.5; }
+
+.emergency-contacts { margin-top: 20px; background: #fff; color: #352631; border-radius: 14px; padding: 18px; text-align: left; }
+
+.emergency-contacts h3 { margin-top: 0; color: #a31650; }
+
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 10px; }
+
+.contact-grid label { display:block; font-weight: 600; font-size: 13px; margin-top: 8px; }
+
+.contact-grid input { width:100%; padding:10px; margin-top:5px; border:1px solid #dec6cf; border-radius:8px; font:inherit; }
+
+.sos-action-link { display:inline-block; padding:11px 15px; margin:10px 8px 0 0; border-radius:8px; background:#146b50; color:white; text-decoration:none; font-weight:bold; }
+
+.sos-action-link[hidden] { display:none; }
+
+.contact-help { font-size:13px; line-height:1.5; color:#66515c; }
+
+
+
+@media(max-width: 500px) {
+
+    .container { padding: 12px; }
+
+    header { padding: 20px 12px; }
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+    <h1>🛡️ Women's Safety</h1>
+
+    <p>GramTwin360 — Safer Villages, Safer Communities</p>
+
+</header>
+
+
+
+<main class="container">
+
+
+
+<div class="notice">
+
+    <strong>Emergency?</strong> If you are in immediate danger in India,
+
+    call <strong>112</strong> if it is safe to do so. This demo website
+
+    does not directly contact police or emergency services.
+
+</div>
+
+
+
+<div class="cards">
+
+
+
+    <div class="card" onclick="showPanel('locationPanel')">
+
+        <div class="emoji">📍</div>
+
+        <h3>Share My Location</h3>
+
+        <p>Get your current location and prepare a message to share with a trusted contact.</p>
+
+    </div>
+
+
+
+    <div class="card" onclick="showPanel('reportPanel')">
+
+        <div class="emoji">📸</div>
+
+        <h3>Report an Unsafe Area</h3>
+
+        <p>Add a description and a photo of a place where you feel unsafe.</p>
+
+    </div>
+
+
+
+    <div class="card" onclick="showPanel('policePanel')">
+
+        <div class="emoji">🚔</div>
+
+        <h3>Nearby Police Stations</h3>
+
+        <p>Open a map search for police stations near your current location.</p>
+
+    </div>
+
+
+
+    <div class="card" onclick="showPanel('tipsPanel')">
+
+        <div class="emoji">💗</div>
+
+        <h3>Safety Planning</h3>
+
+        <p>Read practical safety suggestions and emergency guidance.</p>
+
+    </div>
+
+
+
+</div>
+
+
+
+<section class="sos-card" aria-labelledby="sosHeading">
+
+    <h2 id="sosHeading">🚨 Emergency SOS Buzzer Demo</h2>
+
+    <p>Press to start the on-screen alarm and a sound demo. Press Stop to turn it off.</p>
+
+    <button id="sosButton" class="sos-button" type="button" onclick="toggleSOS()" aria-pressed="false">SOS</button>
+
+    <div id="sosStatus" class="sos-status" role="status" aria-live="polite">🟢 Buzzer is off. This is a website demonstration.</div>
+
+    <div class="sos-controls">
+
+        <button id="stopSosButton" class="sos-stop" type="button" onclick="stopSOS()">■ Stop Alarm</button>
+
+        <button type="button" class="secondary" onclick="showPanel('locationPanel')">📍 Share Location</button>
+
+    </div>
+
+    <div class="emergency-contacts">
+
+        <h3>📱 Your 5 Emergency Contacts</h3>
+
+        <p class="contact-help">Add trusted contacts and save them on this device. When SOS is pressed, the buzzer works locally/offline and the page prepares a location message. Sending it requires mobile/network service and your confirmation in the messaging app.</p>
+
+        <div class="contact-grid">
+
+            <div><label for="emergencyContact1">Contact 1</label><input id="emergencyContact1" type="tel" placeholder="e.g. +91 98765 43210" autocomplete="tel"></div>
+
+            <div><label for="emergencyContact2">Contact 2</label><input id="emergencyContact2" type="tel" placeholder="Phone number" autocomplete="tel"></div>
+
+            <div><label for="emergencyContact3">Contact 3</label><input id="emergencyContact3" type="tel" placeholder="Phone number" autocomplete="tel"></div>
+
+            <div><label for="emergencyContact4">Contact 4</label><input id="emergencyContact4" type="tel" placeholder="Phone number" autocomplete="tel"></div>
+
+            <div><label for="emergencyContact5">Contact 5</label><input id="emergencyContact5" type="tel" placeholder="Phone number" autocomplete="tel"></div>
+
+        </div>
+
+        <button type="button" onclick="saveEmergencyContacts()">Save Contacts on This Device</button>
+
+        <div id="contactStatus" class="contact-help" role="status" aria-live="polite">Contacts are not saved yet.</div>
+
+        <div id="sosMessageResult" class="contact-help" aria-live="polite"></div>
+
+        <a id="smsEmergencyLink" class="sos-action-link" href="#" hidden>Open Emergency SMS</a>
+
+        <a id="shareEmergencyLink" class="sos-action-link" href="#" hidden>Share Emergency Alert</a>
+
+    </div>
+
+    <p class="sos-note">Offline capability: the alarm sound and flashing animation can run on this page without internet after the page is loaded. A website cannot send messages or live-track your location while offline. If there is immediate danger in India, call 112 if safe to do so.</p>
+
+</section>
+
+
+
+<!-- LIVE LOCATION -->
+
+<section class="panel" id="locationPanel">
+
+    <h2>📍 Share My Location</h2>
+
+    <p class="small">
+
+        Allow location access only when you choose. Your location will
+
+        be displayed on this page; it will not be sent automatically.
+
+    </p>
+
+
+
+    <button onclick="getLocation()">Get My Current Location (GPS)</button>
+<div class="result" id="locationResult" aria-live="polite">
+
+        Select “Get My Current Location (GPS)” and allow location access. Address details are looked up online when internet is available.
+
+    </div>
+
+
+
+    <label for="trustedContact">Trusted contact (optional)</label>
+
+    <input id="trustedContact" type="text"
+
+           placeholder="Enter a contact name">
+
+
+
+    <label for="locationMessage">Message</label>
+
+    <textarea id="locationMessage">I need help. Please check on me.</textarea>
+
+
+
+    <button onclick="shareLocation()">Share Location Message</button>
+
+    <button class="secondary" onclick="copyLocationMessage()">
+
+        Copy Message
+
+    </button>
+
+</section>
+
+
+
+
+
+<!-- UNSAFE AREA REPORT -->
+
+<section class="panel" id="reportPanel">
+
+    <h2>📸 Report an Unsafe Area</h2>
+
+    <p class="small">
+
+        Add only information you are comfortable sharing. Do not put
+
+        yourself at risk to take a photo.
+
+    </p>
+
+
+
+    <label for="area">Area or place description</label>
+
+    <input id="area" type="text"
+
+           placeholder="Example: Road near the bus stop">
+
+
+
+    <label for="concern">Type of concern</label>
+
+    <select id="concern">
+
+        <option>Poor street lighting</option>
+
+        <option>Isolated area</option>
+
+        <option>Broken road or unsafe pathway</option>
+
+        <option>Harassment concern</option>
+
+        <option>Other safety concern</option>
+
+    </select>
+
+
+
+    <label for="details">Additional details</label>
+
+    <textarea id="details"
+
+              placeholder="Describe the concern..."></textarea>
+
+
+
+    <label for="photo">Photo (optional)</label>
+
+    <input id="photo" type="file" accept="image/*">
+
+
+
+    <img id="photoPreview" alt="Selected photo preview">
+
+
+
+    <button onclick="prepareReport()">Prepare Safety Report</button>
+
+    <button class="secondary" onclick="shareReport()">Share Report</button>
+
+
+
+    <div id="reportResult" class="result" aria-live="polite">
+
+        Your report has not been prepared.
+
+    </div>
+
+
+
+    <p class="small">
+
+        The report is prepared on this page. It is not automatically
+
+        saved to a server or delivered to police.
+
+    </p>
+
+</section>
+
+
+
+
+
+<!-- NEARBY POLICE -->
+
+<section class="panel" id="policePanel">
+
+    <h2>🚔 Find Nearby Police Stations</h2>
+
+    <p class="small">
+
+        Use your current location to open a map search. Map listings may
+
+        be incomplete, so verify the station and its contact details.
+
+    </p>
+
+
+
+    <button onclick="findPolice()">Search Police Stations Near Me</button>
+
+
+
+    <div id="policeResult" class="result" aria-live="polite">
+
+        Click the button to begin.
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- SAFETY TIPS -->
+
+<section class="panel" id="tipsPanel">
+
+    <h2>💗 Safety Planning</h2>
+
+
+
+    <ul>
+
+        <li>Tell a trusted person where you are going when appropriate.</li>
+
+        <li>Prefer well-lit, populated routes when possible.</li>
+
+        <li>Keep your phone charged and important contacts accessible.</li>
+
+        <li>If a place feels unsafe, move towards a staffed or populated place if you can do so safely.</li>
+
+        <li>Do not put yourself in danger to capture a photo or collect evidence.</li>
+
+        <li>For an emergency in India, call 112 if it is safe to do so.</li>
+
+    </ul>
+
+
+
+    <p class="small">
+
+        Share your live location only with people or services you trust.
+
+        This prototype does not provide continuous location tracking.
+
+    </p>
+
+</section>
+
+
+
+</main>
+
+
+
+<footer>
+
+    GramTwin360 | Women’s Safety Prototype
+
+</footer>
+
+<script>
+
+let currentLocation = null;
+
+let currentAddress = null;
+
+
+let reportText = "";
+
+let sosAudioContext = null;
+
+let sosOscillator = null;
+
+let sosGain = null;
+
+let sosToneTimer = null;
+
+let sosToneOn = false;
+
+window.addEventListener("DOMContentLoaded", loadEmergencyContacts);
+
+
+
+function toggleSOS() {
+
+    const button = document.getElementById("sosButton");
+
+    if (button.classList.contains("active")) { stopSOS(); return; }
+
+    button.classList.add("active");
+
+    button.setAttribute("aria-pressed", "true");
+
+    document.getElementById("sosStatus").textContent = "🔴 SOS ACTIVE — local buzzer demo is running. Requesting location if permission is available…";
+
+    document.getElementById("smsEmergencyLink").hidden = true;
+
+    document.getElementById("shareEmergencyLink").hidden = true;
+
+    startBuzzerSound();
+
+    prepareEmergencyAlert();
+
+}
+
+
+
+async function startBuzzerSound() {
+
+    try {
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) throw new Error("Web Audio unavailable");
+
+        if (!sosAudioContext || sosAudioContext.state === "closed") sosAudioContext = new AudioContextClass();
+
+        await sosAudioContext.resume();
+
+        sosOscillator = sosAudioContext.createOscillator();
+
+        sosGain = sosAudioContext.createGain();
+
+        sosOscillator.type = "square";
+
+        sosOscillator.frequency.value = 920;
+
+        sosGain.gain.value = 0.0001;
+
+        sosOscillator.connect(sosGain);
+
+        sosGain.connect(sosAudioContext.destination);
+
+        sosOscillator.start();
+
+        sosToneOn = false;
+
+        sosToneTimer = window.setInterval(function() {
+
+            if (!sosAudioContext || !sosGain || !sosOscillator || sosAudioContext.state !== "running") return;
+
+            sosToneOn = !sosToneOn;
+
+            sosOscillator.frequency.setTargetAtTime(sosToneOn ? 920 : 620, sosAudioContext.currentTime, 0.015);
+
+            sosGain.gain.setTargetAtTime(sosToneOn ? 0.22 : 0.001, sosAudioContext.currentTime, 0.015);
+
+        }, 280);
+
+        document.getElementById("sosStatus").textContent = "🔴 SOS ACTIVE — audible buzzer is running. Preparing your emergency message…";
+
+    } catch (error) {
+
+        document.getElementById("sosStatus").textContent = "🔴 SOS ACTIVE — animation is running, but this browser blocked audio. Check device volume and tap SOS again.";
+
+    }
+
+}
+
+
+
+function saveEmergencyContacts() {
+
+    const contacts = [1,2,3,4,5].map(function(n) {
+
+        return document.getElementById("emergencyContact" + n).value.trim();
+
+    });
+
+    try {
+
+        localStorage.setItem("gramTwinEmergencyContacts", JSON.stringify(contacts));
+
+        document.getElementById("contactStatus").textContent = "Contacts saved on this device only.";
+
+    } catch (error) {
+
+        document.getElementById("contactStatus").textContent = "Could not save contacts in this browser.";
+
+    }
+
+}
+
+
+
+function loadEmergencyContacts() {
+
+    try {
+
+        const contacts = JSON.parse(localStorage.getItem("gramTwinEmergencyContacts") || "[]");
+
+        [1,2,3,4,5].forEach(function(n) {
+
+            document.getElementById("emergencyContact" + n).value = contacts[n-1] || "";
+
+        });
+
+        if (contacts.some(Boolean)) document.getElementById("contactStatus").textContent = "Saved contacts loaded from this device.";
+
+    } catch (error) { /* storage may be unavailable */ }
+
+}
+
+
+
+function prepareEmergencyAlert() {
+
+    const contacts = [1,2,3,4,5].map(function(n) { return document.getElementById("emergencyContact" + n).value.trim(); }).filter(Boolean);
+
+    let finished = false;
+
+    const buildMessage = function() {
+
+        const when = new Date().toLocaleString();
+
+        let msg = "GRAMTWIN 360 SOS ALERT\nI may need help. Time: " + when + ".";
+
+        if (currentLocation) {
+
+            if (currentAddress) msg += "\nVillage/locality: " + currentAddress.locality + "\nSub-district/Taluka: " + currentAddress.subdistrict + "\nDistrict: " + currentAddress.district + "\nState: " + currentAddress.state + "\nPIN: " + currentAddress.postcode;
+
+            msg += "\nGPS map: https://www.openstreetmap.org/?mlat=" + currentLocation.lat + "&mlon=" + currentLocation.lon + "#map=17/" + currentLocation.lat + "/" + currentLocation.lon;
+
+        } else msg += "\nLocation is unavailable. Please contact me/check on me.";
+
+        document.getElementById("sosMessageResult").textContent = contacts.length ? "Emergency message prepared for " + contacts.length + " saved contact(s). Choose a sharing option below; the message is not sent automatically." : "Buzzer is active. Add and save emergency contacts to prepare a message for them.";
+
+        if (contacts.length) {
+
+            const sms = document.getElementById("smsEmergencyLink");
+
+            sms.href = "sms:" + contacts.map(encodeURIComponent).join(",") + "?body=" + encodeURIComponent(msg);
+
+            sms.hidden = false;
+
+            const share = document.getElementById("shareEmergencyLink");
+
+            share.hidden = false;
+
+            share.onclick = async function(event) {
+
+                event.preventDefault();
+
+                if (navigator.share) {
+
+                    try { await navigator.share({title:"GramTwin 360 SOS Alert", text:msg}); }
+
+                    catch (e) { /* user may cancel */ }
+
+                } else {
+
+                    await copyText(msg);
+
+                    alert("Emergency message copied. Send it to your trusted contacts when you have connectivity.");
+
+                }
+
+            };
+
+        }
+
+    };
+
+    if (!navigator.geolocation) { buildMessage(); return; }
+
+    navigator.geolocation.getCurrentPosition(async function(pos) {
+
+        currentLocation = {lat:pos.coords.latitude, lon:pos.coords.longitude, accuracy:pos.coords.accuracy};
+
+        currentAddress = null;
+
+        try { currentAddress = await reverseGeocode(currentLocation.lat, currentLocation.lon); } catch (e) { /* GPS map remains usable without address lookup */ }
+
+        buildMessage();
+
+    }, function() { buildMessage(); }, {enableHighAccuracy:true, timeout:20000, maximumAge:0});
+
+}
+
+
+
+function stopSOS() {
+
+    const button = document.getElementById("sosButton");
+
+    button.classList.remove("active");
+
+    button.setAttribute("aria-pressed", "false");
+
+    document.getElementById("sosStatus").textContent = "🟢 Buzzer is off.";
+
+    if (sosToneTimer) {
+
+        window.clearInterval(sosToneTimer);
+
+        sosToneTimer = null;
+
+    }
+
+    if (sosOscillator) {
+
+        try { sosOscillator.stop(); } catch (error) { /* already stopped */ }
+
+        sosOscillator.disconnect();
+
+        sosOscillator = null;
+
+    }
+
+    if (sosGain) {
+
+        sosGain.disconnect();
+
+        sosGain = null;
+
+    }
+
+    if (sosAudioContext) {
+
+        sosAudioContext.close().catch(function() {});
+
+        sosAudioContext = null;
+
+    }
+
+}
+
+
+
+function showPanel(panelId) {
+
+    document.querySelectorAll(".panel").forEach(function(panel) {
+
+        panel.classList.remove("active");
+
+    });
+
+
+
+    document.getElementById(panelId).classList.add("active");
+
+
+
+    document.getElementById(panelId).scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "start"
+
+    });
+
+}
+
+
+
+async function reverseGeocode(lat, lon) {
+
+    // Coordinates come from the browser GPS. Address labels are looked up online;
+
+    // never guess a village/district if the lookup fails.
+
+    const url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" +
+
+        encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon) + "&zoom=18&addressdetails=1";
+
+    const response = await fetch(url, { headers: { "Accept": "application/json" } });
+
+    if (!response.ok) throw new Error("Address lookup unavailable");
+
+    const data = await response.json();
+
+    const a = data.address || {};
+
+    return {
+
+        locality: a.village || a.hamlet || a.town || a.city || a.suburb || a.neighbourhood || a.county || "Not identified",
+
+        subdistrict: a.subdistrict || a.taluk || a.tehsil || a.municipality || a.city_district || "Not identified",
+
+        district: a.state_district || a.district || a.county || "Not identified",
+
+        state: a.state || "Not identified",
+
+        postcode: a.postcode || "Not identified",
+
+        country: a.country || "Not identified",
+
+        displayName: data.display_name || ""
+
+    };
+
+}
+
+
+
+function addressSummaryHtml() {
+
+    if (!currentAddress) return "<p><strong>Address:</strong> Locality details not available yet. Coordinates and map link are still shown below.</p>";
+
+    const rows = [
+
+        ["Village / locality", currentAddress.locality],
+
+        ["Sub-district / Taluka", currentAddress.subdistrict],
+
+        ["District", currentAddress.district],
+
+        ["State", currentAddress.state],
+
+        ["PIN code", currentAddress.postcode],
+
+        ["Country", currentAddress.country]
+
+    ];
+
+    return "<div class=\"address-grid\">" + rows.map(function(row) {
+
+        return "<div><strong>" + row[0] + "</strong><br>" + escapeHtml(row[1]) + "</div>";
+
+    }).join("") + "</div>";
+
+}
+
+
+
+function escapeHtml(value) {
+
+    return String(value).replace(/[&<>**\"**]/g, function(ch) {
+
+        return ({"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;"})[ch];
+
+    });
+
+}
+
+
+
+function renderCurrentLocation(output, lookupMessage) {
+
+    output.innerHTML = "<strong>GPS location obtained</strong>" + addressSummaryHtml() +
+
+        "<p>Latitude: " + currentLocation.lat.toFixed(6) + "<br>Longitude: " + currentLocation.lon.toFixed(6) +
+
+        "<br>GPS accuracy: approximately " + Math.round(currentLocation.accuracy) + " metres</p>" +
+
+        (lookupMessage ? "<p class=\"small\">" + escapeHtml(lookupMessage) + "</p>" : "") +
+
+        '<a class="map-link" target="_blank" rel="noopener" href="' + mapUrl() + '">View exact GPS point on Map</a>';
+
+}
+
+
+
+function getLocation() {
+
+    const output = document.getElementById("locationResult");
+
+    currentLocation = null;
+
+    currentAddress = null;
+
+
+    if (!navigator.geolocation) {
+
+        output.textContent = "This browser does not support location. Try an updated browser.";
+
+        return;
+
+    }
+
+    output.textContent = "Getting GPS location… please allow permission. District and taluka lookup may take a few seconds and needs internet.";
+
+    navigator.geolocation.getCurrentPosition(async function(position) {
+
+        currentLocation = {
+
+            lat: position.coords.latitude,
+
+            lon: position.coords.longitude,
+
+            accuracy: position.coords.accuracy
+
+        };
+
+        renderCurrentLocation(output, "Looking up village, taluka and district…");
+
+        try {
+
+            currentAddress = await reverseGeocode(currentLocation.lat, currentLocation.lon);
+
+            renderCurrentLocation(output, "Address details matched to the GPS coordinates using OpenStreetMap data. Check the map pin if a boundary looks incorrect.");
+
+        } catch (error) {
+
+            renderCurrentLocation(output, "GPS coordinates are available, but locality/district lookup needs an internet connection. No address was guessed.");
+
+        }
+
+    }, function(error) {
+
+        output.textContent = "Could not get GPS location. Allow location permission and check device settings. Details: " + error.message + ". If you opened this from a non-secure address, try http://localhost:8080 while testing or use HTTPS when deployed.";
+
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+
+}
+
+
+
+function mapUrl() {
+
+    if (currentLocation) {
+
+        return "https://www.openstreetmap.org/?mlat=" +
+
+            currentLocation.lat + "&mlon=" + currentLocation.lon +
+
+            "#map=17/" + currentLocation.lat + "/" + currentLocation.lon;
+
+    }
+
+
+    return "";
+
+}
+
+
+
+function locationMessageText() {
+    const contact = document.getElementById("trustedContact").value.trim();
+    const message = document.getElementById("locationMessage").value.trim();
+    let text = (contact ? "For: " + contact + "\n" : "") + message + "\n";
+
+    if (currentLocation) {
+        if (currentAddress) {
+            text += "\nVillage/locality: " + currentAddress.locality +
+                "\nSub-district/Taluka: " + currentAddress.subdistrict +
+                "\nDistrict: " + currentAddress.district +
+                "\nState: " + currentAddress.state +
+                "\nPIN: " + currentAddress.postcode;
+        }
+        text += "\nGPS map: " + mapUrl();
+    } else {
+        text += "\nI have not shared a map location yet.";
+    }
+    return text;
+}
+
+async function saveLocationHistory(shareStatus) {
+    // Save only after the user explicitly chooses Share Location Message or Copy Message.
+    // A history-save failure must not interrupt the existing sharing/copying feature.
+    try {
+        const response = await fetch("/api/location-history", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                latitude: currentLocation.lat,
+                longitude: currentLocation.lon,
+                recipientPhone: document.getElementById("trustedContact").value.trim(),
+                consentGiven: true,
+                shareStatus: shareStatus
+            })
+        });
+        if (!response.ok) {
+            console.warn("Location history was not saved. Please make sure you are logged in and MySQL is connected.");
+        }
+    } catch (error) {
+        console.warn("Could not save location history.", error);
+    }
+}
+
+async function shareLocation() {
+
+    if (!currentLocation) {
+
+        alert("First get your current GPS location.");
+
+        return;
+
+    }
+
+    const text = locationMessageText();
+
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+
+                title: "Safety Location",
+
+                text: text,
+
+                url: mapUrl()
+
+            });
+            // The share sheet completed; this does not confirm recipient delivery.
+            await saveLocationHistory("SHARE_SHEET_COMPLETED");
+
+        } catch (error) {
+
+            // Sharing may be cancelled by the user; do not log a cancelled share.
+
+        }
+
+    } else {
+
+        await copyText(text);
+        await saveLocationHistory("COPIED_TO_CLIPBOARD");
+
+        alert("Message copied. You can paste it into a trusted contact's chat.");
+
+    }
+
+}
+
+
+
+async function copyLocationMessage() {
+
+    if (!currentLocation) {
+
+        alert("First get your current GPS location.");
+
+        return;
+
+    }
+
+
+
+    await copyText(locationMessageText());
+
+    alert("Location message copied.");
+
+}
+
+
+
+document.getElementById("photo").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    const preview = document.getElementById("photoPreview");
+
+
+
+    if (!file) {
+
+        preview.style.display = "none";
+
+        preview.removeAttribute("src");
+
+        return;
+
+    }
+
+
+
+    if (!file.type.startsWith("image/")) {
+
+        alert("Please select an image file.");
+
+        this.value = "";
+
+        preview.style.display = "none";
+
+        return;
+
+    }
+
+
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        alert("Please select an image smaller than 5 MB.");
+
+        this.value = "";
+
+        preview.style.display = "none";
+
+        return;
+
+    }
+
+
+
+    preview.src = URL.createObjectURL(file);
+
+    preview.style.display = "block";
+
+});
+
+
+
+function prepareReport() {
+
+    const area = document.getElementById("area").value.trim();
+
+    const concern = document.getElementById("concern").value;
+
+    const details = document.getElementById("details").value.trim();
+
+
+
+    if (!area) {
+
+        alert("Please enter an area or place description.");
+
+        return;
+
+    }
+
+
+
+    reportText =
+
+        "GRAMTWIN360 — UNSAFE AREA REPORT\n\n" +
+
+        "Area: " + area + "\n" +
+
+        "Concern: " + concern + "\n" +
+
+        "Details: " + (details || "Not provided") + "\n";
+
+
+
+    if (currentLocation) {
+
+        reportText += "Current location map: " + mapUrl() + "\n";
+
+    }
+
+
+
+    document.getElementById("reportResult").textContent =
+
+        reportText +
+
+        "\nReport prepared. Use Share Report to share it yourself.";
+
+}
+
+
+
+async function shareReport() {
+
+    if (!reportText) {
+
+        prepareReport();
+
+        if (!reportText) return;
+
+    }
+
+
+
+    const fileInput = document.getElementById("photo");
+
+    const file = fileInput.files[0];
+
+
+
+    if (navigator.share && navigator.canShare) {
+
+        try {
+
+            if (file && navigator.canShare({ files: [file] })) {
+
+                await navigator.share({
+
+                    title: "Unsafe Area Report",
+
+                    text: reportText,
+
+                    files: [file]
+
+                });
+
+                return;
+
+            }
+
+
+
+            await navigator.share({
+
+                title: "Unsafe Area Report",
+
+                text: reportText
+
+            });
+
+            return;
+
+        } catch (error) {
+
+            // User may cancel sharing.
+
+            return;
+
+        }
+
+    }
+
+
+
+    await copyText(reportText);
+
+    alert("Report text copied. Photo sharing may need to be done separately.");
+
+}
+
+
+
+async function findPolice() {
+    const output = document.getElementById("policeResult");
+
+    if (!navigator.geolocation) {
+        output.textContent = "This browser does not support GPS location. Try an updated browser.";
+        return;
+    }
+
+    output.textContent = "Getting your GPS location… please allow location access.";
+    navigator.geolocation.getCurrentPosition(async function(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const radius = 10000; // Search within 10 km
+
+        output.textContent = "Searching OpenStreetMap for nearby police stations…";
+
+        const query = `[out:json][timeout:20];(node["amenity"="police"](around:${radius},${lat},${lon});way["amenity"="police"](around:${radius},${lat},${lon});relation["amenity"="police"](around:${radius},${lat},${lon}););out center tags;`;
+        const endpoint = "https://overpass-api.de/api/interpreter";
+
+        try {
+            const response = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+                body: "data=" + encodeURIComponent(query)
+            });
+            if (!response.ok) throw new Error("Map service is temporarily unavailable.");
+            const data = await response.json();
+
+            const stations = (data.elements || []).map(function(item) {
+                const tags = item.tags || {};
+                const itemLat = item.lat ?? (item.center && item.center.lat);
+                const itemLon = item.lon ?? (item.center && item.center.lon);
+                if (itemLat == null || itemLon == null) return null;
+                return {
+                    name: tags.name || tags["name:en"] || "Police station (name not listed)",
+                    lat: itemLat,
+                    lon: itemLon,
+                    distance: haversineKm(lat, lon, itemLat, itemLon),
+                    address: [tags["addr:street"], tags["addr:city"] || tags["addr:suburb"]].filter(Boolean).join(", ")
+                };
+            }).filter(Boolean).sort((a, b) => a.distance - b.distance);
+
+            const mapSearch = "https://www.openstreetmap.org/search?query=" +
+                encodeURIComponent("police station near " + lat + "," + lon);
+            const directions = "https://www.google.com/maps/dir/?api=1&origin=" +
+                encodeURIComponent(lat + "," + lon) + "&destination=";
+
+            if (!stations.length) {
+                output.innerHTML = "No station listings were found in the OpenStreetMap data within 10 km. Listings may be incomplete. " +
+                    '<br><a class="map-link" target="_blank" rel="noopener" href="' + mapSearch + '">Search Police Stations on Map</a>' +
+                    "<p class='small'>Your GPS coordinates were used for this search. This does not contact police.</p>";
+                return;
+            }
+
+            const list = stations.slice(0, 10).map(function(station) {
+                const destination = encodeURIComponent(station.lat + "," + station.lon);
+                return '<div class="result"><strong>' + escapeHtml(station.name) + '</strong>' +
+                    '<p class="small">' + station.distance.toFixed(1) + ' km away' +
+                    (station.address ? '<br>' + escapeHtml(station.address) : '') + '</p>' +
+                    '<a class="map-link" target="_blank" rel="noopener" href="' + directions + destination + '">Get Directions</a></div>';
+            }).join("");
+
+            output.innerHTML = '<p><strong>Police stations found near your GPS location</strong></p>' +
+                list +
+                '<a class="map-link" target="_blank" rel="noopener" href="' + mapSearch + '">View All Map Results</a>' +
+                "<p class='small'>Results come from OpenStreetMap and may be incomplete or out of date. Verify details before travelling. This search does not alert a police station.</p>";
+        } catch (error) {
+            const mapSearch = "https://www.openstreetmap.org/search?query=" +
+                encodeURIComponent("police station near " + lat + "," + lon);
+            output.innerHTML = "Could not load station listings right now. Please try again or use the map search." +
+                '<br><a class="map-link" target="_blank" rel="noopener" href="' + mapSearch + '">Search Police Stations on Map</a>';
+        }
+    }, function(error) {
+        output.textContent = "Unable to get your location. Allow location permission and check your device settings. " +
+            error.message + ". When deployed, use HTTPS for GPS access.";
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+}
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+    const toRad = function(value) { return value * Math.PI / 180; };
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function copyText(text) {
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+    } catch (error) {
+
+        window.prompt("Copy this text:", text);
+
+    }
+
+}
+
+</script>
+
+
+
+</body>
+<a class="nav-link" th:href="@{/dashboard}">
+    ← <span>Back to Dashboard</span>
+</a>
+
+<a class="logout" th:href="@{/logout}">
+    ⇥ <span>Logout</span>
+</a>
+
+</html>

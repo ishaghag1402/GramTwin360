@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Environment | GramTwin360</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2faf3;
+    color: #24382a;
+}
+
+header {
+    background: linear-gradient(135deg, #176b45, #43a66a);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 16px;
+}
+
+.notice {
+    background: #fff4d9;
+    border-left: 5px solid #e2a52b;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #cfe5d2;
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 12px #1d6b3510;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #35985a;
+}
+
+.emoji {
+    font-size: 34px;
+}
+
+.card h3 {
+    color: #176b45;
+    margin: 10px 0;
+}
+
+.panel {
+    display: none;
+    background: white;
+    border: 1px solid #cfe5d2;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 22px;
+}
+
+.panel.active {
+    display: block;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #b9d3bf;
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 85px;
+}
+
+button {
+    background: #217747;
+    color: white;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 14px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #145832;
+}
+
+.result {
+    background: #f0f8f1;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 8px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.small {
+    font-size: 14px;
+    color: #5d7061;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #607466;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 Environment & Sustainability</h1>
+    <p>GramTwin360 — Building Cleaner, Greener Villages</p>
+</header>
+
+<main class="container">
+
+<div class="notice">
+    <strong>🌍 Environment Dashboard</strong><br>
+    Explore greenery, waste, pollution and carbon footprint.
+    Calculations are estimates, not live sensor measurements.
+</div>
+
+<!-- CLICKABLE CARDS -->
+
+<div class="cards">
+
+    <div class="card" onclick="showPanel('greenPanel')">
+        <div class="emoji">🌳</div>
+        <h3>Green Cover</h3>
+        <p>Record greenery and tree-planting observations.</p>
+    </div>
+
+    <div class="card" onclick="showPanel('wastePanel')">
+        <div class="emoji">🗑️</div>
+        <h3>Waste Hotspots</h3>
+        <p>Report waste locations and optionally add a photo.</p>
+    </div>
+
+    <div class="card" onclick="showPanel('pollutionPanel')">
+        <div class="emoji">💧</div>
+        <h3>Air & Water Pollution</h3>
+        <p>Record visible pollution concerns.</p>
+    </div>
+
+    <div class="card" onclick="showPanel('ecoPanel')">
+        <div class="emoji">♻️</div>
+        <h3>Eco Impact Calculator</h3>
+        <p>Estimate impact from travel and electricity.</p>
+    </div>
+
+    <div class="card" onclick="showPanel('carbonPanel')">
+        <div class="emoji">🌍</div>
+        <h3>Carbon Footprint</h3>
+        <p>Calculate estimated monthly CO₂ emissions.</p>
+    </div>
+
+</div>
+<!-- GREEN COVER -->
+
+<section class="panel" id="greenPanel">
+    <h2>🌳 Green Cover</h2>
+    <p class="small">Record an observation about greenery in your area.</p>
+
+    <label>Village / Area Name</label>
+    <input id="greenPlace" placeholder="Enter village name">
+
+    <label>Observation</label>
+    <select id="greenStatus">
+        <option>Healthy greenery</option>
+        <option>Tree planting completed</option>
+        <option>Green cover appears reduced</option>
+        <option>More trees are needed</option>
+    </select>
+
+    <label>Additional Notes</label>
+    <textarea id="greenNotes" placeholder="Enter observations"></textarea>
+
+    <button onclick="recordGreen()">Save Observation</button>
+    <div class="result" id="greenResult">No observation recorded yet.</div>
+</section>
+
+
+<!-- WASTE HOTSPOTS -->
+
+<section class="panel" id="wastePanel">
+    <h2>🗑️ Waste Hotspot Report</h2>
+
+    <label>Location / Landmark</label>
+    <input id="wastePlace" placeholder="Example: Near bus stop">
+
+    <label>Waste Type</label>
+    <select id="wasteType">
+        <option>Plastic waste</option>
+        <option>Mixed household waste</option>
+        <option>Construction debris</option>
+        <option>Overflowing public bin</option>
+        <option>Other</option>
+    </select>
+
+    <label>Details</label>
+    <textarea id="wasteDetails" placeholder="Describe the waste problem"></textarea>
+
+    <label>Add Photo (Optional)</label>
+    <input id="wastePhoto" type="file" accept="image/*">
+    <img id="photoPreview" alt="Waste photo preview"
+         style="display:none;max-width:100%;max-height:250px;margin-top:12px;">
+
+    <button onclick="prepareWaste()">Prepare Report</button>
+    <button onclick="shareWaste()">Share Report</button>
+
+    <div class="result" id="wasteResult">No report prepared yet.</div>
+    <p class="small">This prototype does not automatically send reports to authorities.</p>
+</section>
+
+
+<!-- POLLUTION -->
+
+<section class="panel" id="pollutionPanel">
+    <h2>💧 Air & Water Pollution</h2>
+
+    <label>Location / Landmark</label>
+    <input id="pollutionPlace" placeholder="Enter area name">
+
+    <label>Concern Type</label>
+    <select id="pollutionType">
+        <option>Smoke / air pollution</option>
+        <option>Road or construction dust</option>
+        <option>Discoloured water</option>
+        <option>Wastewater entering a water body</option>
+        <option>Unusual odour</option>
+        <option>Other</option>
+    </select>
+
+    <label>Observation Details</label>
+    <textarea id="pollutionDetails" placeholder="What did you observe?"></textarea>
+
+    <button onclick="recordPollution()">Prepare Observation</button>
+    <button onclick="sharePollution()">Share Observation</button>
+
+    <div class="result" id="pollutionResult">No observation prepared yet.</div>
+
+    <p class="small">
+        Visual observations cannot confirm whether air or water is safe.
+        Avoid touching or tasting suspicious water.
+    </p>
+</section>
+<a class="nav-link" th:href="@{/dashboard}">
+    ← <span>Back to Dashboard</span>
+</a>
+
+<a class="logout" th:href="@{/logout}">
+    ⇥ <span>Logout</span>
+</a>
+
+
+<!-- ECO IMPACT CALCULATOR -->
+
+<section class="panel" id="ecoPanel">
+    <h2>♻️ Eco Impact Calculator</h2>
+
+    <label>Car Travel (km per week)</label>
+    <input id="ecoTravel" type="number" min="0" placeholder="Example: 30">
+
+    <label>Electricity (kWh per month)</label>
+    <input id="ecoElectricity" type="number" min="0" placeholder="Example: 100">
+
+    <button onclick="calculateEco()">Calculate Eco Impact</button>
+
+    <div class="result" id="ecoResult">
+        Enter your values to calculate an estimate.
+    </div>
+</section>
+
+
+<!-- CARBON FOOTPRINT -->
+
+<section class="panel" id="carbonPanel">
+    <h2>🌍 Carbon Footprint Calculator</h2>
+
+    <p class="small">
+        Enter your monthly activities to estimate the carbon emissions
+        associated with them.
+    </p>
+
+    <label>Car Travel (km per month)</label>
+    <input id="carbonCar" type="number" min="0" placeholder="Example: 200">
+
+    <label>Bike Travel (km per month)</label>
+    <input id="carbonBike" type="number" min="0" placeholder="Example: 100">
+
+    <label>Electricity Use (kWh per month)</label>
+    <input id="carbonElectricity" type="number" min="0" placeholder="Example: 120">
+
+    <label>Diet Pattern</label>
+    <select id="carbonDiet">
+        <option value="100">Mixed diet — illustrative estimate</option>
+        <option value="80">Mostly vegetarian — illustrative estimate</option>
+        <option value="60">Plant-based — illustrative estimate</option>
+    </select>
+
+    <button onclick="calculateCarbon()">Calculate My Footprint</button>
+
+    <div class="result" id="carbonResult">
+        Your estimated monthly carbon footprint will appear here.
+    </div>
+
+    <h3>🌱 Ways to Reduce Your Footprint</h3>
+    <ul>
+        <li>Walk, cycle or use public transport when practical.</li>
+        <li>Switch off unused lights and appliances.</li>
+        <li>Reduce food waste and plan meals.</li>
+        <li>Reuse items and separate recyclable waste.</li>
+    </ul>
+
+    <p class="small">
+        These are simplified educational estimates, not a verified personal
+        footprint. The diet value is a rough illustrative allowance, not a
+        scientific assessment of an individual's actual food emissions.
+    </p>
+</section>
+<script>
+function showPanel(id) {
+    document.querySelectorAll(".panel").forEach(function(panel) {
+        panel.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+// GREEN COVER
+function recordGreen() {
+    const place = document.getElementById("greenPlace").value.trim();
+
+    if (!place) {
+        alert("Please enter a village or area name.");
+        return;
+    }
+
+    document.getElementById("greenResult").textContent =
+        "Area: " + place +
+        "\nObservation: " + document.getElementById("greenStatus").value +
+        "\nNotes: " +
+        (document.getElementById("greenNotes").value.trim() || "None") +
+        "\n\nThis observation is displayed on this page only.";
+}
+
+
+// WASTE PHOTO PREVIEW
+document.getElementById("wastePhoto").addEventListener("change", function() {
+    const file = this.files[0];
+    const preview = document.getElementById("photoPreview");
+
+    if (!file) {
+        preview.style.display = "none";
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+        this.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Please choose an image smaller than 5 MB.");
+        this.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+});
+
+
+// WASTE REPORT
+let wasteReport = "";
+
+function prepareWaste() {
+    const place = document.getElementById("wastePlace").value.trim();
+
+    if (!place) {
+        alert("Please enter the location.");
+        return;
+    }
+
+    wasteReport =
+        "GRAMTWIN360 - WASTE HOTSPOT REPORT\n" +
+        "Location: " + place + "\n" +
+        "Waste type: " + document.getElementById("wasteType").value +
+        "\nDetails: " +
+        (document.getElementById("wasteDetails").value.trim() || "None");
+
+    document.getElementById("wasteResult").textContent =
+        wasteReport + "\n\nReport prepared; not automatically sent.";
+}
+
+async function shareWaste() {
+    if (!wasteReport) {
+        prepareWaste();
+        if (!wasteReport) return;
+    }
+
+    const file = document.getElementById("wastePhoto").files[0];
+
+    try {
+        if (navigator.share && file && navigator.canShare &&
+            navigator.canShare({ files: [file] })) {
+            await navigator.share({
+                title: "Waste Hotspot Report",
+                text: wasteReport,
+                files: [file]
+            });
+            return;
+        }
+
+        if (navigator.share) {
+            await navigator.share({
+                title: "Waste Hotspot Report",
+                text: wasteReport
+            });
+            return;
+        }
+    } catch (error) {
+        return;
+    }
+
+    await copyText(wasteReport);
+    alert("Report text copied. Attach the photo separately if needed.");
+}
+
+
+// POLLUTION OBSERVATION
+let pollutionReport = "";
+
+function recordPollution() {
+    const place = document.getElementById("pollutionPlace").value.trim();
+
+    if (!place) {
+        alert("Please enter the location.");
+        return;
+    }
+
+    pollutionReport =
+        "GRAMTWIN360 - POLLUTION OBSERVATION\n" +
+        "Location: " + place + "\n" +
+        "Concern: " + document.getElementById("pollutionType").value +
+        "\nDetails: " +
+        (document.getElementById("pollutionDetails").value.trim() || "None");
+
+    document.getElementById("pollutionResult").textContent =
+        pollutionReport + "\n\nObservation prepared on this page.";
+}
+
+async function sharePollution() {
+    if (!pollutionReport) {
+        recordPollution();
+        if (!pollutionReport) return;
+    }
+
+    try {
+        if (navigator.share) {
+            await navigator.share({
+                title: "Pollution Observation",
+                text: pollutionReport
+            });
+            return;
+        }
+    } catch (error) {
+        return;
+    }
+
+    await copyText(pollutionReport);
+    alert("Observation text copied.");
+}
+
+
+// ECO IMPACT ESTIMATE
+function calculateEco() {
+    const travelInput = document.getElementById("ecoTravel").value;
+    const electricityInput = document.getElementById("ecoElectricity").value;
+
+    if (travelInput === "" && electricityInput === "") {
+        alert("Enter at least one value.");
+        return;
+    }
+
+    const travel = Number(travelInput || 0);
+    const electricity = Number(electricityInput || 0);
+
+    if (!Number.isFinite(travel) || !Number.isFinite(electricity) ||
+        travel < 0 || electricity < 0) {
+        alert("Enter valid non-negative numbers.");
+        return;
+    }
+
+    const travelCO2 = travel * 0.2 * 4.345;
+    const electricityCO2 = electricity * 0.7;
+    const total = travelCO2 + electricityCO2;
+
+    document.getElementById("ecoResult").textContent =
+        "Estimated monthly emissions: " + total.toFixed(1) + " kg CO₂.\n" +
+        "Car travel estimate: " + travelCO2.toFixed(1) + " kg CO₂/month.\n" +
+        "Electricity estimate: " + electricityCO2.toFixed(1) + " kg CO₂/month.\n" +
+        "Illustrative factors are used; actual emissions vary.";
+}
+
+
+// CARBON FOOTPRINT
+function calculateCarbon() {
+    const carInput = document.getElementById("carbonCar").value;
+    const bikeInput = document.getElementById("carbonBike").value;
+    const electricityInput = document.getElementById("carbonElectricity").value;
+
+    if (carInput === "" && bikeInput === "" && electricityInput === "") {
+        alert("Enter at least one activity value.");
+        return;
+    }
+
+    const car = Number(carInput || 0);
+    const bike = Number(bikeInput || 0);
+    const electricity = Number(electricityInput || 0);
+    const diet = Number(document.getElementById("carbonDiet").value);
+
+    if (![car, bike, electricity].every(function(value) {
+        return Number.isFinite(value) && value >= 0;
+    })) {
+        alert("Please enter valid non-negative numbers.");
+        return;
+    }
+
+    // Simplified illustrative factors; not official personal emissions data.
+    const carCO2 = car * 0.2;
+    const bikeCO2 = bike * 0.1;
+    const electricityCO2 = electricity * 0.7;
+    const total = carCO2 + bikeCO2 + electricityCO2 + diet;
+
+    document.getElementById("carbonResult").textContent =
+        "Estimated monthly carbon footprint: " + total.toFixed(1) +
+        " kg CO₂e.\n\n" +
+        "Car travel: " + carCO2.toFixed(1) + " kg CO₂e\n" +
+        "Bike travel: " + bikeCO2.toFixed(1) + " kg CO₂e\n" +
+        "Electricity: " + electricityCO2.toFixed(1) + " kg CO₂e\n" +
+        "Illustrative food allowance: " + diet + " kg CO₂e\n\n" +
+        "This is a simplified educational estimate, not a verified footprint.";
+}
+
+
+// COPY / SHARE FALLBACK
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch (error) {
+        window.prompt("Copy this text:", text);
+    }
+}
+</script>
+
+</body>
+</html>

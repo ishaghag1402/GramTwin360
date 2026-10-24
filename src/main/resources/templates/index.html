@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GramTwin360 | A Smarter Tomorrow</title>
+
+    <link rel="stylesheet" th:href="@{/css/Style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="home-page">
+
+<header class="topbar">
+    <a th:href="@{/}" class="brand">
+        <span class="brand-icon">🌿</span>
+        <span>GramTwin<span class="brand-green">360</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a th:href="@{/}" class="active" data-i18n="home">Home</a>
+        <a href="#about" data-i18n="about">About</a>
+        <a href="#modules" data-i18n="modules">Modules</a>
+        <a th:href="@{/map}" data-i18n="map">Map</a>
+        <a th:href="@{/assistant}" data-i18n="assistant">AI Assistant</a>
+    </nav>
+
+    <div class="nav-actions">
+        <label for="siteLanguage" class="language-label" style="font-size:13px;color:inherit;">🌐</label>
+        <select id="siteLanguage" aria-label="Choose language" title="Choose language"
+          style="padding:9px 10px;border:1px solid #d7e4dc;border-radius:10px;background:#fff;color:#173b2b;font-weight:600;max-width:125px;">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+        </select>
+        <a th:href="@{/login}" class="btn btn-light" data-i18n="login">Login</a>
+        <a th:href="@{/register}" class="btn btn-green" data-i18n="register">Register ↗</a>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">
+                <span class="pulse-dot"></span>
+                <span data-i18n="eyebrow">SMART VILLAGES · SMARTER FUTURES</span>
+            </div>
+
+            <h1><span data-i18n="heroTitle">A Smarter Tomorrow<br>for <span>Every Village.</span></span></h1>
+
+            <p class="hero-description">
+                <span data-i18n="heroDescription">GramTwin360 brings technology, sustainability and community
+                together to build safer, healthier and more prosperous rural India.
+                Discover village services and explore a smarter rural future.</span>
+            </p>
+
+            <div class="hero-tags">
+                <span>🌱 Smart Villages</span>
+                <span>✦ AI Innovation</span>
+                <span>♻ Sustainability</span>
+                <span>♡ People First</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#modules" class="btn btn-green btn-large">
+                    <span data-i18n="exploreModules">Explore Modules</span> <span>→</span>
+                </a>
+                <a href="#about" class="btn btn-outline btn-large">
+                    <span data-i18n="discover">Discover GramTwin360 ↗</span>
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <span class="stat-icon">🌾</span>
+                    <strong>10+</strong>
+                    <small>Village Services</small>
+                </div>
+                <div>
+                    <span class="stat-icon">🌐</span>
+                    <strong>Connected</strong>
+                    <small>Digital Village</small>
+                </div>
+                <div>
+                    <span class="stat-icon">🍃</span>
+                    <strong>Greener</strong>
+                    <small>Environment</small>
+                </div>
+                <div>
+                    <span class="stat-icon">🏡</span>
+                    <strong>Together</strong>
+                    <small>Stronger Communities</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-image"></div>
+
+            <div class="image-label">
+                <span class="label-pin">⌖</span>
+                <div>
+                    <small>DISCOVER YOUR VILLAGE</small>
+                    <strong>A better future starts here.</strong>
+                </div>
+            </div>
+
+            <div class="floating-card floating-top">
+                <span>🌿</span>
+                <div>
+                    <strong>Smart & Sustainable</strong>
+                    <small>Growing together</small>
+                </div>
+            </div>
+
+            <div class="floating-card floating-bottom">
+                <span class="weather-icon">💧</span>
+                <div>
+                    <strong>Village Insights</strong>
+                    <small>Explore local services</small>
+                </div>
+            </div>
+
+            <div class="hero-decoration">
+                DIGITAL TWIN<br>
+                <span>FOR A BETTER TOMORROW</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-intro" id="about">
+        <div>
+            <span class="section-kicker">ONE VILLAGE. ONE CONNECTED FUTURE.</span>
+            <h2><span data-i18n="villageLife">Village life, <span>reimagined.</span></span></h2>
+            <p>
+                <span data-i18n="aboutText">Explore essential services, discover local insights and help build
+                a resilient village — all in one place.</span>
+            </p>
+        </div>
+        <a th:href="@{/dashboard}" class="text-link">Explore your village ↗</a>
+    </section>
+
+    <section class="feature-strip">
+        <article class="feature-card">
+            <div class="feature-icon mint">⌖</div>
+            <h3>One Connected Village</h3>
+            <p>Explore village services, infrastructure and community resources.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon blue">✦</div>
+            <h3>Smart Insights</h3>
+            <p>Make informed decisions with organized village information.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon peach">♡</div>
+            <h3>People First</h3>
+            <p>Make important local services easier to discover and access.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon lavender">♻</div>
+            <h3>A Greener Future</h3>
+            <p>Encourage sustainable choices and responsible resource use.</p>
+        </article>
+    </section>
+
+    <section class="modules-section" id="modules">
+        <div class="section-heading">
+            <div>
+                <span class="section-kicker">YOUR VILLAGE, ALL IN ONE PLACE</span>
+                <h2><span data-i18n="servicesTitle">Explore Village <span>Services & Modules</span></span></h2>
+                <p><span data-i18n="servicesDesc">Discover services for a smarter, safer and more sustainable village.</span></p>
+            </div>
+            <a th:href="@{/dashboard}" class="btn btn-outline"><span data-i18n="viewModules">View All Modules →</span></a>
+        </div>
+
+        <div class="module-grid">
+            <a th:href="@{/agriculture}" class="module-card agriculture">
+                <div class="module-icon">🌾</div><span class="module-number">01</span>
+                <h3>Agriculture</h3>
+                <p>Crop guidance, farming resources and smart agriculture insights.</p>
+                <span class="module-link">Explore module ↗</span>
+            </a>
+
+            <a th:href="@{/water}" class="module-card water">
+                <div class="module-icon">💧</div><span class="module-number">02</span>
+                <h3>Water Management</h3>
+                <p>Water information, conservation and supply awareness.</p>
+                <span class="module-link">Explore module ↗</span>
+            </a>
+
+            <a th:href="@{/healthcare}" class="module-card healthcare">
+                <div class="module-icon">♡</div><span class="module-number">03</span>
+                <h3>Healthcare</h3>
+                <p>Discover health centres, health camps and local health resources.</p>
+                <span class="module-link">Explore module ↗</span>
+            </a>
+
+            <a th:href="@{/education}" class="module-card education">
+                <div class="module-icon">🎓</div><span class="module-number">04</span>
+                <h3>Education</h3>
+                <p>Schools, learning resources, scholarships and student services.</p>
+                <span class="module-link">Explore module ↗</span>
+            </a>
+
+            <a th:href="@{/safety}" class="module-card safety">
+                <div class="module-icon">🛡️</div><span class="module-number">05</span>
+                <h3>Safety & Security</h3>
+                <p>Safety resources, support contacts and public safety information.</p>
+                <span class="module-link">Explore module ↗</span>
+            </a>
+
+            <a th:href="@{/emergency}" class="module-card emergency">
+                <div class="module-icon">🚨</div><span class="module-number">06</span>
+                <h3>Emergency & Disaster</h3>
+                <p>Preparedness information, emergency contacts and shelter resources.</p>
+                <span class="module-link">Explore module ↗</span>
+            </a>
+
+            <a th:href="@{/infrastructure}" class="module-card infrastructure">
+                <div class="module-icon">🏡</div><span class="module-number">07</span>
+                <h3>Infrastructure</h3>
+                <p>Roads, streetlights, drainage and public facility reports.</p>
+                <span class="module-link">Explore module ↗</span>
+            </a>
+
+            <a th:href="@{/environment}" class="module-card environment">
+                <div class="module-icon">🍃</div><span class="module-number">08</span>
+                <h3>Environment</h3>
+                <p>Waste management, greener habits and environmental awareness.</p>
+                <span class="module-link">Explore module ↗</span>
+            </a>
+
+            <a th:href="@{/map}" class="module-card village-map">
+                <div class="module-icon">🗺️</div><span class="module-number">09</span>
+                <h3>Village Digital Map</h3>
+                <p>Discover local facilities, services and village locations.</p>
+                <span class="module-link">Explore map ↗</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="assistant-banner">
+        <div class="assistant-orb">✦</div>
+        <div class="assistant-copy">
+            <span class="section-kicker">YOUR DIGITAL VILLAGE COMPANION</span>
+            <h2>Meet <span>GramSathi AI</span></h2>
+            <p>
+                Ask questions about farming, local services, sustainability
+                and village resources.
+            </p>
+        </div>
+        <a th:href="@{/assistant}" class="btn btn-green btn-large">
+            Meet Your Assistant →
+        </a>
+    </section>
+
+    <section class="closing-section">
+        <div>
+            <span class="section-kicker">SMALL STEPS. LASTING CHANGE.</span>
+            <h2>Let's build a <span>brighter village future.</span></h2>
+            <p>Connected communities. Smarter services. A more sustainable tomorrow.</p>
+        </div>
+        <a th:href="@{/register}" class="btn btn-green btn-large">Join GramTwin360 →</a>
+    </section>
+</main>
+
+<footer class="footer">
+    <a th:href="@{/}" class="brand">
+        <span class="brand-icon">🌿</span>
+        <span>GramTwin<span class="brand-green">360</span></span>
+    </a>
+    <p>Designed for a smarter, safer and greener rural India.</p>
+    <span>© 2026 GramTwin360 · A Village Innovation Project</span>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("nav-open");
+}
+</script>
+
+
+<script>
+(function () {
+  const translations = {
+    en: {
+      home:"Home", about:"About", modules:"Modules", map:"Map", assistant:"AI Assistant",
+      login:"Login", register:"Register ↗",
+      eyebrow:"SMART VILLAGES · SMARTER FUTURES",
+      heroTitle:"A Smarter Tomorrow<br>for <span>Every Village.</span>",
+      heroDescription:"GramTwin360 brings technology, sustainability and community together to build safer, healthier and more prosperous rural India. Discover village services and explore a smarter rural future.",
+      exploreModules:"Explore Modules", discover:"Discover GramTwin360 ↗",
+      villageLife:"Village life, <span>reimagined.</span>",
+      aboutText:"Explore essential services, discover local insights and help build a resilient village — all in one place.",
+      servicesTitle:"Explore Village <span>Services & Modules</span>",
+      servicesDesc:"Discover services for a smarter, safer and more sustainable village.",
+      viewModules:"View All Modules →"
+    },
+    hi: {
+      home:"होम", about:"हमारे बारे में", modules:"मॉड्यूल", map:"नक्शा", assistant:"AI सहायक",
+      login:"लॉग इन", register:"रजिस्टर ↗",
+      eyebrow:"स्मार्ट गाँव · बेहतर भविष्य",
+      heroTitle:"हर गाँव के लिए<br><span>एक बेहतर कल।</span>",
+      heroDescription:"GramTwin360 तकनीक, स्थिरता और समुदाय को जोड़कर ग्रामीण भारत को अधिक सुरक्षित, स्वस्थ और समृद्ध बनाने में मदद करता है। गाँव की सेवाएँ देखें और बेहतर ग्रामीण भविष्य की खोज करें।",
+      exploreModules:"मॉड्यूल देखें", discover:"GramTwin360 जानें ↗",
+      villageLife:"गाँव का जीवन, <span>एक नए रूप में।</span>",
+      aboutText:"ज़रूरी सेवाएँ और स्थानीय जानकारी एक ही जगह पाएँ और एक मजबूत गाँव बनाने में मदद करें।",
+      servicesTitle:"गाँव की <span>सेवाएँ और मॉड्यूल देखें</span>",
+      servicesDesc:"बेहतर, सुरक्षित और टिकाऊ गाँव के लिए सेवाएँ देखें।",
+      viewModules:"सभी मॉड्यूल देखें →"
+    },
+    mr: {
+      home:"मुख्यपृष्ठ", about:"आमच्याबद्दल", modules:"मॉड्यूल्स", map:"नकाशा", assistant:"AI सहाय्यक",
+      login:"लॉग इन", register:"नोंदणी ↗",
+      eyebrow:"स्मार्ट गावे · उज्ज्वल भविष्य",
+      heroTitle:"प्रत्येक गावासाठी<br><span>एक अधिक चांगला उद्या.</span>",
+      heroDescription:"GramTwin360 तंत्रज्ञान, शाश्वतता आणि समुदाय यांना जोडून ग्रामीण भारत अधिक सुरक्षित, निरोगी आणि समृद्ध बनवण्यास मदत करते. गावातील सेवा आणि स्थानिक माहिती एका ठिकाणी शोधा.",
+      exploreModules:"मॉड्यूल्स पाहा", discover:"GramTwin360 जाणून घ्या ↗",
+      villageLife:"गावातील जीवन, <span>नव्या रूपात.</span>",
+      aboutText:"आवश्यक सेवा आणि स्थानिक माहिती एका ठिकाणी मिळवा आणि सक्षम गाव घडवण्यास मदत करा.",
+      servicesTitle:"गावातील <span>सेवा आणि मॉड्यूल्स पाहा</span>",
+      servicesDesc:"अधिक स्मार्ट, सुरक्षित आणि शाश्वत गावासाठी सेवा शोधा.",
+      viewModules:"सर्व मॉड्यूल्स पाहा →"
+    }
+  };
+  const selector = document.getElementById("siteLanguage");
+  if (!selector) return;
+  function applyLanguage(lang) {
+    const dict = translations[lang] || translations.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[key]) el.innerHTML = dict[key];
+    });
+    try { localStorage.setItem("gramtwin-language", lang); } catch (e) {}
+  }
+  let saved = "en";
+  try { saved = localStorage.getItem("gramtwin-language") || "en"; } catch (e) {}
+  selector.value = saved;
+  applyLanguage(saved);
+  selector.addEventListener("change", () => applyLanguage(selector.value));
+})();
+</script>
+
+</body>
+</html>

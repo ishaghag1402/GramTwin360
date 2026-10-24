@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture | GramTwin360</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f2f8f1; color: #243b2b; }
+        header { background: #176b3a; color: white; padding: 22px; text-align: center; }
+        header h1 { margin: 0 0 8px; }
+        header p { margin: 0; }
+        main { max-width: 1100px; margin: 28px auto; padding: 0 18px; }
+        .card { background: white; padding: 24px; margin-bottom: 24px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,.07); }
+        .card h2 { color: #176b3a; margin-top: 0; }
+        label { display: block; margin: 16px 0 7px; font-weight: bold; }
+        select, input { width: 100%; padding: 12px; border: 1px solid #cbd8cb; border-radius: 8px; font-size: 15px; background: white; }
+        button { background: #176b3a; color: white; border: none; border-radius: 8px; padding: 12px 18px; margin-top: 16px; font-size: 15px; cursor: pointer; }
+        button:hover { background: #10532c; }
+        button:disabled { opacity: .6; cursor: not-allowed; }
+        .result { margin-top: 20px; padding: 16px; background: #f0f8ee; border-radius: 10px; line-height: 1.7; overflow-wrap: anywhere; }
+        .hint { color: #586b5d; font-size: 13px; line-height: 1.5; }
+        footer { text-align: center; padding: 20px; color: #586b5d; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🌱 GramTwin360</h1>
+    <p>Crop Information, Weather Guidance, Water Availability &amp; AI Farming Assistant</p>
+</header>
+
+<main>
+    <section class="card">
+        <h2>🌾 Crop Information</h2>
+        <p>Select a crop to view general farming information.</p>
+        <label for="cropSelect">Select Crop</label>
+        <select id="cropSelect">
+            <option value="">-- Select Crop --</option>
+        </select>
+
+        <label for="customCrop">Or enter another crop name</label>
+        <input type="text" id="customCrop" placeholder="Enter crop name">
+
+        <button type="button" id="cropButton">Get Crop Information</button>
+        <div id="cropResult" class="result" hidden></div>
+        <p class="hint">Crop guidance is general reference information. Confirm local recommendations with your Krishi Vigyan Kendra or agriculture officer.</p>
+    </section>
+
+    <section class="card">
+        <h2>🌦️ Weather Guidance</h2>
+        <p>Select your Maharashtra district to check current weather.</p>
+        <label for="districtSelect">Select District</label>
+        <select id="districtSelect">
+            <option value="">-- Select District --</option>
+        </select>
+        <button type="button" id="weatherButton">Check Weather</button>
+        <div id="weatherResult" class="result" hidden></div>
+        <p class="hint">Weather is an estimate for the matched location and may differ from conditions at your farm.</p>
+    </section>
+
+
+    <!-- WATER AVAILABILITY -->
+    <section class="card" id="waterAvailabilityCard">
+        <h2>💧 Water Availability</h2>
+        <p>Enter your available water and estimated daily usage to calculate how many days it may last.</p>
+
+        <label for="waterSource">Water Source</label>
+        <select id="waterSource">
+            <option value="well">Well / Borewell</option>
+            <option value="tank">Water Tank</option>
+            <option value="reservoir">Farm Pond / Reservoir</option>
+            <option value="other">Other Source</option>
+        </select>
+
+        <label for="waterAvailable">Currently Available Water (litres)</label>
+        <input type="number" id="waterAvailable" min="0" step="any" placeholder="e.g. 5000">
+
+        <label for="waterDailyUse">Estimated Daily Water Use (litres)</label>
+        <input type="number" id="waterDailyUse" min="0.1" step="any" placeholder="e.g. 800">
+
+        <label for="waterRainfall">Recent Rainfall (mm, optional)</label>
+        <input type="number" id="waterRainfall" min="0" step="any" placeholder="e.g. 12">
+
+        <button type="button" id="waterButton">Check Water Availability</button>
+        <div id="waterResult" class="result" hidden></div>
+        <p class="hint">This is a calculation based on the values you enter, not a live measurement of a well, borewell or reservoir. Check actual water levels locally.</p>
+    </section>
+
+    <!-- AI FARMING ASSISTANT -->
+    <section class="card" id="farmingAssistantCard">
+        <h2>🤖 AI Farming Assistant</h2>
+        <p>Describe your crop or farming question to get basic guidance from this prototype.</p>
+
+        <label for="assistantCrop">Crop (optional)</label>
+        <select id="assistantCrop">
+            <option value="">-- Select Crop --</option>
+        </select>
+
+        <label for="farmingQuestion">Your Question</label>
+        <textarea id="farmingQuestion" rows="4" placeholder="e.g. My tomato leaves are turning yellow. What should I check?" style="width:100%;padding:12px;border:1px solid #cbd8cb;border-radius:8px;font:15px Arial;resize:vertical;"></textarea>
+
+        <button type="button" id="assistantButton">Get Farming Guidance</button>
+        <div id="assistantResult" class="result" hidden></div>
+        <p class="hint">Prototype note: this assistant uses built-in guidance rules; it is not connected to a live AI model. For crop disease diagnosis or pesticide decisions, consult a local agriculture expert.</p>
+    </section>
+
+</main>
+
+<footer>GramTwin360 | Smarter Villages, Better Farming</footer>
+
+<script>
+"use strict";
+
+// ---------------- CROP INFORMATION ----------------
+const cropDatabase = {
+    "Rice": {
+        season: "Kharif",
+        soil: "Clayey or loamy soil with good water retention",
+        water: "High water requirement; manage irrigation carefully",
+        guidance: "Use locally recommended varieties and follow the agriculture department's fertilizer guidance."
+    },
+    "Wheat": {
+        season: "Rabi",
+        soil: "Well-drained loamy soil",
+        water: "Moderate irrigation requirement",
+        guidance: "Monitor crop growth and irrigate according to local conditions and crop stage."
+    },
+    "Cotton": {
+        season: "Kharif",
+        soil: "Well-drained black or loamy soil",
+        water: "Avoid waterlogging; monitor soil moisture",
+        guidance: "Use approved seeds and follow local pest-management recommendations."
+    },
+    "Sugarcane": {
+        season: "Long-duration crop",
+        soil: "Deep, fertile, well-drained soil",
+        water: "Regular water supply is important",
+        guidance: "Use efficient irrigation and follow locally recommended nutrient management."
+    },
+    "Soybean": {
+        season: "Kharif",
+        soil: "Well-drained loamy soil",
+        water: "Avoid waterlogging",
+        guidance: "Use suitable varieties and follow local sowing recommendations."
+    },
+    "Maize": {
+        season: "Kharif, Rabi or other locally suitable seasons",
+        soil: "Well-drained fertile soil",
+        water: "Moderate; sensitive to water stress during growth",
+        guidance: "Choose the season and variety recommended for your local area."
+    },
+    "Gram": {
+        season: "Rabi",
+        soil: "Well-drained loamy soil",
+        water: "Usually lower than many other field crops",
+        guidance: "Avoid excess irrigation and follow local crop advice."
+    },
+    "Onion": {
+        season: "Depends on local variety and growing season",
+        soil: "Loose, well-drained soil",
+        water: "Regular moisture without waterlogging",
+        guidance: "Follow local nursery, irrigation and storage guidance."
+    },
+    "Tomato": {
+        season: "Depends on local climate and variety",
+        soil: "Well-drained fertile soil",
+        water: "Regular, consistent moisture",
+        guidance: "Monitor pests and diseases and seek local advice."
+    },
+    "Potato": {
+        season: "Cool-season crop in many regions",
+        soil: "Loose, well-drained soil",
+        water: "Consistent moisture without waterlogging",
+        guidance: "Use certified seed tubers and locally recommended practices."
+    },
+    "Groundnut": {
+        season: "Often Kharif; depends on region",
+        soil: "Light, well-drained soil",
+        water: "Avoid waterlogging",
+        guidance: "Follow local sowing and nutrient recommendations."
+    },
+    "Jowar": {
+        season: "Kharif or Rabi depending on region",
+        soil: "Well-drained soil, including suitable black soils",
+        water: "Varies by season and rainfall",
+        guidance: "Select a variety suited to local rainfall and season."
+    },
+    "Bajra": {
+        season: "Mainly Kharif in many regions",
+        soil: "Well-drained sandy or loamy soil",
+        water: "Relatively drought tolerant once established",
+        guidance: "Use locally recommended varieties and sowing dates."
+    },
+    "Turmeric": {
+        season: "Generally planted before or during monsoon",
+        soil: "Fertile, well-drained soil",
+        water: "Requires adequate moisture",
+        guidance: "Follow local guidance for planting material and nutrient management."
+    },
+    "Grapes": {
+        season: "Perennial crop",
+        soil: "Well-drained soil",
+        water: "Managed irrigation is important",
+        guidance: "Pruning and disease management should follow local horticulture recommendations."
+    },
+    "Pomegranate": {
+        season: "Perennial fruit crop",
+        soil: "Well-drained soil",
+        water: "Managed irrigation; avoid waterlogging",
+        guidance: "Follow local horticulture guidance for pruning and disease management."
+    }
+};
+
+const cropSelect = document.getElementById("cropSelect");
+const customCrop = document.getElementById("customCrop");
+const cropButton = document.getElementById("cropButton");
+const cropResult = document.getElementById("cropResult");
+
+Object.keys(cropDatabase).sort().forEach(crop => {
+    const option = document.createElement("option");
+    option.value = crop;
+    option.textContent = crop;
+    cropSelect.appendChild(option);
+});
+
+cropSelect.addEventListener("change", () => {
+    if (cropSelect.value) customCrop.value = "";
+});
+
+customCrop.addEventListener("input", () => {
+    if (customCrop.value.trim()) cropSelect.value = "";
+});
+
+cropButton.addEventListener("click", () => {
+    const cropName = customCrop.value.trim() || cropSelect.value;
+    cropResult.hidden = false;
+    cropResult.replaceChildren();
+
+    if (!cropName) {
+        cropResult.textContent = "Please select or enter a crop.";
+        return;
+    }
+
+    const knownCrop = Object.keys(cropDatabase).find(
+        name => name.toLowerCase() === cropName.toLowerCase()
+    );
+
+    if (!knownCrop) {
+        cropResult.textContent = "Verified information for this crop is not available in this prototype. Please contact your local Krishi Vigyan Kendra or agriculture officer.";
+        return;
+    }
+
+    const crop = cropDatabase[knownCrop];
+    const title = document.createElement("h3");
+    title.textContent = knownCrop + " Information";
+    cropResult.appendChild(title);
+
+    [
+        ["Season", crop.season],
+        ["Suitable Soil", crop.soil],
+        ["Water Requirement", crop.water],
+        ["General Guidance", crop.guidance]
+    ].forEach(([label, value]) => {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(value));
+        cropResult.appendChild(p);
+    });
+});
+
+// ---------------- WEATHER GUIDANCE ----------------
+const districts = [
+    "Ahilyanagar", "Akola", "Amravati", "Beed", "Bhandara", "Buldhana",
+    "Chandrapur", "Chhatrapati Sambhajinagar", "Dharashiv", "Dhule",
+    "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur",
+    "Latur", "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded",
+    "Nandurbar", "Nashik", "Palghar", "Parbhani", "Pune", "Raigad",
+    "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane",
+    "Wardha", "Washim", "Yavatmal"
+];
+
+const districtSelect = document.getElementById("districtSelect");
+const weatherButton = document.getElementById("weatherButton");
+const weatherResult = document.getElementById("weatherResult");
+
+districts.forEach(district => {
+    const option = document.createElement("option");
+    option.value = district;
+    option.textContent = district;
+    districtSelect.appendChild(option);
+});
+
+function showWeatherError(message) {
+    weatherResult.hidden = false;
+    weatherResult.textContent = message;
+}
+
+function weatherDescription(code) {
+    const descriptions = {
+        0: "Clear sky",
+        1: "Mainly clear",
+        2: "Partly cloudy",
+        3: "Overcast",
+        45: "Fog",
+        48: "Depositing rime fog",
+        51: "Light drizzle",
+        53: "Moderate drizzle",
+        55: "Dense drizzle",
+        61: "Slight rain",
+        63: "Moderate rain",
+        65: "Heavy rain",
+        71: "Slight snow",
+        73: "Moderate snow",
+        75: "Heavy snow",
+        80: "Rain showers",
+        81: "Moderate rain showers",
+        82: "Violent rain showers",
+        95: "Thunderstorm",
+        96: "Thunderstorm with hail",
+        99: "Thunderstorm with heavy hail"
+    };
+    return descriptions[code] || "Condition code: " + code;
+}
+
+weatherButton.addEventListener("click", async () => {
+    const district = districtSelect.value;
+
+    if (!district) {
+        showWeatherError("Please select a district.");
+        return;
+    }
+
+    weatherButton.disabled = true;
+    showWeatherError("Loading weather for " + district + "...");
+
+    try {
+        const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" +
+            encodeURIComponent(district) +
+            "&count=10&language=en&format=json&countryCode=IN";
+
+        const geoResponse = await fetch(geoUrl);
+        if (!geoResponse.ok) throw new Error("Unable to search for the district.");
+
+        const geoData = await geoResponse.json();
+        const places = geoData.results || [];
+        const normalizedDistrict = district.toLowerCase();
+
+        const place = places.find(p =>
+            p.name &&
+            p.name.toLowerCase() === normalizedDistrict &&
+            p.country_code === "IN" &&
+            p.admin1 &&
+            p.admin1.toLowerCase().includes("maharashtra")
+        );
+
+        if (!place) {
+            throw new Error("A matching weather location was not found for " + district + ". Please try again later.");
+        }
+
+        const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" +
+            place.latitude +
+            "&longitude=" + place.longitude +
+            "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto";
+
+        const response = await fetch(weatherUrl);
+        if (!response.ok) throw new Error("Weather service is unavailable.");
+
+        const data = await response.json();
+        const current = data.current;
+        if (!current) throw new Error("Current weather data is unavailable.");
+
+        weatherResult.hidden = false;
+        weatherResult.replaceChildren();
+
+        const title = document.createElement("h3");
+        title.textContent = "Weather in " + district;
+        weatherResult.appendChild(title);
+
+        const weatherItems = [
+            ["Condition", weatherDescription(current.weather_code)],
+            ["Temperature", current.temperature_2m + " °C"],
+            ["Feels Like", current.apparent_temperature + " °C"],
+            ["Humidity", current.relative_humidity_2m + "%"],
+            ["Precipitation", current.precipitation + " mm"],
+            ["Wind Speed", current.wind_speed_10m + " km/h"],
+            ["Reported Time", current.time + " (" + data.timezone + ")"]
+        ];
+
+        weatherItems.forEach(([label, value]) => {
+            const p = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = label + ": ";
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(String(value)));
+            weatherResult.appendChild(p);
+        });
+
+        const note = document.createElement("p");
+        note.className = "hint";
+        note.textContent = "Weather is an estimate for the matched location. Conditions at your farm may differ.";
+        weatherResult.appendChild(note);
+    } catch (error) {
+        showWeatherError(error.message || "Weather could not be loaded.");
+    } finally {
+        weatherButton.disabled = false;
+    }
+});
+
+
+// ---------------- WATER AVAILABILITY ----------------
+const waterButton = document.getElementById("waterButton");
+const waterResult = document.getElementById("waterResult");
+
+waterButton.addEventListener("click", () => {
+    const source = document.getElementById("waterSource").selectedOptions[0].textContent;
+    const available = Number(document.getElementById("waterAvailable").value);
+    const dailyUse = Number(document.getElementById("waterDailyUse").value);
+    const rainfallInput = document.getElementById("waterRainfall").value;
+    const rainfall = rainfallInput === "" ? null : Number(rainfallInput);
+
+    waterResult.hidden = false;
+    waterResult.replaceChildren();
+
+    if (document.getElementById("waterAvailable").value === "" ||
+        document.getElementById("waterDailyUse").value === "" ||
+        !Number.isFinite(available) || !Number.isFinite(dailyUse) ||
+        available < 0 || dailyUse <= 0 ||
+        (rainfall !== null && (!Number.isFinite(rainfall) || rainfall < 0))) {
+        waterResult.textContent = "Please enter a valid available-water value (0 or more) and daily use (greater than 0). Rainfall must be 0 or more.";
+        return;
+    }
+
+    const days = available / dailyUse;
+    const heading = document.createElement("h3");
+    heading.textContent = "Water Availability Estimate";
+    waterResult.appendChild(heading);
+
+    const details = [
+        ["Water Source", source],
+        ["Available Water", available.toLocaleString() + " litres"],
+        ["Estimated Daily Use", dailyUse.toLocaleString() + " litres/day"],
+        ["Estimated Duration", Number.isFinite(days) ? days.toFixed(1) + " days" : "Not available"]
+    ];
+    if (rainfall !== null) details.push(["Recent Rainfall Entered", rainfall + " mm"]);
+
+    details.forEach(([label, value]) => {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(value));
+        waterResult.appendChild(p);
+    });
+
+    const advice = document.createElement("p");
+    if (days < 2) {
+        advice.textContent = "Guidance: Water may be limited for your entered usage. Check the actual source level, prioritize essential irrigation, and avoid unnecessary water loss.";
+    } else if (days < 7) {
+        advice.textContent = "Guidance: Monitor the source regularly, irrigate according to crop needs, and consider drip irrigation or watering during cooler hours where suitable.";
+    } else {
+        advice.textContent = "Guidance: Continue monitoring water levels and use water efficiently. Actual duration depends on inflow, evaporation, leakage and changing farm needs.";
+    }
+    waterResult.appendChild(advice);
+});
+
+// ---------------- AI FARMING ASSISTANT (RULE-BASED PROTOTYPE) ----------------
+const assistantCrop = document.getElementById("assistantCrop");
+const farmingQuestion = document.getElementById("farmingQuestion");
+const assistantButton = document.getElementById("assistantButton");
+const assistantResult = document.getElementById("assistantResult");
+
+Object.keys(cropDatabase).sort().forEach(crop => {
+    const option = document.createElement("option");
+    option.value = crop;
+    option.textContent = crop;
+    assistantCrop.appendChild(option);
+});
+
+assistantButton.addEventListener("click", () => {
+    const question = farmingQuestion.value.trim().toLowerCase();
+    const selectedCrop = assistantCrop.value;
+
+    assistantResult.hidden = false;
+    assistantResult.replaceChildren();
+
+    if (!question) {
+        assistantResult.textContent = "Please type your farming question first.";
+        return;
+    }
+
+    let answer = "Start by checking the crop's growth stage, soil moisture, recent weather and any visible symptoms. Use locally recommended farming practices and contact your Krishi Vigyan Kendra or agriculture officer for a crop-specific recommendation.";
+
+    if (/(yellow|yellowing|pale leaves)/.test(question)) {
+        answer = "Yellow leaves can have several causes, including water stress, nutrient issues, pests or disease. Check whether the soil is too wet or dry, inspect both sides of the leaves, and note whether old or new leaves are affected. Avoid applying fertilizer or pesticide without identifying the cause; ask a local agriculture expert if it continues.";
+    } else if (/(water|irrigat|dry soil|drought|moisture)/.test(question)) {
+        answer = "Check soil moisture near the root zone before watering. Irrigation needs vary by crop, soil, growth stage and weather. Avoid both waterlogging and unnecessary watering; drip irrigation or mulching may help where appropriate.";
+    } else if (/(pest|insect|worm|bug)/.test(question)) {
+        answer = "Inspect the crop and identify the pest before taking action. If possible, take a clear photo and note the crop, location and affected plant parts. Prefer integrated pest management and locally approved measures; do not use a pesticide until the pest and safe instructions are confirmed by an agriculture expert.";
+    } else if (/(disease|spots|fungus|rot|wilt|blight)/.test(question)) {
+        answer = "Spots, wilting and rot can have different causes. Check how the symptoms spread, avoid moving potentially infected plant material, and ask a local agriculture officer or Krishi Vigyan Kendra to identify the problem before using treatment.";
+    } else if (/(fertili[sz]|nutrient|manure|nitrogen|urea)/.test(question)) {
+        answer = "Fertilizer requirements depend on the crop, soil and growth stage. Use a soil test and local agricultural recommendations rather than guessing a dose. Avoid applying fertilizer immediately before heavy rain.";
+    } else if (/(rain|weather|storm|heavy rain)/.test(question)) {
+        answer = "Check the Weather Guidance section for the selected district and follow local official weather alerts. Before heavy rain, ensure field drainage is clear where safe to do so and avoid field operations during unsafe conditions.";
+    } else if (/(seed|sowing|planting|season)/.test(question)) {
+        answer = "Choose certified or reliable seed suited to your region and season. Sowing time, spacing and seed treatment differ by crop and local conditions; confirm the current recommendation with your local agriculture department.";
+    } else if (selectedCrop && cropDatabase[selectedCrop]) {
+        answer = selectedCrop + " general information: season - " + cropDatabase[selectedCrop].season + "; soil - " + cropDatabase[selectedCrop].soil + "; water - " + cropDatabase[selectedCrop].water + ". " + cropDatabase[selectedCrop].guidance;
+    }
+
+    const title = document.createElement("h3");
+    title.textContent = "Farming Guidance";
+    assistantResult.appendChild(title);
+
+    const cropLine = document.createElement("p");
+    const cropStrong = document.createElement("strong");
+    cropStrong.textContent = "Selected Crop: ";
+    cropLine.appendChild(cropStrong);
+    cropLine.appendChild(document.createTextNode(selectedCrop || "Not selected"));
+    assistantResult.appendChild(cropLine);
+
+    const answerLine = document.createElement("p");
+    answerLine.textContent = answer;
+    assistantResult.appendChild(answerLine);
+});
+
+</script>
+</body>
+</html>

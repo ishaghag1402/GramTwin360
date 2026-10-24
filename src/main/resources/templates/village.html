@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Village | GramTwin360</title>
+
+
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+
+
+    <style>
+
+        .village-page { padding-bottom: 30px; }
+
+
+
+        .village-hero {
+
+            position: relative;
+
+            overflow: hidden;
+
+            min-height: 250px;
+
+            display: flex;
+
+            align-items: center;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            color: white;
+
+            background:
+
+                linear-gradient(90deg, #103f2fee, #165d40b8, #103f2f30),
+
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85')
+
+                center/cover;
+
+            margin-bottom: 25px;
+
+        }
+
+
+
+        .hero-content {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            position: relative;
+
+            z-index: 1;
+
+        }
+
+
+
+        .hero-tag {
+
+            display: inline-block;
+
+            padding: 7px 12px;
+
+            border: 1px solid #ffffff70;
+
+            background: #ffffff20;
+
+            border-radius: 25px;
+
+            font-size: 11px;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 14px;
+
+        }
+
+
+
+        .hero-content h1 {
+
+            font-size: clamp(28px, 4vw, 42px);
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        .hero-content > p {
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            color: #f0fff4;
+
+        }
+
+
+
+        .village-selector {
+
+            margin-top: 22px;
+
+            max-width: 430px;
+
+            display: grid;
+
+            gap: 9px;
+
+        }
+
+
+
+        .village-selector label {
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: white;
+
+            margin-top: 3px;
+
+        }
+
+
+
+        .village-selector input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ffffff80;
+
+            border-radius: 9px;
+
+            background: #ffffffee;
+
+            color: #193c35;
+
+            font: inherit;
+
+            outline: none;
+
+        }
+
+
+
+        .village-selector input:focus {
+
+            border-color: #b5f2c8;
+
+            box-shadow: 0 0 0 3px #ffffff25;
+
+        }
+
+
+
+        .village-selector button {
+
+            padding: 12px;
+
+            margin-top: 5px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #ffffff;
+
+            color: #075541;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: background .2s, transform .2s;
+
+        }
+
+
+
+        .village-selector button:hover {
+
+            background: #e8f6ef;
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        .village-message {
+
+            color: white;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        .hero-actions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 18px;
+
+        }
+
+
+
+        .hero-btn {
+
+            display: inline-block;
+
+            padding: 11px 17px;
+
+            border-radius: 25px;
+
+            background: white;
+
+            color: #075541;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+
+        .section-heading {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin: 27px 0 15px;
+
+        }
+
+
+
+        .section-heading h2 {
+
+            font-size: 19px;
+
+            color: #193c35;
+
+        }
+
+
+
+        .section-heading p {
+
+            font-size: 12px;
+
+            color: #71877f;
+
+            margin-top: 5px;
+
+        }
+
+
+
+        .village-stats {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+
+            gap: 14px;
+
+        }
+
+
+
+        .stat-card {
+
+            padding: 19px;
+
+            background: white;
+
+            border: 1px solid #e1ece6;
+
+            border-radius: 16px;
+
+            box-shadow: 0 5px 18px #164b3508;
+
+            transition: transform .2s;
+
+        }
+
+
+
+        .stat-card:hover { transform: translateY(-4px); }
+
+
+
+        .stat-icon {
+
+            width: 43px;
+
+            height: 43px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 13px;
+
+            font-size: 23px;
+
+            margin-bottom: 14px;
+
+        }
+
+
+
+        .stat-card h3 {
+
+            font-size: 19px;
+
+            color: #193c35;
+
+            margin-bottom: 5px;
+
+            overflow-wrap: anywhere;
+
+        }
+
+
+
+        .stat-card p {
+
+            font-size: 12px;
+
+            color: #71877f;
+
+        }
+
+
+
+        .stat-note {
+
+            display: inline-block;
+
+            font-size: 10px;
+
+            margin-top: 12px;
+
+            color: #247747;
+
+            background: #e8f6ef;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+        }
+
+
+
+        .village-columns {
+
+            display: grid;
+
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+
+            gap: 18px;
+
+            margin-top: 20px;
+
+        }
+
+
+
+        .village-card {
+
+            min-width: 0;
+
+            padding: 22px;
+
+            background: white;
+
+            border: 1px solid #e1ece6;
+
+            border-radius: 17px;
+
+            box-shadow: 0 5px 18px #164b3508;
+
+        }
+
+
+
+        .village-card h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+
+        .card-subtitle {
+
+            color: #71877f;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            margin-bottom: 18px;
+
+        }
+
+
+
+        .facility-list {
+
+            display: grid;
+
+            gap: 12px;
+
+        }
+
+
+
+        .facility {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 12px;
+
+            border: 1px solid #edf2ee;
+
+            border-radius: 12px;
+
+            background: #fcfefc;
+
+            transition: background .2s, border-color .2s;
+
+        }
+
+
+
+        .facility-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            flex-shrink: 0;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 12px;
+
+            font-size: 21px;
+
+        }
+
+
+
+        .facility-info { flex: 1; min-width: 0; }
+
+
+
+        .facility-info strong {
+
+            display: block;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+
+        .facility-info span {
+
+            color: #71877f;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        .facility-arrow { color: #7c9b8c; font-size: 20px; }
+
+
+
+        .facility-link {
+
+            text-decoration: none;
+
+            color: inherit;
+
+        }
+
+
+
+        .facility-link:hover .facility {
+
+            border-color: #9bd0ae;
+
+            background: #f4fbf6;
+
+        }
+
+
+
+        .progress-item { margin-bottom: 22px; }
+
+
+
+        .progress-label {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 8px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            margin-bottom: 9px;
+
+        }
+
+
+
+        .progress-label span:last-child { color: #247747; }
+
+
+
+        .progress-track {
+
+            height: 9px;
+
+            border-radius: 20px;
+
+            background: #eaf2ec;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .progress-fill {
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background: linear-gradient(90deg, #39a66c, #087653);
+
+        }
+
+
+
+        .progress-note {
+
+            font-size: 11px;
+
+            color: #71877f;
+
+            margin-top: 8px;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        .info-banner {
+
+            margin-top: 20px;
+
+            padding: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            border-radius: 16px;
+
+            background: linear-gradient(110deg, #e0f5e7, #f2fbf4);
+
+            border: 1px solid #cfe8d5;
+
+        }
+
+
+
+        .info-banner .big-icon { font-size: 32px; }
+
+
+
+        .info-banner h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+
+        .info-banner p {
+
+            font-size: 12px;
+
+            color: #607466;
+
+            line-height: 1.6;
+
+        }
+
+
+
+        .quick-links {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 12px;
+
+            margin-top: 15px;
+
+        }
+
+
+
+        .quick-link {
+
+            display: block;
+
+            padding: 17px;
+
+            border: 1px solid #e1ece6;
+
+            border-radius: 14px;
+
+            background: white;
+
+            text-decoration: none;
+
+            color: #193c35;
+
+            transition: .2s;
+
+        }
+
+
+
+        .quick-link:hover {
+
+            transform: translateY(-3px);
+
+            border-color: #9bd0ae;
+
+            box-shadow: 0 8px 20px #164b3510;
+
+        }
+
+
+
+        .quick-link .link-icon {
+
+            font-size: 24px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        .quick-link strong {
+
+            display: block;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+
+        .quick-link span {
+
+            color: #71877f;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+        }
+
+
+
+        .village-footer {
+
+            text-align: center;
+
+            padding: 27px 10px 5px;
+
+            color: #8aa197;
+
+            font-size: 11px;
+
+        }
+
+
+
+        @media (max-width: 1000px) {
+
+            .village-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+            .village-columns { grid-template-columns: 1fr; }
+
+        }
+
+
+
+        @media (max-width: 600px) {
+
+            .village-hero { min-height: 230px; padding: 20px; }
+
+            .village-stats { gap: 10px; }
+
+            .stat-card { padding: 14px; }
+
+            .stat-card h3 { font-size: 17px; }
+
+            .village-card { padding: 16px; }
+
+            .quick-links { grid-template-columns: 1fr; }
+
+        }
+
+
+        .village-hero { box-shadow:0 18px 45px rgba(13,71,45,.18); }
+        .village-selector { background:rgba(255,255,255,.97); color:#173d2b; padding:20px; border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,.16); border:1px solid rgba(255,255,255,.7); }
+        .village-selector label { font-size:12px; font-weight:750; margin-top:3px; }
+        .village-selector input { width:100%; box-sizing:border-box; padding:12px 13px; border:1px solid #d4e3d9; border-radius:10px; background:#f8fcf9; color:#183b2a; font:inherit; outline:none; transition:border-color .2s,box-shadow .2s; }
+        .village-selector input:focus { border-color:#26945c; box-shadow:0 0 0 3px #26945c20; }
+        .village-selector button { border:0; border-radius:11px; padding:13px 16px; margin-top:8px; color:white; font-weight:800; font-size:14px; cursor:pointer; background:linear-gradient(135deg,#16834a,#25ad67); box-shadow:0 7px 16px #16834a35; transition:transform .2s,filter .2s; }
+        .village-selector button:hover { transform:translateY(-2px); filter:brightness(1.04); }
+        .village-message { color:#177344; font-size:12px; margin:2px 0 0; }
+        .village-modal-backdrop { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(7,27,18,.64); backdrop-filter:blur(7px); }
+        .village-modal-backdrop.show { display:flex; animation:modalFade .22s ease-out; }
+        .village-modal { width:min(440px,100%); box-sizing:border-box; position:relative; text-align:center; padding:32px 26px 26px; border-radius:25px; background:#fff; box-shadow:0 25px 80px rgba(0,0,0,.28); animation:modalPop .28s ease-out; }
+        .village-modal-icon { width:78px; height:78px; display:grid; place-items:center; margin:0 auto 16px; border-radius:24px; font-size:38px; background:linear-gradient(135deg,#dff8e8,#b8efcf); }
+        .village-modal h2 { color:#164b30; margin:0 0 9px; font-size:25px; }
+        .village-modal p { color:#617367; line-height:1.65; font-size:14px; margin:0 0 17px; }
+        .village-modal-place { padding:13px; border-radius:13px; background:#f0f9f3; color:#17613b; font-weight:800; margin-bottom:20px; overflow-wrap:anywhere; }
+        .village-modal-actions { display:flex; gap:10px; }
+        .village-modal-actions button { flex:1; border:0; padding:12px 14px; border-radius:11px; cursor:pointer; font-weight:750; }
+        .village-modal-primary { color:white; background:linear-gradient(135deg,#16834a,#25ad67); }
+        .village-modal-secondary { color:#315744; background:#edf4ef; }
+        .village-modal-close { position:absolute; right:13px; top:11px; border:0; background:transparent; color:#718278; font-size:25px; cursor:pointer; }
+        @keyframes modalFade { from{opacity:0} to{opacity:1} }
+        @keyframes modalPop { from{opacity:0;transform:translateY(12px) scale(.96)} to{opacity:1;transform:translateY(0) scale(1)} }
+        @media(max-width:600px) { .village-hero{padding:20px} .village-selector{padding:16px} .village-modal-actions{flex-direction:column} }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+<div class="app-shell">
+
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <a th:href="@{/}" class="brand">
+
+            <span class="brand-icon">🌿</span>
+
+            <span>GramTwin360</span>
+
+        </a>
+
+
+
+        <div class="profile">
+
+            <div class="avatar">👩🏻</div>
+
+            <div>
+
+                <strong>Isha Ghag</strong>
+
+                <small>Village Member</small>
+
+            </div>
+
+        </div>
+
+
+
+        <nav class="side-nav">
+
+            <a class="nav-link" th:href="@{/dashboard}">▦ <span>Dashboard</span></a>
+
+            <a class="nav-link active" th:href="@{/village}">⌂ <span>My Village</span></a>
+
+            <a class="nav-link" th:href="@{/modules}">▦ <span>Modules</span></a>
+
+            <a class="nav-link" th:href="@{/map}">♧ <span>Map</span></a>
+
+            <a class="nav-link" th:href="@{/assistant}">✧ <span>AI Assistant</span></a>
+
+            <a class="nav-link" th:href="@{/reports}">▤ <span>Reports</span></a>
+
+            <a class="nav-link" th:href="@{/settings}">⚙ <span>Settings</span></a>
+
+        </nav>
+
+
+
+        <a class="logout" th:href="@{/}">⇥ <span>Logout</span></a>
+
+    </aside>
+
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <span class="mobile-brand">🌿 GramTwin360</span>
+
+            <div class="topbar-right">
+
+                <span class="notification" title="Notifications">♧</span>
+
+                <div class="mini-avatar">👩🏻</div>
+
+            </div>
+
+        </header>
+
+
+
+        <div class="village-page">
+
+
+
+            <!-- Village Selection and Dynamic Welcome -->
+
+            <section class="village-hero">
+
+                <div class="hero-content">
+
+                    <span class="hero-tag">🌱 MY SMART VILLAGE</span>
+
+
+
+                    <h1 id="welcomeVillage">Welcome to Your Village!</h1>
+
+
+
+                    <p>
+
+                        Select your village to explore local facilities,
+
+                        community information and smart village services.
+
+                    </p>
+
+
+
+                    <form class="village-selector" id="villageForm">
+
+                        <label for="villageName">Village Name</label>
+
+                        <input
+
+                            type="text"
+
+                            id="villageName"
+
+                            placeholder="Enter your village name"
+
+                            list="villageSuggestions"
+
+                            required
+
+                        >
+
+
+
+                        <datalist id="villageSuggestions">
+
+                            <option value="Khedgaon"></option>
+
+                            <option value="Pune"></option>
+
+                            <option value="Virar"></option>
+
+                        </datalist>
+
+
+
+                        <label for="districtName">District</label>
+
+                        <input
+
+                            type="text"
+
+                            id="districtName"
+
+                            placeholder="Enter your district"
+
+                            required
+
+                        >
+
+
+
+                        <label for="stateName">State</label>
+
+                        <input
+
+                            type="text"
+
+                            id="stateName"
+
+                            placeholder="Enter your state"
+
+                            value="Maharashtra"
+
+                            required
+
+                        >
+
+
+
+                        <button type="submit">Save My Village ✓</button>
+
+                        <p id="villageMessage" class="village-message" aria-live="polite"></p>
+
+                    </form>
+
+
+
+                    <div class="hero-actions">
+
+                        <a class="hero-btn" th:href="@{/map}">
+
+                            📍 Explore Village Map →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Overview -->
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Village Overview 🌿</h2>
+
+                    <p>Your selected community.</p>
+
+                </div>
+
+            </div>
+
+
+
+            <section class="village-stats">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon" style="background:#dcf6d9;">🏡</div>
+
+                    <h3 id="statVillage">Not selected</h3>
+
+                    <p>Village Name</p>
+
+                    <span class="stat-note">📍 Your community</span>
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon" style="background:#dcefff;">🗺️</div>
+
+                    <h3 id="statDistrict">Not selected</h3>
+
+                    <p>District</p>
+
+                    <span class="stat-note">📌 Local area</span>
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon" style="background:#eee4ff;">🇮🇳</div>
+
+                    <h3 id="statState">Maharashtra</h3>
+
+                    <p>State</p>
+
+                    <span class="stat-note">🌏 India</span>
+
+                </article>
+
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon" style="background:#e1f6d7;">🌱</div>
+
+                    <h3>Smart Village</h3>
+
+                    <p>Our shared vision</p>
+
+                    <span class="stat-note">💚 Community first</span>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- Facilities and Goals -->
+
+            <section class="village-columns">
+
+                <article class="village-card">
+
+                    <h3>🏘️ Village Facilities</h3>
+
+                    <p class="card-subtitle">
+
+                        Explore GramTwin360 modules for village services.
+
+                    </p>
+
+
+
+                    <div class="facility-list">
+
+                        <a class="facility-link" th:href="@{/agriculture}">
+
+                            <div class="facility">
+
+                                <div class="facility-icon" style="background:#dcf6d9;">🌾</div>
+
+                                <div class="facility-info">
+
+                                    <strong>Agriculture</strong>
+
+                                    <span>Crop support and farming information</span>
+
+                                </div>
+
+                                <span class="facility-arrow">›</span>
+
+                            </div>
+
+                        </a>
+
+
+
+                        <a class="facility-link" th:href="@{/water}">
+
+                            <div class="facility">
+
+                                <div class="facility-icon" style="background:#dcefff;">💧</div>
+
+                                <div class="facility-info">
+
+                                    <strong>Water Resources</strong>
+
+                                    <span>Water information and quality module</span>
+
+                                </div>
+
+                                <span class="facility-arrow">›</span>
+
+                            </div>
+
+                        </a>
+
+
+
+                        <a class="facility-link" th:href="@{/healthcare}">
+
+                            <div class="facility">
+
+                                <div class="facility-icon" style="background:#ffe4e3;">🏥</div>
+
+                                <div class="facility-info">
+
+                                    <strong>Healthcare</strong>
+
+                                    <span>Health services and community wellness</span>
+
+                                </div>
+
+                                <span class="facility-arrow">›</span>
+
+                            </div>
+
+                        </a>
+
+
+
+                        <a class="facility-link" th:href="@{/education}">
+
+                            <div class="facility">
+
+                                <div class="facility-icon" style="background:#eee4ff;">🎓</div>
+
+                                <div class="facility-info">
+
+                                    <strong>Education</strong>
+
+                                    <span>Learning and education resources</span>
+
+                                </div>
+
+                                <span class="facility-arrow">›</span>
+
+                            </div>
+
+                        </a>
+
+
+
+                        <a class="facility-link" th:href="@{/safety}">
+
+                            <div class="facility">
+
+                                <div class="facility-icon" style="background:#fff0d5;">🛡️</div>
+
+                                <div class="facility-info">
+
+                                    <strong>Safety</strong>
+
+                                    <span>Community safety information</span>
+
+                                </div>
+
+                                <span class="facility-arrow">›</span>
+
+                            </div>
+
+                        </a>
+
+
+
+                        <a class="facility-link" th:href="@{/environment}">
+
+                            <div class="facility">
+
+                                <div class="facility-icon" style="background:#e1f6d7;">🍃</div>
+
+                                <div class="facility-info">
+
+                                    <strong>Environment</strong>
+
+                                    <span>Green cover, waste and sustainability</span>
+
+                                </div>
+
+                                <span class="facility-arrow">›</span>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="village-card">
+
+                    <h3>🌍 Village Development Goals</h3>
+
+                    <p class="card-subtitle">
+
+                        Illustrative goals for the prototype, not verified village measurements.
+
+                    </p>
+
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>🌳 Green Village</span><span>Goal</span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill" style="width:75%;"></div>
+
+                        </div>
+
+                        <p class="progress-note">Encourage tree planting and protect greenery.</p>
+
+                    </div>
+
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>💧 Water Conservation</span><span>Goal</span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill" style="width:65%;"></div>
+
+                        </div>
+
+                        <p class="progress-note">Promote responsible water use and report concerns.</p>
+
+                    </div>
+
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>♻️ Waste Management</span><span>Goal</span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill" style="width:80%;"></div>
+
+                        </div>
+
+                        <p class="progress-note">Support waste segregation and cleaner public spaces.</p>
+
+                    </div>
+
+
+
+                    <div class="progress-item">
+
+                        <div class="progress-label">
+
+                            <span>🛡️ Community Safety</span><span>Goal</span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill" style="width:70%;"></div>
+
+                        </div>
+
+                        <p class="progress-note">Help identify and report local safety concerns.</p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+
+            <!-- Community Note -->
+
+            <section class="info-banner">
+
+                <div class="big-icon">🌱</div>
+
+                <div>
+
+                    <h3>Every small action builds a smarter village</h3>
+
+                    <p>
+
+                        Explore village modules, share local observations and support
+
+                        a cleaner, safer community. Add verified local data as it becomes available.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Quick Links -->
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Explore GramTwin360 ✨</h2>
+
+                    <p>Quick access to village tools.</p>
+
+                </div>
+
+            </div>
+
+
+
+            <section class="quick-links">
+
+                <a class="quick-link" th:href="@{/map}">
+
+                    <div class="link-icon">📍</div>
+
+                    <strong>Village Map</strong>
+
+                    <span>Explore the map and location tools.</span>
+
+                </a>
+
+
+
+                <a class="quick-link" th:href="@{/reports}">
+
+                    <div class="link-icon">📝</div>
+
+                    <strong>Community Reports</strong>
+
+                    <span>Open the reports section.</span>
+
+                </a>
+
+
+
+                <a class="quick-link" th:href="@{/assistant}">
+
+                    <div class="link-icon">🤖</div>
+
+                    <strong>AI Assistant</strong>
+
+                    <span>Explore the village assistant.</span>
+
+                </a>
+
+            </section>
+
+
+
+            <footer class="village-footer">
+
+                🌿 GramTwin360 — A smarter tomorrow for every village.
+
+            </footer>
+
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<div class="village-modal-backdrop" id="villageModal" role="dialog" aria-modal="true" aria-labelledby="villageModalTitle">
+  <div class="village-modal">
+    <button class="village-modal-close" type="button" id="closeVillageModal" aria-label="Close">&times;</button>
+    <div class="village-modal-icon">🌿</div>
+    <h2 id="villageModalTitle">Your village is connected!</h2>
+    <p>Welcome to your GramTwin 360 village space. Your selection has been saved on this browser.</p>
+    <div class="village-modal-place" id="villageModalPlace">Village · District · State</div>
+    <div class="village-modal-actions"><button type="button" class="village-modal-secondary" id="editVillageButton">Edit details</button><button type="button" class="village-modal-primary" id="exploreVillageButton">Explore my village →</button></div>
+  </div>
+</div>
+
+<script>
+
+    const villageForm = document.getElementById("villageForm");
+
+    const villageInput = document.getElementById("villageName");
+
+    const districtInput = document.getElementById("districtName");
+
+    const stateInput = document.getElementById("stateName");
+
+    const villageMessage = document.getElementById("villageMessage");
+
+
+
+    function updateVillagePage(data) {
+
+        document.getElementById("welcomeVillage").textContent =
+
+            "Welcome to " + data.village + "!";
+
+
+
+        document.getElementById("statVillage").textContent = data.village;
+
+        document.getElementById("statDistrict").textContent = data.district;
+
+        document.getElementById("statState").textContent = data.state;
+
+    }
+
+
+
+    villageForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+
+
+        const data = {
+
+            village: villageInput.value.trim(),
+
+            district: districtInput.value.trim(),
+
+            state: stateInput.value.trim()
+
+        };
+
+
+
+        if (!data.village || !data.district || !data.state) {
+
+            villageMessage.textContent =
+
+                "Please fill in the village, district and state.";
+
+            return;
+
+        }
+
+
+
+        updateVillagePage(data);
+
+
+
+        try {
+
+            localStorage.setItem("gramTwinVillage", JSON.stringify(data));
+            villageMessage.textContent = "✓ Village saved successfully!";
+            document.getElementById("villageModalPlace").textContent = data.village + " · " + data.district + " · " + data.state;
+            document.getElementById("villageModal").classList.add("show");
+
+        } catch (error) {
+
+            villageMessage.textContent =
+
+                "Village updated for this page, but browser saving is unavailable.";
+
+        }
+
+    });
+
+    const villageModal = document.getElementById("villageModal");
+    document.getElementById("closeVillageModal").addEventListener("click", () => villageModal.classList.remove("show"));
+    document.getElementById("editVillageButton").addEventListener("click", () => { villageModal.classList.remove("show"); villageInput.focus(); });
+    document.getElementById("exploreVillageButton").addEventListener("click", () => { villageModal.classList.remove("show"); window.location.href = "/map"; });
+    villageModal.addEventListener("click", (event) => { if (event.target === villageModal) villageModal.classList.remove("show"); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") villageModal.classList.remove("show"); });
+
+
+
+
+
+    try {
+
+        const savedVillage = localStorage.getItem("gramTwinVillage");
+
+
+
+        if (savedVillage) {
+
+            const data = JSON.parse(savedVillage);
+
+
+
+            if (data.village && data.district && data.state) {
+
+                villageInput.value = data.village;
+
+                districtInput.value = data.district;
+
+                stateInput.value = data.state;
+
+
+
+                updateVillagePage(data);
+
+                villageMessage.textContent =
+
+                    "Your saved village: " + data.village + ".";
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.log("No saved village found.");
+
+    }
+
+</script>
+
+
+
+</body>
+<a class="nav-link" th:href="@{/dashboard}">
+    ← <span>Back to Dashboard</span>
+</a>
+
+<a class="logout" th:href="@{/logout}">
+    ⇥ <span>Logout</span>
+</a>
+</html>
