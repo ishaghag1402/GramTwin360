@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -8,124 +7,247 @@
 
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
         body {
-            margin: 0;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #e9f7ee, #f7fbf8);
+            padding: 25px;
+            background:
+                linear-gradient(120deg, rgba(5, 35, 25, .85),
+                rgba(12, 75, 49, .68)),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=85")
+                center/cover fixed;
         }
 
         .login-card {
             width: 100%;
-            max-width: 410px;
-            padding: 35px;
+            max-width: 430px;
+            padding: 38px 35px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 25px;
+            background: rgba(255,255,255,.94);
+            box-shadow: 0 25px 70px rgba(0,0,0,.28);
+            animation: appear .7s ease;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            width: 66px;
+            height: 66px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             border-radius: 20px;
-            background: #ffffff;
-            box-shadow: 0 12px 40px rgba(20, 90, 55, 0.12);
+            background: #e4f5e8;
+            font-size: 34px;
         }
 
         .brand {
             text-align: center;
-            color: #087d56;
-            font-size: 25px;
-            font-weight: bold;
+            color: #17643b;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -.6px;
         }
 
-        .brand-icon {
-            font-size: 30px;
+        .tagline {
+            text-align: center;
+            color: #718078;
+            font-size: 13px;
+            margin-top: 7px;
+            margin-bottom: 29px;
         }
 
         h2 {
-            margin: 25px 0 8px;
-            text-align: center;
-            color: #183d30;
+            color: #183d2b;
+            font-size: 24px;
+            margin-bottom: 8px;
         }
 
         .subtitle {
-            text-align: center;
-            color: #718078;
+            color: #77847c;
             font-size: 14px;
-            margin-bottom: 25px;
+            margin-bottom: 23px;
+            line-height: 1.5;
+        }
+
+        .message {
+            padding: 11px 13px;
+            margin-bottom: 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        .success {
+            background: #eaf8ed;
+            color: #17643b;
         }
 
         label {
             display: block;
-            margin: 17px 0 7px;
-            color: #29463b;
-            font-size: 14px;
-            font-weight: 600;
+            color: #30483a;
+            font-size: 13px;
+            font-weight: 650;
+            margin: 17px 0 8px;
+        }
+
+        .input-wrap {
+            position: relative;
         }
 
         input {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #d7e5dc;
-            border-radius: 9px;
+            padding: 14px 15px;
+            border: 1px solid #dce5dd;
+            border-radius: 11px;
+            background: #fbfdfb;
             outline: none;
             font-size: 14px;
+            transition: .25s;
         }
 
         input:focus {
-            border-color: #087d56;
-            box-shadow: 0 0 0 3px #087d5615;
+            border-color: #24965b;
+            box-shadow: 0 0 0 3px rgba(36,150,91,.12);
+        }
+
+        .password-input {
+            padding-right: 57px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #287347;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .login-btn {
             width: 100%;
             margin-top: 24px;
-            padding: 14px;
+            padding: 15px;
             border: none;
-            border-radius: 9px;
-            background: #087d56;
+            border-radius: 11px;
             color: white;
+            background: linear-gradient(110deg, #167544, #29a765);
             font-size: 15px;
-            font-weight: bold;
+            font-weight: 750;
             cursor: pointer;
+            box-shadow: 0 8px 18px rgba(30,133,75,.22);
+            transition: .25s;
         }
 
         .login-btn:hover {
-            background: #066746;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 23px rgba(30,133,75,.3);
         }
 
-        .message {
-            padding: 11px;
-            border-radius: 8px;
-            font-size: 13px;
-            text-align: center;
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 22px 0;
+            color: #89948c;
+            font-size: 12px;
         }
 
-        .error {
-            color: #a52222;
-            background: #fff0f0;
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: #e1e8e2;
         }
 
-        .success {
-            color: #17653c;
-            background: #eaf8ef;
-        }
-
-        .register-text {
-            margin-top: 23px;
-            text-align: center;
-            color: #718078;
-            font-size: 14px;
-        }
-
-        a {
-            color: #087d56;
-            font-weight: bold;
+        .google-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            padding: 13px;
+            border: 1px solid #dce4de;
+            border-radius: 11px;
+            background: white;
+            color: #273b30;
             text-decoration: none;
+            font-size: 14px;
+            font-weight: 650;
+            transition: .2s;
         }
 
-        a:hover {
+        .google-btn:hover {
+            background: #f4faf5;
+            border-color: #9bc8a9;
+        }
+
+        .google-icon {
+            width: 19px;
+            height: 19px;
+        }
+
+        .register {
+            margin-top: 24px;
+            text-align: center;
+            color: #77847c;
+            font-size: 13px;
+        }
+
+        .register a {
+            color: #197846;
+            text-decoration: none;
+            font-weight: 750;
+        }
+
+        .register a:hover {
             text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 11px;
+            color: #87948b;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 23px;
+                border-radius: 21px;
+            }
+
+            .brand { font-size: 24px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
         }
     </style>
 </head>
@@ -133,60 +255,5 @@
 <body>
     <main class="login-card">
 
-        <div class="brand">
-            <div class="brand-icon">🌿</div>
-            GramTwin360
-        </div>
-
-        <h2>Welcome Back!</h2>
-        <p class="subtitle">
-            Log in to access your village dashboard.
-        </p>
-
-        <p class="message error" th:if="${param.error}">
-            Invalid email or password. Please try again.
-        </p>
-
-        <p class="message success" th:if="${param.logout}">
-            You have been logged out successfully.
-        </p>
-
-        <p class="message success" th:if="${message}"
-           th:text="${message}"></p>
-
-        <form th:action="@{/login}" method="post">
-
-            <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email"
-                autocomplete="username"
-                maxlength="150"
-                required>
-
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required>
-
-            <button type="submit" class="login-btn">
-                Log In →
-            </button>
-
-        </form>
-
-        <p class="register-text">
-            Don't have an account?
-            <a th:href="@{/register}">Create Account</a>
-        </p>
-
-    </main>
-</body>
-
-</html>
+        <div class="logo">🌿</div>
+       

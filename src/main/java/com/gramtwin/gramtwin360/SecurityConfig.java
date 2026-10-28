@@ -14,19 +14,22 @@ public class SecurityConfig {
             throws Exception {
 
         http
-            // This one endpoint receives a same-origin JSON request from the existing
-            // location-share button; it still requires the app's logged-in session.
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/location-history"))
+            .csrf(csrf -> csrf
+                .ignoringRequestMatchers("/api/location-history")
+            )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/", "/login", "/register",
+                    "/verify-email", "/resend-verification",
                     "/css/**", "/js/**", "/images/**",
-                    "/favicon.ico"
+                    "/favicon.ico", "/error"
                 ).permitAll()
                 .anyRequest().permitAll()
             )
-            .formLogin(form -> form.disable())
-            .logout(logout -> logout.disable());
+            .oauth2Login(oauth -> oauth
+                .loginPage("/login")
+                .defaultSuccessUrl("/dashboard", true)
+            );
 
         return http.build();
     }
