@@ -20,16 +20,13 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/", "/login", "/register",
-                    "/verify-email", "/resend-verification",
                     "/css/**", "/js/**", "/images/**",
                     "/favicon.ico", "/error"
                 ).permitAll()
                 .anyRequest().permitAll()
             )
-            .oauth2Login(oauth -> oauth
-                .loginPage("/login")
-                .defaultSuccessUrl("/dashboard", true)
-            );
+            .formLogin(form -> form.disable())
+            .logout(logout -> logout.disable());
 
         return http.build();
     }
