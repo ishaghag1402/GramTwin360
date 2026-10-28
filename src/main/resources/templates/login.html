@@ -1,4 +1,5 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -18,10 +19,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 25px;
+            padding: 24px;
             background:
-                linear-gradient(120deg, rgba(5, 35, 25, .85),
-                rgba(12, 75, 49, .68)),
+                linear-gradient(135deg, rgba(48, 28, 50, .65),
+                rgba(96, 55, 81, .55)),
                 url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=85")
                 center/cover fixed;
         }
@@ -29,64 +30,68 @@
         .login-card {
             width: 100%;
             max-width: 430px;
-            padding: 38px 35px;
-            border: 1px solid rgba(255,255,255,.35);
+            padding: 36px 32px;
+            border: 1px solid rgba(255,255,255,.8);
             border-radius: 25px;
-            background: rgba(255,255,255,.94);
-            box-shadow: 0 25px 70px rgba(0,0,0,.28);
-            animation: appear .7s ease;
+            background: rgba(255,255,255,.96);
+            box-shadow: 0 25px 70px rgba(35,15,35,.25);
+            animation: appear .6s ease;
         }
 
         @keyframes appear {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .logo {
-            width: 66px;
-            height: 66px;
-            margin: 0 auto 15px;
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 20px;
-            background: #e4f5e8;
-            font-size: 34px;
+            background: #f9e8f1;
+            font-size: 32px;
         }
 
         .brand {
             text-align: center;
-            color: #17643b;
+            color: #853e69;
             font-size: 27px;
             font-weight: 800;
-            letter-spacing: -.6px;
         }
 
         .tagline {
             text-align: center;
-            color: #718078;
+            color: #857580;
             font-size: 13px;
-            margin-top: 7px;
-            margin-bottom: 29px;
+            margin: 7px 0 28px;
         }
 
         h2 {
-            color: #183d2b;
+            color: #382b38;
             font-size: 24px;
             margin-bottom: 8px;
         }
 
         .subtitle {
-            color: #77847c;
+            color: #827783;
             font-size: 14px;
-            margin-bottom: 23px;
             line-height: 1.5;
+            margin-bottom: 18px;
         }
 
         .message {
             padding: 11px 13px;
-            margin-bottom: 16px;
-            border-radius: 9px;
+            margin-bottom: 14px;
+            border-radius: 10px;
             font-size: 13px;
             line-height: 1.5;
         }
@@ -97,13 +102,13 @@
         }
 
         .success {
-            background: #eaf8ed;
-            color: #17643b;
+            background: #edf9ef;
+            color: #216e3b;
         }
 
         label {
             display: block;
-            color: #30483a;
+            color: #493b48;
             font-size: 13px;
             font-weight: 650;
             margin: 17px 0 8px;
@@ -115,63 +120,78 @@
 
         input {
             width: 100%;
-            padding: 14px 15px;
-            border: 1px solid #dce5dd;
+            padding: 14px;
+            border: 1px solid #e5dce4;
             border-radius: 11px;
-            background: #fbfdfb;
+            background: #fffafd;
             outline: none;
             font-size: 14px;
-            transition: .25s;
+            transition: .2s;
         }
 
         input:focus {
-            border-color: #24965b;
-            box-shadow: 0 0 0 3px rgba(36,150,91,.12);
+            border-color: #c16a9b;
+            box-shadow: 0 0 0 3px rgba(193,106,155,.13);
         }
 
         .password-input {
-            padding-right: 57px;
+            padding-right: 65px;
         }
 
         .show-password {
             position: absolute;
-            right: 13px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
             border: none;
             background: transparent;
-            color: #287347;
-            cursor: pointer;
+            color: #91476f;
             font-size: 12px;
             font-weight: 700;
+            cursor: pointer;
+        }
+
+        .forgot {
+            text-align: right;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        a {
+            color: #91476f;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
         }
 
         .login-btn {
             width: 100%;
-            margin-top: 24px;
+            margin-top: 23px;
             padding: 15px;
             border: none;
             border-radius: 11px;
             color: white;
-            background: linear-gradient(110deg, #167544, #29a765);
+            background: linear-gradient(110deg, #91476f, #cb78a4);
             font-size: 15px;
             font-weight: 750;
             cursor: pointer;
-            box-shadow: 0 8px 18px rgba(30,133,75,.22);
-            transition: .25s;
+            box-shadow: 0 8px 18px rgba(145,71,111,.2);
+            transition: .2s;
         }
 
         .login-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 23px rgba(30,133,75,.3);
+            box-shadow: 0 11px 22px rgba(145,71,111,.28);
         }
 
         .divider {
             display: flex;
             align-items: center;
-            gap: 13px;
-            margin: 22px 0;
-            color: #89948c;
+            gap: 12px;
+            margin: 23px 0;
+            color: #958995;
             font-size: 12px;
         }
 
@@ -180,7 +200,7 @@
             content: "";
             height: 1px;
             flex: 1;
-            background: #e1e8e2;
+            background: #eadfe8;
         }
 
         .google-btn {
@@ -190,10 +210,10 @@
             justify-content: center;
             gap: 11px;
             padding: 13px;
-            border: 1px solid #dce4de;
+            border: 1px solid #e4dce3;
             border-radius: 11px;
             background: white;
-            color: #273b30;
+            color: #39313a;
             text-decoration: none;
             font-size: 14px;
             font-weight: 650;
@@ -201,8 +221,9 @@
         }
 
         .google-btn:hover {
-            background: #f4faf5;
-            border-color: #9bc8a9;
+            background: #fff7fb;
+            border-color: #d5a3bf;
+            text-decoration: none;
         }
 
         .google-icon {
@@ -211,36 +232,31 @@
         }
 
         .register {
-            margin-top: 24px;
+            margin-top: 23px;
             text-align: center;
-            color: #77847c;
+            color: #827783;
             font-size: 13px;
         }
 
         .register a {
-            color: #197846;
-            text-decoration: none;
             font-weight: 750;
         }
 
-        .register a:hover {
-            text-decoration: underline;
-        }
-
         .footer {
-            margin-top: 22px;
+            margin-top: 23px;
             text-align: center;
             font-size: 11px;
-            color: #87948b;
+            color: #a094a0;
         }
 
         @media (max-width: 480px) {
             .login-card {
-                padding: 30px 23px;
-                border-radius: 21px;
+                padding: 30px 22px;
             }
 
-            .brand { font-size: 24px; }
+            .brand {
+                font-size: 24px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -253,7 +269,140 @@
 </head>
 
 <body>
-    <main class="login-card">
+<main class="login-card">
 
-        <div class="logo">🌿</div>
-       
+    <div class="logo">🌿</div>
+
+    <div class="brand">GramTwin360</div>
+    <p class="tagline">A Smarter, Safer & Greener Village</p>
+
+    <h2>Welcome Back!</h2>
+    <p class="subtitle">
+        Sign in to explore your village dashboard.
+    </p>
+
+    <div class="message error"
+         th:if="${param.error}">
+        Invalid email or password. Please try again.
+    </div>
+
+    <div class="message error"
+         th:if="${param.expired}">
+        Your session has expired. Please sign in again.
+    </div>
+
+    <div class="message success"
+         th:if="${param.logout}">
+        You have been logged out successfully.
+    </div>
+
+    <div class="message success"
+         th:if="${successMessage != null}"
+         th:text="${successMessage}">
+        Your action was completed successfully.
+    </div>
+
+    <div class="message error"
+         th:if="${errorMessage != null}"
+         th:text="${errorMessage}">
+        Something went wrong.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="username"
+            placeholder="Enter your registered email"
+            autocomplete="email"
+            required>
+
+        <label for="password">Password</label>
+
+        <div class="input-wrap">
+            <input
+                type="password"
+                id="password"
+                name="password"
+                class="password-input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+
+            <button
+                type="button"
+                class="show-password"
+                id="togglePassword"
+                aria-label="Show password"
+                aria-pressed="false">
+                Show
+            </button>
+        </div>
+
+        <div class="forgot">
+            <a th:href="@{/forgot-password}">
+                Forgot password?
+            </a>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Sign In
+        </button>
+    </form>
+
+    <div class="divider">OR CONTINUE WITH</div>
+
+    <a class="google-btn"
+       th:href="@{/oauth2/authorization/google}">
+
+        <svg class="google-icon"
+             viewBox="0 0 48 48"
+             aria-hidden="true">
+            <path fill="#EA4335"
+                  d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"
+                  transform="translate(0 4)"/>
+            <path fill="#4285F4"
+                  d="M46.1 24.5c0-1.6-.2-3.2-.5-4.7H24v9h12.4c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 6.9-10.2 6.9-17.4z"/>
+            <path fill="#FBBC05"
+                  d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.8-6.1z"
+                  transform="translate(0 4)"/>
+            <path fill="#34A853"
+                  d="M24 48c6.3 0 11.6-2.1 15.4-5.7l-7.6-5.9c-2.1 1.4-4.7 2.2-7.8 2.2-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"
+                  transform="translate(0 -4)"/>
+        </svg>
+
+        Continue with Google
+    </a>
+
+    <div class="register">
+        Don't have an account?
+        <a th:href="@{/register}">Create Account</a>
+    </div>
+
+    <div class="footer">
+        © 2026 GramTwin360 · Building Better Villages
+    </div>
+
+</main>
+
+<script>
+    const passwordInput = document.getElementById("password");
+    const toggleButton = document.getElementById("togglePassword");
+
+    toggleButton.addEventListener("click", function () {
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+        toggleButton.textContent = isPassword ? "Hide" : "Show";
+        toggleButton.setAttribute("aria-pressed", String(isPassword));
+        toggleButton.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+    });
+</script>
+
+</body>
+</html>
