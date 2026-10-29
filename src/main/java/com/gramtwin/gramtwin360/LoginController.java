@@ -1,5 +1,6 @@
 package com.gramtwin.gramtwin360;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -24,9 +25,12 @@ public class LoginController {
     public String login(
             @RequestParam("email") String email,
             @RequestParam("password") String password,
-            HttpSession session) {
+            HttpServletRequest request) {
 
-        System.out.println("LOGIN CONTROLLER REACHED");
+        if (email == null || email.isBlank()
+                || password == null || password.isBlank()) {
+            return "redirect:/login?error";
+        }
 
         String cleanEmail = email.trim().toLowerCase();
 
@@ -34,26 +38,35 @@ public class LoginController {
                 .findByEmail(cleanEmail)
                 .orElse(null);
 
-        if (user == null) {
-            System.out.println("LOGIN FAILED: EMAIL NOT FOUND");
+        if (user == null
+                || user.getPassword() == null
+                || !passwordEncoder.matches(
+                        password, user.getPassword())) {
             return "redirect:/login?error";
         }
 
-        if (!passwordEncoder.matches(password, user.getPassword())) {
-            System.out.println("LOGIN FAILED: PASSWORD DOES NOT MATCH");
-            return "redirect:/login?error";
+        // Create a fresh session after successful verification.
+        HttpSession oldSession = request.getSession(false);
+
+        if (oldSession != null) {
+            oldSession.invalidate();
         }
 
+        HttpSession session = request.getSession(true);
         session.setAttribute("loggedInUserId", user.getId());
         session.setAttribute("userName", user.getFullName());
 
-        System.out.println("LOGIN SUCCESSFUL");
         return "redirect:/dashboard";
     }
 
     @GetMapping("/logout")
-    public String logout(HttpSession session) {
-        session.invalidate();
+    public String logout(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+
+        if (session != null) {
+            session.invalidate();
+        }
+
         return "redirect:/login?logout";
     }
 }
